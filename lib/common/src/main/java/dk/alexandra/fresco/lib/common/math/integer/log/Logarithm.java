@@ -19,35 +19,18 @@ import java.math.BigInteger;
  */
 public class Logarithm implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  // Input
-  private final DRes<SInt> input;
-  private final int maxInputLength;
+    // Input
+    private final DRes<SInt> input;
 
-  public Logarithm(DRes<SInt> input, int maxInputLength) {
-    this.input = input;
-    this.maxInputLength = maxInputLength;
-  }
+    private final int maxInputLength;
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    /*
-     * ln(2) = 45426 >> 16;
-     */
-    BigInteger ln2 = BigInteger.valueOf(45426);
-    int shifts = 16;
+    public Logarithm(DRes<SInt> input, int maxInputLength) {
+        this.input = input;
+        this.maxInputLength = maxInputLength;
+    }
 
-    /*
-     * Find the bit length of the input. Note that bit length - 1 is the floor of the the logartihm
-     * with base 2 of the input.
-     */
-    AdvancedNumeric advancedNumeric = AdvancedNumeric.using(builder);
-    DRes<SInt> bitLength = advancedNumeric.bitLength(input, maxInputLength);
-    DRes<SInt> log2 = builder.numeric().sub(bitLength, BigInteger.ONE);
-
-    /*
-     * ln(x) = log_2(x) * ln(2), and we use 45426 >> 16 as an approximation of ln(2).
-     */
-    DRes<SInt> scaledLog = builder.numeric().mult(ln2, log2);
-    return advancedNumeric.rightShift(scaledLog, shifts);
-  }
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

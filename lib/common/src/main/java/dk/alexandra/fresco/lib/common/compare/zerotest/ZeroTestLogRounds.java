@@ -14,35 +14,18 @@ import java.util.List;
 
 public class ZeroTestLogRounds implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  // TODO add paper reference
-  private final DRes<SInt> input;
-  private final int maxBitlength;
+    // TODO add paper reference
+    private final DRes<SInt> input;
 
-  public ZeroTestLogRounds(DRes<SInt> input, int maxBitlength) {
-    this.input = input;
-    this.maxBitlength = maxBitlength;
-  }
+    private final int maxBitlength;
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    final int statisticalSecurity = builder.getBasicNumericContext().getStatisticalSecurityParam();
-    return builder.seq(seq -> AdvancedNumeric.using(seq).additiveMask(maxBitlength
-        + statisticalSecurity)).seq((seq, r) -> {
-      // Use the integer interpretation of r to compute c = 2^maxLength+(input + r)
-      DRes<BigInteger> c = seq.numeric().open(seq.numeric().add(BigInteger.ONE.shiftLeft(maxBitlength), seq.numeric().add(
-          input, r.value)));
-      return Pair.lazy(r.bits, c);
-    }).seq((seq, pair) -> {
-      List<BigInteger> cbits = MathUtils.toBits(pair.getSecond().out(), maxBitlength);
-      // Reverse the bits of c as they are stored in big endian whereas the
-      // composed r values from random bit mask will be in little endian as
-      // it is based on a list of bits
-      Collections.reverse(cbits);
-      List<DRes<SInt>> secretBits = pair.getFirst().subList(0, maxBitlength);
-      DRes<List<DRes<SInt>>> d = seq
-          .par(par -> Logical.using(par).pairWiseXorKnown(cbits, () -> secretBits));
-      // return 1 - OR-list(d)
-      return seq.numeric().sub(BigInteger.ONE, Logical.using(seq).orOfList(d));
-    });
-  }
+    public ZeroTestLogRounds(DRes<SInt> input, int maxBitlength) {
+        this.input = input;
+        this.maxBitlength = maxBitlength;
+    }
+
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

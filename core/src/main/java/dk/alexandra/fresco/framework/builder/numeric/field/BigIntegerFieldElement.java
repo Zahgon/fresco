@@ -8,81 +8,79 @@ import java.math.BigInteger;
  */
 final class BigIntegerFieldElement implements FieldElement {
 
-  private static final long serialVersionUID = -6786266947587799652L;
+    private static final long serialVersionUID = -6786266947587799652L;
 
-  private final BigInteger value;
-  private final BigIntegerModulus modulus;
+    private final BigInteger value;
 
-  private BigIntegerFieldElement(BigInteger value, BigIntegerModulus modulus) {
-    this.value = modulus.reduceModThis(value);
-    this.modulus = modulus;
-  }
+    private final BigIntegerModulus modulus;
 
-  private FieldElement create(BigInteger value) {
-    return create(value, this.modulus);
-  }
+    private BigIntegerFieldElement(BigInteger value, BigIntegerModulus modulus) {
+        this.value = modulus.reduceModThis(value);
+        this.modulus = modulus;
+    }
 
-  static FieldElement create(BigInteger value, BigIntegerModulus modulus) {
-    return new BigIntegerFieldElement(value, modulus);
-  }
+    private FieldElement create(BigInteger value) {
+        return create(value, this.modulus);
+    }
 
-  static FieldElement create(long value, BigIntegerModulus modulus) {
-    return create(BigInteger.valueOf(value), modulus);
-  }
+    static FieldElement create(BigInteger value, BigIntegerModulus modulus) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  static FieldElement create(String string, BigIntegerModulus modulus) {
-    return create(new BigInteger(string), modulus);
-  }
+    static FieldElement create(long value, BigIntegerModulus modulus) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement add(FieldElement operand) {
-    return create(value.add(operand.toBigInteger()));
-  }
+    static FieldElement create(String string, BigIntegerModulus modulus) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement subtract(FieldElement operand) {
-    return create(value.subtract(operand.toBigInteger()));
-  }
+    @Override
+    public FieldElement add(FieldElement operand) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement negate() {
-    return create(getModulus().subtract(value));
-  }
+    @Override
+    public FieldElement subtract(FieldElement operand) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement multiply(FieldElement operand) {
-    return create(value.multiply(operand.toBigInteger()));
-  }
+    @Override
+    public FieldElement negate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement sqrt() {
-    return create(MathUtils.modularSqrt(value, getModulus()));
-  }
+    @Override
+    public FieldElement multiply(FieldElement operand) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement modInverse() {
-    return create(value.modInverse(getModulus()));
-  }
+    @Override
+    public FieldElement sqrt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public boolean isZero() {
-    return BigInteger.ZERO.equals(value);
-  }
+    @Override
+    public FieldElement modInverse() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public BigInteger toBigInteger() {
-    return value;
-  }
+    @Override
+    public boolean isZero() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private BigInteger getModulus() {
-    return modulus.getBigInteger();
-  }
+    @Override
+    public BigInteger toBigInteger() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String toString() {
-    return "BigIntegerFieldElement{"
-        + "value=" + value
-        + ", modulus=" + modulus
-        + '}';
-  }
+    private BigInteger getModulus() {
+        return modulus.getBigInteger();
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

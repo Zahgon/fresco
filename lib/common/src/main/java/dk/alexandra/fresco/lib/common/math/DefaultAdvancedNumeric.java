@@ -38,147 +38,134 @@ import java.util.List;
  */
 public class DefaultAdvancedNumeric implements AdvancedNumeric {
 
-  private final ProtocolBuilderNumeric builder;
+    private final ProtocolBuilderNumeric builder;
 
-  DefaultAdvancedNumeric(ProtocolBuilderNumeric builder) {
-    this.builder = builder;
-  }
+    DefaultAdvancedNumeric(ProtocolBuilderNumeric builder) {
+        this.builder = builder;
+    }
 
-  @Override
-  public DRes<SInt> sum(List<DRes<SInt>> inputs) {
-    return builder.seq(new SumSIntList(inputs));
-  }
+    @Override
+    public DRes<SInt> sum(List<DRes<SInt>> inputs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> product(List<DRes<SInt>> elements) {
-    return builder.seq(new ProductSIntList(elements));
-  }
+    @Override
+    public DRes<SInt> product(List<DRes<SInt>> elements) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> div(DRes<SInt> dividend, BigInteger divisor) {
-    return builder.seq(new KnownDivisor(dividend, divisor));
-  }
+    @Override
+    public DRes<SInt> div(DRes<SInt> dividend, BigInteger divisor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> div(DRes<SInt> dividend, DRes<SInt> divisor) {
-    return builder.seq(new SecretSharedDivisor(dividend, divisor));
-  }
+    @Override
+    public DRes<SInt> div(DRes<SInt> dividend, DRes<SInt> divisor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> mod(DRes<SInt> dividend, BigInteger divisor) {
-    return builder.seq(new KnownDivisorRemainder(dividend, divisor));
-  }
+    @Override
+    public DRes<SInt> mod(DRes<SInt> dividend, BigInteger divisor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> mod2m(DRes<SInt> dividend, int m) {
-    return builder.seq(new Mod2m(dividend, m,
-        builder.getBasicNumericContext().getMaxBitLength(),
-        builder.getBasicNumericContext().getStatisticalSecurityParam()));
-  }
+    @Override
+    public DRes<SInt> mod2m(DRes<SInt> dividend, int m) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<List<DRes<SInt>>> toBits(DRes<SInt> in, int maxInputLength) {
-    return builder.seq(new IntegerToBitsLogRounds(in, maxInputLength));
-  }
+    @Override
+    public DRes<List<DRes<SInt>>> toBits(DRes<SInt> in, int maxInputLength) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> exp(DRes<SInt> x, DRes<SInt> e, int maxExponentLength) {
-    return builder.seq(new Exponentiation(x, e, maxExponentLength));
-  }
+    @Override
+    public DRes<SInt> exp(DRes<SInt> x, DRes<SInt> e, int maxExponentLength) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> exp(BigInteger x, DRes<SInt> e, int maxExponentLength) {
-    return builder.seq(new ExponentiationOpenBase(x, e, maxExponentLength));
-  }
+    @Override
+    public DRes<SInt> exp(BigInteger x, DRes<SInt> e, int maxExponentLength) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> exp(DRes<SInt> x, BigInteger e) {
-    return builder.seq(new ExponentiationOpenExponent(x, e));
-  }
+    @Override
+    public DRes<SInt> exp(DRes<SInt> x, BigInteger e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> sqrt(DRes<SInt> input, int maxInputLength) {
-    return builder.seq(new SquareRoot(input, maxInputLength));
-  }
+    @Override
+    public DRes<SInt> sqrt(DRes<SInt> input, int maxInputLength) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> log(DRes<SInt> input, int maxInputLength) {
-    return builder.seq(new Logarithm(input, maxInputLength));
-  }
+    @Override
+    public DRes<SInt> log(DRes<SInt> input, int maxInputLength) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> innerProduct(List<DRes<SInt>> vectorA, List<DRes<SInt>> vectorB) {
-    return builder.seq(new InnerProduct(vectorA, vectorB));
-  }
+    @Override
+    public DRes<SInt> innerProduct(List<DRes<SInt>> vectorA, List<DRes<SInt>> vectorB) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> innerProductWithPublicPart(List<BigInteger> vectorA, List<DRes<SInt>> vectorB) {
-    return builder.seq(new InnerProductOpen(vectorA, vectorB));
-  }
+    @Override
+    public DRes<SInt> innerProductWithPublicPart(List<BigInteger> vectorA, List<DRes<SInt>> vectorB) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<RandomAdditiveMask> additiveMask(int noOfBits) {
-    return builder.seq(new dk.alexandra.fresco.lib.common.compare.RandomAdditiveMask(noOfBits));
-  }
+    @Override
+    public DRes<RandomAdditiveMask> additiveMask(int noOfBits) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> rightShift(DRes<SInt> input) {
-    return builder.seq(new RightShift(
-        input, builder.getBasicNumericContext().getMaxBitLength()));
-  }
+    @Override
+    public DRes<SInt> rightShift(DRes<SInt> input) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> rightShift(DRes<SInt> input, int shifts) {
-    return builder.seq(new RightShift(
-        input, shifts, builder.getBasicNumericContext().getMaxBitLength()
-    ));
-  }
+    @Override
+    public DRes<SInt> rightShift(DRes<SInt> input, int shifts) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> truncate(DRes<SInt> input, int shifts) {
-    return builder.seq(new Truncate(input, shifts,
-        builder.getBasicNumericContext().getMaxBitLength()));
-  }
+    @Override
+    public DRes<SInt> truncate(DRes<SInt> input, int shifts) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> bitLength(DRes<SInt> input, int maxBitLength) {
-    return builder.seq(new BitLength(input, maxBitLength));
+    @Override
+    public DRes<SInt> bitLength(DRes<SInt> input, int maxBitLength) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  }
+    @Override
+    public DRes<SInt> invert(DRes<SInt> x) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> invert(DRes<SInt> x) {
-    return builder.seq(new Inversion(x));
-  }
+    @Override
+    public DRes<SInt> condSelect(DRes<SInt> condition, DRes<SInt> left, DRes<SInt> right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SInt> condSelect(DRes<SInt> condition, DRes<SInt> left, DRes<SInt> right) {
-    return builder.seq(new ConditionalSelect(condition, left, right));
-  }
+    @Override
+    public DRes<Pair<DRes<SInt>, DRes<SInt>>> swapIf(DRes<SInt> condition, DRes<SInt> left, DRes<SInt> right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<Pair<DRes<SInt>, DRes<SInt>>> swapIf(DRes<SInt> condition, DRes<SInt> left,
-      DRes<SInt> right) {
-    return builder.par(new SwapIf(condition, left, right));
-  }
+    @Override
+    public DRes<Pair<DRes<SInt>, DRes<SInt>>> normalize(DRes<SInt> input, int targetBitLength) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<Pair<DRes<SInt>, DRes<SInt>>> normalize(DRes<SInt> input, int targetBitLength) {
-    return builder.seq(new NormalizeSInt(input, targetBitLength));
-  }
+    @Override
+    public DRes<List<Pair<DRes<SInt>, List<DRes<SInt>>>>> keyedCompareAndSwap(Pair<DRes<SInt>, List<DRes<SInt>>> leftKeyAndValue, Pair<DRes<SInt>, List<DRes<SInt>>> rightKeyAndValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<List<Pair<DRes<SInt>, List<DRes<SInt>>>>> keyedCompareAndSwap(
-      Pair<DRes<SInt>, List<DRes<SInt>>> leftKeyAndValue,
-      Pair<DRes<SInt>, List<DRes<SInt>>> rightKeyAndValue) {
-    return builder.seq(KeyedCompareAndSwap.numeric(leftKeyAndValue, rightKeyAndValue));
-  }
-
-  @Override
-  public DRes<SInt> bitsToInteger(List<DRes<SInt>> bits) {
-    MiscBigIntegerGenerators oIntGenerators = new MiscBigIntegerGenerators(
-        builder.getBasicNumericContext().getModulus());
-    return builder.seq(seq -> AdvancedNumeric.using(seq)
-        .innerProductWithPublicPart(oIntGenerators.getTwoPowersList(bits.size()), bits));
-  }
+    @Override
+    public DRes<SInt> bitsToInteger(List<DRes<SInt>> bits) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

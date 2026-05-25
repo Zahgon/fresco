@@ -12,68 +12,32 @@ import dk.alexandra.fresco.suite.spdz.storage.SpdzDataSupplier;
 
 public class SpdzMultProtocol extends SpdzNativeProtocol<SInt> {
 
-  private DRes<SInt> left;
-  private DRes<SInt> right;
-  private SpdzSInt out;
-  private SpdzTriple triple;
-  private SpdzSInt epsilon;  // my share of the differences [x]-[a]
-  private SpdzSInt delta;  // and [y]-[b].
+    private DRes<SInt> left;
 
-  public SpdzMultProtocol(DRes<SInt> left, DRes<SInt> right) {
-    this.left = left;
-    this.right = right;
-  }
+    private DRes<SInt> right;
 
-  @Override
-  public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool,
-      Network network) {
-    SpdzDataSupplier dataSupplier = spdzResourcePool.getDataSupplier();
-    int noOfPlayers = spdzResourcePool.getNoOfParties();
-    ByteSerializer<FieldElement> serializer = spdzResourcePool.getFieldDefinition();
-    if (round == 0) {
-      this.triple = dataSupplier.getNextTriple();
+    private SpdzSInt out;
 
-      epsilon = ((SpdzSInt) left.out()).subtract(triple.getA());
-      delta = ((SpdzSInt) right.out()).subtract(triple.getB());
+    private SpdzTriple triple;
 
-      network.sendToAll(epsilon.serializeShare(serializer));
-      network.sendToAll(delta.serializeShare(serializer));
-      return EvaluationStatus.HAS_MORE_ROUNDS;
-    } else {
-      FieldElement[] epsilonShares = new FieldElement[noOfPlayers];
-      FieldElement[] deltaShares = new FieldElement[noOfPlayers];
-      for (int i = 0; i < noOfPlayers; i++) {
-        epsilonShares[i] = serializer.deserialize(network.receive(i + 1));
-        deltaShares[i] = serializer.deserialize(network.receive(i + 1));
-      }
+    // my share of the differences [x]-[a]
+    private SpdzSInt epsilon;
 
-      FieldElement e = epsilonShares[0];
-      FieldElement d = deltaShares[0];
-      for (int i = 1; i < epsilonShares.length; i++) {
-        e = e.add(epsilonShares[i]);
-        d = d.add(deltaShares[i]);
-      }
+    // and [y]-[b].
+    private SpdzSInt delta;
 
-      FieldElement product = e.multiply(d);
-      FieldElement mac = dataSupplier.getSecretSharedKey().multiply(product);
-
-      SpdzSInt ed = new SpdzSInt(
-          product,
-          mac
-      );
-      SpdzSInt res = triple.getC();
-      out = res.add(triple.getB().multiply(e))
-          .add(triple.getA().multiply(d))
-          .add(ed, spdzResourcePool.getMyId());
-      // Set the opened and closed value.
-      spdzResourcePool.getOpenedValueStore().pushOpenedValue(epsilon, e);
-      spdzResourcePool.getOpenedValueStore().pushOpenedValue(delta, d);
-      return EvaluationStatus.IS_DONE;
+    public SpdzMultProtocol(DRes<SInt> left, DRes<SInt> right) {
+        this.left = left;
+        this.right = right;
     }
-  }
 
-  @Override
-  public SpdzSInt out() {
-    return out;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SpdzSInt out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

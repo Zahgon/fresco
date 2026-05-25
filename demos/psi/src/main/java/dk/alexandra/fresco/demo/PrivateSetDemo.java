@@ -21,7 +21,6 @@ import java.util.stream.Collectors;
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.Option;
 
-
 /**
  * This demonstrates how to the private set intersection problem can be solved.
  *
@@ -64,193 +63,69 @@ import org.apache.commons.cli.Option;
  */
 public class PrivateSetDemo implements Application<List<List<Boolean>>, ProtocolBuilderBinary> {
 
-  private final Boolean[] inKey;
-  private final int[] inSet;
-  private final int id;
+    private final Boolean[] inKey;
 
-  private static final int BLOCK_SIZE = 128; // 128 bit AES
-  private static final int INPUT_LENGTH = 32; // chars for defining 128 bit in hex
+    private final int[] inSet;
 
-  /**
-   * Construct a new PrivateSetDemo.
-   *
-   * @param id the party id
-   * @param key the key
-   * @param set the input set
-   */
-  public PrivateSetDemo(int id, Boolean[] key, int[] set) {
-    this.inKey = key;
-    this.id = id;
-    this.inSet = set;
-  }
+    private final int id;
 
+    // 128 bit AES
+    private static final int BLOCK_SIZE = 128;
 
-  /**
-   * The main method sets up application specific command line parameters, parses command line
-   * arguments. Based on the command line arguments it configures the SCE, instantiates the
-   * PrivateSetDemo and runs the PrivateSetDemo on the SCE.
-   */
-  public static <T extends ResourcePoolImpl> void main(String[] args) throws IOException {
-    CmdLineUtil<T, ProtocolBuilderBinary> util = new CmdLineUtil<>();
-    Boolean[] key;
-    int[] inputs;
+    // chars for defining 128 bit in hex
+    private static final int INPUT_LENGTH = 32;
 
-    util.addOption(Option.builder("key")
-        .desc("The key to use for encryption. " + "A " + INPUT_LENGTH
-            + " char hex string. Required for player 1 and 2. "
-            + "For both players this is interpreted as the AES key. ")
-        .longOpt("key").hasArg().build());
-
-    util.addOption(Option.builder("in")
-        .desc("The list of integers to use as input for the set intersection problem. "
-            + "A comma separated list of integers. Required for player 1 and 2. "
-            + "The lists must be of equal length for each player. ")
-        .longOpt("input").hasArg().build());
-
-    CommandLine cmd = util.parse(args);
-    NetworkConfiguration networkConfiguration = util.getNetworkConfiguration();
-
-    // Get and validate the AES specific input.
-    if (networkConfiguration.getMyId() == 1 || networkConfiguration.getMyId() == 2) {
-      if (!cmd.hasOption("in")) {
-        throw new IllegalArgumentException("Player 1 and 2 must submit inputs");
-      }
-      if (!cmd.hasOption("key") || cmd.getOptionValue("key").length() != INPUT_LENGTH) {
-        throw new IllegalArgumentException("Player 1 and 2 must submit keys "
-            + "(hex string of length " + INPUT_LENGTH + ")");
-      }
-      key = ByteAndBitConverter.toBoolean(cmd.getOptionValue("key"));
-
-      for (Option o : cmd.getOptions()) {
-        System.out.println("option: " + o.getOpt() + " : " + o.getValue());
-      }
-      inputs = arrayFromString(cmd.getOptionValue("in"));
-
-    } else {
-      throw new IllegalArgumentException("Only 2 parties are supported");
+    /**
+     * Construct a new PrivateSetDemo.
+     *
+     * @param id the party id
+     * @param key the key
+     * @param set the input set
+     */
+    public PrivateSetDemo(int id, Boolean[] key, int[] set) {
+        this.inKey = key;
+        this.id = id;
+        this.inSet = set;
     }
 
-    // Do the secure computation using config from property files.
-    PrivateSetDemo privateSetDemo = new PrivateSetDemo(networkConfiguration.getMyId(), key, inputs);
-    ProtocolSuite<T, ProtocolBuilderBinary> psConf = util.getProtocolSuite();
-    SecureComputationEngine<T, ProtocolBuilderBinary> sce =
-        new SecureComputationEngineImpl<>(psConf, util.getEvaluator());
-
-    List<List<Boolean>> psiResult;
-    T resourcePool = util.getResourcePool();
-    psiResult = sce.runApplication(privateSetDemo, resourcePool, util.getNetwork());
-    util.closeNetwork();
-    // Print result.
-    System.out.println("The resulting ciphertexts are:");
-    boolean[][] res = new boolean[psiResult.size()][BLOCK_SIZE];
-    for (int j = 0; j < psiResult.size(); j++) {
-      for (int i = 0; i < BLOCK_SIZE; i++) {
-        res[j][i] = psiResult.get(j).get(i);
-      }
-      System.out.println("result(" + j + "): " + ByteAndBitConverter.toHex(res[j]));
+    /**
+     * The main method sets up application specific command line parameters, parses command line
+     * arguments. Based on the command line arguments it configures the SCE, instantiates the
+     * PrivateSetDemo and runs the PrivateSetDemo on the SCE.
+     */
+    public static <T extends ResourcePoolImpl> void main(String[] args) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-  }
-
-  /**
-   * Small helper for parsing inputs.
-   */
-  private static int[] arrayFromString(String input) {
-    String[] strings = input.split(",");
-    int[] output = new int[strings.length];
-    for (int i = 0; i < strings.length; i++) {
-      output[i] = Integer.parseInt(strings[i]);
-    }
-    return output;
-  }
-
-
-  @Override
-  public DRes<List<List<Boolean>>> buildComputation(ProtocolBuilderBinary producer) {
-    return producer.seq(seq -> {
-      Binary bin = seq.binary();
-
-      List<DRes<SBool>> key1Inputs = new ArrayList<>();
-      List<DRes<SBool>> key2Inputs = new ArrayList<>();
-      if (this.id == 1) {
-        for (boolean b : inKey) {
-          key1Inputs.add(bin.input(b, 1));
-          key2Inputs.add(bin.input(false, 2));
+    /**
+     * Small helper for parsing inputs.
+     */
+    private static int[] arrayFromString(String input) {
+        String[] strings = input.split(",");
+        int[] output = new int[strings.length];
+        for (int i = 0; i < strings.length; i++) {
+            output[i] = Integer.parseInt(strings[i]);
         }
-      } else {
-        // Receive inputs
-        for (boolean b : inKey) {
-          key1Inputs.add(bin.input(false, 1));
-          key2Inputs.add(bin.input(b, 2));
-        }
-      }
-
-      List<DRes<SBool>> commonKey = new ArrayList<>();
-      for (int i = 0; i < key1Inputs.size(); i++) {
-        commonKey.add(bin.xor(key1Inputs.get(i), key2Inputs.get(i)));
-      }
-
-      List<List<DRes<SBool>>> set1 = new ArrayList<>();
-      List<List<DRes<SBool>>> set2 = new ArrayList<>();
-      // Handle input lists
-      int offset = this.inSet.length;
-      for (int i = 0; i < offset; i++) {
-        BitSet bits = ByteAndBitConverter.intToBitSet(this.inSet[i]);
-        set1.add(new ArrayList<>());
-        set2.add(new ArrayList<>());
-        for (int j = 0; j < BLOCK_SIZE; j++) {
-          if (this.id == 1) {
-            set1.get(i).add(bin.input(bits.get(BLOCK_SIZE - 1 - j), 1));
-            set2.get(i).add(bin.input(false, 2));
-          } else {
-            set1.get(i).add(bin.input(false, 1));
-            set2.get(i).add(bin.input(bits.get(BLOCK_SIZE - 1 - j), 2));
-          }
-        }
-      }
-      PsiInputs inputs = new PsiInputs(set1, set2, commonKey);
-      return () -> inputs;
-    }).par((par, inputs) -> {
-      List<DRes<List<SBool>>> aesResults = new ArrayList<>();
-      for (List<DRes<SBool>> set : inputs.set1) {
-        aesResults.add(BristolCrypto.using(par).AES(set, inputs.commonKey));
-      }
-      for (List<DRes<SBool>> set : inputs.set2) {
-        aesResults.add(BristolCrypto.using(par).AES(set, inputs.commonKey));
-      }
-      return () -> aesResults;
-    }).seq((seq, aesResults) -> {
-      List<List<SBool>> res = aesResults.stream().map(DRes::out).collect(Collectors.toList());
-      List<List<DRes<Boolean>>> output = new ArrayList<>();
-      for (List<SBool> bs : res) {
-        List<DRes<Boolean>> innerOut = new ArrayList<>();
-        output.add(innerOut);
-        for (SBool b : bs) {
-          innerOut.add(seq.binary().open(b));
-        }
-      }
-      return () -> output;
-    }).seq((seq, output) -> {
-      List<List<Boolean>> outs =
-          output.stream().map(row -> row.stream().map(DRes::out).collect(Collectors.toList()))
-              .collect(Collectors.toList());
-      return () -> outs;
-    });
-  }
-
-  private static final class PsiInputs {
-
-    private final List<List<DRes<SBool>>> set1;
-    private final List<List<DRes<SBool>>> set2;
-    private final List<DRes<SBool>> commonKey;
-
-    public PsiInputs(List<List<DRes<SBool>>> set1, List<List<DRes<SBool>>> set2,
-        List<DRes<SBool>> commonKey) {
-      this.set1 = set1;
-      this.set2 = set2;
-      this.commonKey = commonKey;
+        return output;
     }
 
-  }
+    @Override
+    public DRes<List<List<Boolean>>> buildComputation(ProtocolBuilderBinary producer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    private static final class PsiInputs {
+
+        private final List<List<DRes<SBool>>> set1;
+
+        private final List<List<DRes<SBool>>> set2;
+
+        private final List<DRes<SBool>> commonKey;
+
+        public PsiInputs(List<List<DRes<SBool>>> set1, List<List<DRes<SBool>>> set2, List<DRes<SBool>> commonKey) {
+            this.set1 = set1;
+            this.set2 = set2;
+            this.commonKey = commonKey;
+        }
+    }
 }

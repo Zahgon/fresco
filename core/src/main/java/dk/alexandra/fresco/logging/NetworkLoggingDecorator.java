@@ -8,77 +8,63 @@ import java.util.Map;
 
 public class NetworkLoggingDecorator implements Network, PerformanceLogger, Closeable {
 
-  public static final String NETWORK_PARTY_BYTES = "Amount of bytes received pr. party";
-  public static final String NETWORK_TOTAL_BYTES = "Total amount of bytes received";
-  public static final String NETWORK_TOTAL_BATCHES = "Total amount of batches received";
+    public static final String NETWORK_PARTY_BYTES = "Amount of bytes received pr. party";
 
-  private Network delegate;
-  private Map<Integer, PartyStats> partyStatsMap;
-  
-  public NetworkLoggingDecorator(Network network) {
-    this(network, new HashMap<>());
-  }
+    public static final String NETWORK_TOTAL_BYTES = "Total amount of bytes received";
 
-  protected NetworkLoggingDecorator(Network network, Map<Integer, PartyStats> partyStatsMap){
-    this.delegate= network;
-    this.partyStatsMap = partyStatsMap;
-  }
+    public static final String NETWORK_TOTAL_BATCHES = "Total amount of batches received";
 
-  @Override
-  public byte[] receive(int partyId) {
-    byte[] res = this.delegate.receive(partyId);
-    int noBytes = res.length;
-    partyStatsMap.computeIfAbsent(partyId, (i) -> new PartyStats()).recordTransmission(noBytes);
-    return res;
-  }
+    private Network delegate;
 
-  @Override
-  public int getNoOfParties() {
-    return delegate.getNoOfParties();
-  }
+    private Map<Integer, PartyStats> partyStatsMap;
 
-  @Override
-  public void send(int partyId, byte[] data) {
-    this.delegate.send(partyId, data);
-  }
-
-  @Override
-  public void reset() {
-    partyStatsMap.clear();
-  }
-
-  @Override
-  public void close() throws IOException {
-    if (delegate instanceof Closeable) {
-      ((Closeable) delegate).close();
+    public NetworkLoggingDecorator(Network network) {
+        this(network, new HashMap<>());
     }
-  }
 
-  class PartyStats {
-    private long count;
-    private long noBytes;
-
-    public void recordTransmission(int noBytes) {
-      this.count++;
-      this.noBytes += noBytes;
+    protected NetworkLoggingDecorator(Network network, Map<Integer, PartyStats> partyStatsMap) {
+        this.delegate = network;
+        this.partyStatsMap = partyStatsMap;
     }
-  }
 
-  @Override
-  public Map<String, Long> getLoggedValues() {
-    Map<String, Long> values = new HashMap<>();
-    
-    long totalNoBytes = 0;
-    long noNetworkBatches = 0;
-    for (Integer partyId : partyStatsMap.keySet()) {
-      PartyStats partyStats = partyStatsMap.get(partyId);
-      values.put(NETWORK_PARTY_BYTES + "_" + partyId, partyStats.noBytes);
-      totalNoBytes += partyStats.noBytes;
-      noNetworkBatches += partyStats.count;
+    @Override
+    public byte[] receive(int partyId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    values.put(NETWORK_TOTAL_BYTES, totalNoBytes);
-    values.put(NETWORK_TOTAL_BATCHES, noNetworkBatches);
-    return values;
-  }
 
+    @Override
+    public int getNoOfParties() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void send(int partyId, byte[] data) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void close() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    class PartyStats {
+
+        private long count;
+
+        private long noBytes;
+
+        public void recordTransmission(int noBytes) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    @Override
+    public Map<String, Long> getLoggedValues() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

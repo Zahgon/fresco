@@ -8,29 +8,20 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
-public abstract class SpdzNativeProtocol<OutputT> implements
-    NativeProtocol<OutputT, SpdzResourcePool> {
+public abstract class SpdzNativeProtocol<OutputT> implements NativeProtocol<OutputT, SpdzResourcePool> {
 
-  byte[] sendBroadcastValidation(MessageDigest dig, Network network, byte[] b) {
-    dig.update(b);
-    return sendAndReset(dig, network);
-  }
-
-  private byte[] sendAndReset(MessageDigest dig, Network network) {
-    byte[] digest = dig.digest();
-    dig.reset();
-    network.sendToAll(digest);
-    return digest;
-  }
-
-  boolean receiveBroadcastValidation(Network network, byte[] digest) {
-    //TODO: should we check that we get messages from all players?
-    boolean validated = true;
-    List<byte[]> digests = network.receiveFromAll();
-    for (byte[] d : digests) {
-      boolean equals = Arrays.equals(d, digest);
-      validated = validated && equals;
+    byte[] sendBroadcastValidation(MessageDigest dig, Network network, byte[] b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return validated;
-  }
+
+    private byte[] sendAndReset(MessageDigest dig, Network network) {
+        byte[] digest = dig.digest();
+        dig.reset();
+        network.sendToAll(digest);
+        return digest;
+    }
+
+    boolean receiveBroadcastValidation(Network network, byte[] digest) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -8,45 +8,37 @@ import java.util.List;
  */
 public class OpenedValueStoreImpl<AuthT, OpenT> implements OpenedValueStore<AuthT, OpenT> {
 
-  private List<AuthT> sharesWithMacs;
-  private List<OpenT> openValues;
+    private List<AuthT> sharesWithMacs;
 
-  public OpenedValueStoreImpl() {
-    this.sharesWithMacs = new ArrayList<>();
-    this.openValues = new ArrayList<>();
-  }
+    private List<OpenT> openValues;
 
-  @Override
-  public void pushOpenedValues(List<AuthT> newSharesWithMacs, List<OpenT> newOpenedValues) {
-    sharesWithMacs.addAll(newSharesWithMacs);
-    openValues.addAll(newOpenedValues);
-  }
+    public OpenedValueStoreImpl() {
+        this.sharesWithMacs = new ArrayList<>();
+        this.openValues = new ArrayList<>();
+    }
 
-  @Override
-  public void pushOpenedValue(AuthT newShareWithMac, OpenT newOpenedValue) {
-    sharesWithMacs.add(newShareWithMac);
-    openValues.add(newOpenedValue);
-  }
+    @Override
+    public void pushOpenedValues(List<AuthT> newSharesWithMacs, List<OpenT> newOpenedValues) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public Pair<List<AuthT>, List<OpenT>> popValues() {
-    // the caller has the responsibility of managing the returned lists, so we clear by referencing
-    // new empty lists (which avoids copying) and return references to original value lists
-    List<AuthT> tempSharesWithMacs = sharesWithMacs;
-    List<OpenT> tempOpenedValues = openValues;
-    sharesWithMacs = new ArrayList<>();
-    openValues = new ArrayList<>();
-    return new Pair<>(tempSharesWithMacs, tempOpenedValues);
-  }
+    @Override
+    public void pushOpenedValue(AuthT newShareWithMac, OpenT newOpenedValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public boolean hasPendingValues() {
-    return sharesWithMacs.size() > 0;
-  }
+    @Override
+    public Pair<List<AuthT>, List<OpenT>> popValues() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public boolean exceedsThreshold(int threshold) {
-    return sharesWithMacs.size() > threshold;
-  }
+    @Override
+    public boolean hasPendingValues() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public boolean exceedsThreshold(int threshold) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

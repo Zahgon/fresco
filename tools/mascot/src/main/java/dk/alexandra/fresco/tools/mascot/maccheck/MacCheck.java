@@ -16,37 +16,23 @@ import java.util.List;
  */
 public class MacCheck extends CommitmentBasedInput<FieldElement> {
 
-  /**
-   * Constructs new mac checker.
-   */
-  public MacCheck(MascotResourcePool resourcePool, Network network) {
-    super(resourcePool, network, resourcePool.getFieldDefinition());
-  }
-
-  /**
-   * Runs mac-check on open value. <br>
-   * Conceptually, checks (macShare0 + ... + macShareN) = (open) * (keyShare0 + ... + keyShareN)
-   * 
-   * @param opened the opened element to validate
-   * @param macKeyShare this party's share of the mac key
-   * @param macShare this party's share of the mac
-   * @throws MaliciousException if mac-check fails
-   */
-  public void check(
-      FieldElement opened, FieldElement macKeyShare, FieldElement macShare) {
-    // we will check that all sigmas together add up to 0
-    FieldElement sigma = macShare.subtract(opened.multiply(macKeyShare));
-
-    // commit to own value
-    List<FieldElement> sigmas = allCommit(sigma);
-    // add up all sigmas
-    FieldElement sigmaSum = Addable.sum(sigmas);
-
-    BigInteger outputSum = getResourcePool().getFieldDefinition().convertToUnsigned(sigmaSum);
-    // sum of sigmas must be 0
-    if (outputSum.signum() != 0) {
-      throw new MaliciousException("Malicious mac forging detected");
+    /**
+     * Constructs new mac checker.
+     */
+    public MacCheck(MascotResourcePool resourcePool, Network network) {
+        super(resourcePool, network, resourcePool.getFieldDefinition());
     }
-  }
 
+    /**
+     * Runs mac-check on open value. <br>
+     * Conceptually, checks (macShare0 + ... + macShareN) = (open) * (keyShare0 + ... + keyShareN)
+     *
+     * @param opened the opened element to validate
+     * @param macKeyShare this party's share of the mac key
+     * @param macShare this party's share of the mac
+     * @throws MaliciousException if mac-check fails
+     */
+    public void check(FieldElement opened, FieldElement macKeyShare, FieldElement macShare) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

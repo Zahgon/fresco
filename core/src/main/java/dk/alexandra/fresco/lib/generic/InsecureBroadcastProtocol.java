@@ -9,34 +9,28 @@ import java.util.List;
  * Generic native protocol implementing insecure broadcast. <p>Used as a building block in {@link
  * BroadcastComputation}.</p>
  */
-public class InsecureBroadcastProtocol<ResourcePoolT extends ResourcePool> implements
-    NativeProtocol<List<byte[]>, ResourcePoolT> {
+public class InsecureBroadcastProtocol<ResourcePoolT extends ResourcePool> implements NativeProtocol<List<byte[]>, ResourcePoolT> {
 
-  private final byte[] input;
-  private List<byte[]> result;
+    private final byte[] input;
 
-  /**
-   * Creates new {@link InsecureBroadcastProtocol}.
-   *
-   * @param input own input to broadcast
-   */
-  public InsecureBroadcastProtocol(byte[] input) {
-    this.input = input;
-  }
+    private List<byte[]> result;
 
-  @Override
-  public List<byte[]> out() {
-    return result;
-  }
-
-  @Override
-  public EvaluationStatus evaluate(int round, ResourcePoolT resourcePool, Network network) {
-    if (round == 0) {
-      network.sendToAll(input.clone());
-      return EvaluationStatus.HAS_MORE_ROUNDS;
-    } else {
-      result = network.receiveFromAll();
-      return EvaluationStatus.IS_DONE;
+    /**
+     * Creates new {@link InsecureBroadcastProtocol}.
+     *
+     * @param input own input to broadcast
+     */
+    public InsecureBroadcastProtocol(byte[] input) {
+        this.input = input;
     }
-  }
+
+    @Override
+    public List<byte[]> out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public EvaluationStatus evaluate(int round, ResourcePoolT resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -23,38 +23,27 @@ import dk.alexandra.fresco.suite.tinytables.prepro.protocols.TinyTablesPreproClo
  */
 public class TinyTablesCloseProtocol extends TinyTablesProtocol<SBool> {
 
-  private int id;
-  private int inputter;
-  private Boolean in;
-  private TinyTablesSBool out;
+    private int id;
 
-  public TinyTablesCloseProtocol(int id, int inputter, Boolean in) {
-    this.id = id;
-    this.inputter = inputter;
-    this.in = in;
-  }
+    private int inputter;
 
-  @Override
-  public EvaluationStatus evaluate(int round, ResourcePoolImpl resourcePool, Network network) {
-    TinyTablesProtocolSuite ps = TinyTablesProtocolSuite.getInstance(resourcePool.getMyId());
-    if (round == 0) {
-      if (resourcePool.getMyId() == this.inputter) {
-        TinyTablesElement r = ps.getStorage().getMaskShare(id);
-        TinyTablesElement e = TinyTablesElement.getInstance(this.in ^ r.getShare());
-        network.sendToAll(new byte[]{BooleanSerializer.toBytes(e.getShare())});
-      }
-      return EvaluationStatus.HAS_MORE_ROUNDS;
-    } else {
-      TinyTablesElement share =
-          TinyTablesElement.getInstance(BooleanSerializer.fromBytes(network.receive(this.inputter)[0]));
-      out = TinyTablesSBool.getInstance(share);
-      return EvaluationStatus.IS_DONE;
+    private Boolean in;
+
+    private TinyTablesSBool out;
+
+    public TinyTablesCloseProtocol(int id, int inputter, Boolean in) {
+        this.id = id;
+        this.inputter = inputter;
+        this.in = in;
     }
-  }
 
-  @Override
-  public SBool out() {
-    return out;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, ResourcePoolImpl resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public SBool out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -10,32 +10,29 @@ import java.util.List;
 
 public class DefaultBinaryDebug implements BinaryDebug {
 
-  private ProtocolBuilderBinary builder;
+    private ProtocolBuilderBinary builder;
 
-  public DefaultBinaryDebug(ProtocolBuilderBinary builder) {
-    this.builder = builder;
-  }
+    public DefaultBinaryDebug(ProtocolBuilderBinary builder) {
+        this.builder = builder;
+    }
 
-  @Override
-  public void openAndPrint(String label, List<DRes<SBool>> toPrint) {
-    openAndPrint(label, toPrint, System.out);
-  }
+    @Override
+    public void openAndPrint(String label, List<DRes<SBool>> toPrint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public void openAndPrint(String label, List<DRes<SBool>> toPrint, PrintStream stream) {
-    builder.seq(new BinaryOpenAndPrint(label, toPrint, stream));
-  }
+    @Override
+    public void openAndPrint(String label, List<DRes<SBool>> toPrint, PrintStream stream) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public void marker(String message) {
-    marker(message, System.out);
-  }
+    @Override
+    public void marker(String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public void marker(String message, PrintStream stream) {
-    builder.seq(new BinaryMarker(message, stream));
-  }
-
-
-
+    @Override
+    public void marker(String message, PrintStream stream) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

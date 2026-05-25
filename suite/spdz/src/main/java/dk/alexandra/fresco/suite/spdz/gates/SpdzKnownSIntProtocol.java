@@ -9,41 +9,30 @@ import java.math.BigInteger;
 
 public class SpdzKnownSIntProtocol extends SpdzNativeProtocol<SInt> {
 
-  private final BigInteger value;
-  private SpdzSInt secretValue;
+    private final BigInteger value;
 
-  /**
-   * Creates a gate loading a given value into a given SInt.
-   *
-   * @param value the value
-   */
-  public SpdzKnownSIntProtocol(BigInteger value) {
-    this.value = value;
-  }
+    private SpdzSInt secretValue;
 
-  @Override
-  public SInt out() {
-    return secretValue;
-  }
-
-  @Override
-  public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool, Network network) {
-    secretValue = createKnownSpdzElement(spdzResourcePool, value);
-    return EvaluationStatus.IS_DONE;
-  }
-
-  static SpdzSInt createKnownSpdzElement(SpdzResourcePool spdzResourcePool, BigInteger input) {
-    SpdzSInt elm;
-    FieldElement value = spdzResourcePool.getFieldDefinition().createElement(input);
-    FieldElement globalKeyShare = spdzResourcePool.getDataSupplier().getSecretSharedKey();
-
-    FieldElement mac = value.multiply(globalKeyShare);
-
-    if (spdzResourcePool.getMyId() == 1) {
-      elm = new SpdzSInt(value, mac);
-    } else {
-      elm = new SpdzSInt(spdzResourcePool.getFieldDefinition().createElement(0), mac);
+    /**
+     * Creates a gate loading a given value into a given SInt.
+     *
+     * @param value the value
+     */
+    public SpdzKnownSIntProtocol(BigInteger value) {
+        this.value = value;
     }
-    return elm;
-  }
+
+    @Override
+    public SInt out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    static SpdzSInt createKnownSpdzElement(SpdzResourcePool spdzResourcePool, BigInteger input) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

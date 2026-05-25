@@ -2,27 +2,27 @@ package dk.alexandra.fresco.suite.spdz2k.datatypes;
 
 public class Spdz2kTriple<PlainT extends CompUInt<?, ?, PlainT>> {
 
-  private final Spdz2kSInt<PlainT> left;
-  private final Spdz2kSInt<PlainT> right;
-  private final Spdz2kSInt<PlainT> product;
+    private final Spdz2kSInt<PlainT> left;
 
-  public Spdz2kTriple(Spdz2kSInt<PlainT> left, Spdz2kSInt<PlainT> right,
-      Spdz2kSInt<PlainT> product) {
-    this.left = left;
-    this.right = right;
-    this.product = product;
-  }
+    private final Spdz2kSInt<PlainT> right;
 
-  public Spdz2kSInt<PlainT> getLeft() {
-    return left;
-  }
+    private final Spdz2kSInt<PlainT> product;
 
-  public Spdz2kSInt<PlainT> getRight() {
-    return right;
-  }
+    public Spdz2kTriple(Spdz2kSInt<PlainT> left, Spdz2kSInt<PlainT> right, Spdz2kSInt<PlainT> product) {
+        this.left = left;
+        this.right = right;
+        this.product = product;
+    }
 
-  public Spdz2kSInt<PlainT> getProduct() {
-    return product;
-  }
+    public Spdz2kSInt<PlainT> getLeft() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public Spdz2kSInt<PlainT> getRight() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Spdz2kSInt<PlainT> getProduct() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

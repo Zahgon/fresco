@@ -13,19 +13,19 @@ import java.math.BigInteger;
  */
 public interface NumericResourcePool extends ResourcePool {
 
-  /**
-   * Gets the modulus.
-   *
-   * @return modulus
-   */
-  default BigInteger getModulus() {
-    return getFieldDefinition().getModulus();
-  }
+    /**
+     * Gets the modulus.
+     *
+     * @return modulus
+     */
+    default BigInteger getModulus() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets the field definition.
-   *
-   * @return field definition
-   */
-  FieldDefinition getFieldDefinition();
+    /**
+     * Gets the field definition.
+     *
+     * @return field definition
+     */
+    FieldDefinition getFieldDefinition();
 }

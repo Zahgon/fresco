@@ -13,56 +13,43 @@ import java.util.Map;
  *
  * @param <ResourcePoolT> the resource pool of the original decorated suite.
  */
-public class BinarySuiteLogging<ResourcePoolT extends ResourcePool>
-    implements ProtocolSuiteBinary<ResourcePoolT>, PerformanceLogger {
+public class BinarySuiteLogging<ResourcePoolT extends ResourcePool> implements ProtocolSuiteBinary<ResourcePoolT>, PerformanceLogger {
 
-  private final ProtocolSuiteBinary<ResourcePoolT> delegateSuite;
-  private final PerformanceLoggerCountingAggregate aggregate;
+    private final ProtocolSuiteBinary<ResourcePoolT> delegateSuite;
 
-  /**
-   * Creates a new logging decorator for the protocol suite.
-   *
-   * @param protocolSuite the original protocol suite to log for.
-   */
-  public BinarySuiteLogging(ProtocolSuiteBinary<ResourcePoolT> protocolSuite) {
-    this(protocolSuite,new PerformanceLoggerCountingAggregate());
-  }
+    private final PerformanceLoggerCountingAggregate aggregate;
 
-  protected BinarySuiteLogging(ProtocolSuiteBinary<ResourcePoolT> protocolSuite,
-      PerformanceLoggerCountingAggregate aggregate) {
-    this.delegateSuite = protocolSuite;
-    this.aggregate = aggregate;
-  }
+    /**
+     * Creates a new logging decorator for the protocol suite.
+     *
+     * @param protocolSuite the original protocol suite to log for.
+     */
+    public BinarySuiteLogging(ProtocolSuiteBinary<ResourcePoolT> protocolSuite) {
+        this(protocolSuite, new PerformanceLoggerCountingAggregate());
+    }
 
-  @Override
-  public BuilderFactoryBinary init(ResourcePoolT resourcePool) {
-    BuilderFactoryBinary init = delegateSuite.init(resourcePool);
-    return new BuilderFactoryBinary() {
+    protected BinarySuiteLogging(ProtocolSuiteBinary<ResourcePoolT> protocolSuite, PerformanceLoggerCountingAggregate aggregate) {
+        this.delegateSuite = protocolSuite;
+        this.aggregate = aggregate;
+    }
 
-      BuilderFactoryBinary delegateFactory = init;
-      
-      @Override
-      public Binary createBinary(ProtocolBuilderBinary builder) {
-        BinaryLoggingDecorator binaryLogger = 
-            new BinaryLoggingDecorator(delegateFactory.createBinary(builder));
-        aggregate.add(binaryLogger);
-        return binaryLogger;
-      }
-    };
-  }
+    @Override
+    public BuilderFactoryBinary init(ResourcePoolT resourcePool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public RoundSynchronization<ResourcePoolT> createRoundSynchronization() {
-    return delegateSuite.createRoundSynchronization();
-  }
+    @Override
+    public RoundSynchronization<ResourcePoolT> createRoundSynchronization() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public void reset() {
-    aggregate.reset();
-  }
+    @Override
+    public void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public Map<String, Long> getLoggedValues() {
-    return aggregate.getLoggedValues();
-  }
+    @Override
+    public Map<String, Long> getLoggedValues() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

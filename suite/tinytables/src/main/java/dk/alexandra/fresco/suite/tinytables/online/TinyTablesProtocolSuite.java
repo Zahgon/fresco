@@ -41,46 +41,45 @@ import org.slf4j.LoggerFactory;
  *
  * @author Jonas Lindstrøm (jonas.lindstrom@alexandra.dk)
  */
-public class TinyTablesProtocolSuite
-    implements ProtocolSuite<ResourcePoolImpl, ProtocolBuilderBinary> {
+public class TinyTablesProtocolSuite implements ProtocolSuite<ResourcePoolImpl, ProtocolBuilderBinary> {
 
-  private final File tinyTablesFile;
-  private TinyTablesStorage storage;
-  private static volatile Map<Integer, TinyTablesProtocolSuite> instances = new HashMap<>();
-  private static final Logger logger = LoggerFactory.getLogger(TinyTablesProtocolSuite.class);
+    private final File tinyTablesFile;
 
-  public static TinyTablesProtocolSuite getInstance(int id) {
-    return instances.get(id);
-  }
+    private TinyTablesStorage storage;
 
-  public TinyTablesProtocolSuite(int id, File tinyTablesFile) {
-    this.tinyTablesFile = tinyTablesFile;
-    instances.put(id, this);
-  }
+    private static volatile Map<Integer, TinyTablesProtocolSuite> instances = new HashMap<>();
 
-  @Override
-  public BuilderFactory<ProtocolBuilderBinary> init(ResourcePoolImpl resourcePool) {
-    this.storage =
-        ExceptionConverter.safe(() -> loadTinyTables(tinyTablesFile), "Unable to load TinyTables");
-    BuilderFactory<ProtocolBuilderBinary> b = new TinyTablesBuilderFactory();
-    return b;
-  }
+    private static final Logger logger = LoggerFactory.getLogger(TinyTablesProtocolSuite.class);
 
-  private TinyTablesStorage loadTinyTables(File file) throws IOException, ClassNotFoundException {
-    FileInputStream fin = new FileInputStream(file);
-    ObjectInputStream is = new ObjectInputStream(fin);
-    logger.info("Loading TinyTabels from " + file);
-    TinyTablesStorage storage = (TinyTablesStorage) is.readObject();
-    is.close();
-    return storage;
-  }
+    public static TinyTablesProtocolSuite getInstance(int id) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public TinyTablesStorage getStorage() {
-    return this.storage;
-  }
+    public TinyTablesProtocolSuite(int id, File tinyTablesFile) {
+        this.tinyTablesFile = tinyTablesFile;
+        instances.put(id, this);
+    }
 
-  @Override
-  public RoundSynchronization<ResourcePoolImpl> createRoundSynchronization() {
-    return new DummyRoundSynchronization<>();
-  }
+    @Override
+    public BuilderFactory<ProtocolBuilderBinary> init(ResourcePoolImpl resourcePool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private TinyTablesStorage loadTinyTables(File file) throws IOException, ClassNotFoundException {
+        FileInputStream fin = new FileInputStream(file);
+        ObjectInputStream is = new ObjectInputStream(fin);
+        logger.info("Loading TinyTabels from " + file);
+        TinyTablesStorage storage = (TinyTablesStorage) is.readObject();
+        is.close();
+        return storage;
+    }
+
+    public TinyTablesStorage getStorage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public RoundSynchronization<ResourcePoolImpl> createRoundSynchronization() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

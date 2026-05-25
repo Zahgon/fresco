@@ -16,30 +16,24 @@ import java.util.List;
  */
 public final class MiMCConstants implements MiMCRoundConstantFactory {
 
-  private final List<BigInteger> roundConstants;
-  private final Drng drng;
+    private final List<BigInteger> roundConstants;
 
-  public MiMCConstants() {
-    this.drng = new DrngImpl(AesCtrDrbgFactory.fromDerivedSeed((byte) 0x00));
-    this.roundConstants = new ArrayList<>();
-  }
+    private final Drng drng;
 
-  /**
-   * Returns a random but deterministic constant depending on the round and the modulus.
-   *
-   * @param roundIndex the round index
-   * @param mod the modulus used in the computation
-   * @return a constant for the given round and modulus
-   */
-  @Override
-  public BigInteger getConstant(int roundIndex, BigInteger mod) {
-    if (roundIndex > roundConstants.size() - 1) {
-      int diff = roundIndex - (roundConstants.size() - 1);
-      for (int i = 0; i < diff; i++) {
-        BigInteger constant = drng.nextBigInteger(mod);
-        roundConstants.add(constant);
-      }
+    public MiMCConstants() {
+        this.drng = new DrngImpl(AesCtrDrbgFactory.fromDerivedSeed((byte) 0x00));
+        this.roundConstants = new ArrayList<>();
     }
-    return roundConstants.get(roundIndex);
-  }
+
+    /**
+     * Returns a random but deterministic constant depending on the round and the modulus.
+     *
+     * @param roundIndex the round index
+     * @param mod the modulus used in the computation
+     * @return a constant for the given round and modulus
+     */
+    @Override
+    public BigInteger getConstant(int roundIndex, BigInteger mod) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

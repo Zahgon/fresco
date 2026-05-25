@@ -26,107 +26,24 @@ import java.math.BigInteger;
  */
 public class SpdzBuilder implements BuilderFactoryNumeric {
 
-  private BasicNumericContext basicNumericContext;
+    private BasicNumericContext basicNumericContext;
 
-  SpdzBuilder(BasicNumericContext basicNumericContext) {
-    this.basicNumericContext = basicNumericContext;
-  }
+    SpdzBuilder(BasicNumericContext basicNumericContext) {
+        this.basicNumericContext = basicNumericContext;
+    }
 
-  @Override
-  public BasicNumericContext getBasicNumericContext() {
-    return basicNumericContext;
-  }
+    @Override
+    public BasicNumericContext getBasicNumericContext() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public PreprocessedValues createPreprocessedValues(ProtocolBuilderNumeric protocolBuilder) {
-    return pipeLength -> {
-      SpdzExponentiationPipeProtocol spdzExpPipeProtocol =
-          new SpdzExponentiationPipeProtocol(pipeLength);
-      return protocolBuilder.append(spdzExpPipeProtocol);
-    };
-  }
+    @Override
+    public PreprocessedValues createPreprocessedValues(ProtocolBuilderNumeric protocolBuilder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public Numeric createNumeric(ProtocolBuilderNumeric protocolBuilder) {
-    return new Numeric() {
-      @Override
-      public DRes<SInt> add(DRes<SInt> a, DRes<SInt> b) {
-        SpdzAddProtocol spdzAddProtocol = new SpdzAddProtocol(a, b);
-        return protocolBuilder.append(spdzAddProtocol);
-      }
-
-      @Override
-      public DRes<SInt> add(BigInteger a, DRes<SInt> b) {
-        SpdzAddProtocolKnownLeft spdzAddProtocolKnownLeft = new SpdzAddProtocolKnownLeft(a, b);
-        return protocolBuilder.append(spdzAddProtocolKnownLeft);
-      }
-
-      @Override
-      public DRes<SInt> sub(DRes<SInt> a, DRes<SInt> b) {
-        SpdzSubtractProtocol spdzSubtractProtocol = new SpdzSubtractProtocol(a, b);
-        return protocolBuilder.append(spdzSubtractProtocol);
-      }
-
-      @Override
-      public DRes<SInt> sub(BigInteger a, DRes<SInt> b) {
-        SpdzSubtractProtocolKnownLeft spdzSubtractProtocolKnownLeft =
-            new SpdzSubtractProtocolKnownLeft(a, b);
-        return protocolBuilder.append(spdzSubtractProtocolKnownLeft);
-      }
-
-      @Override
-      public DRes<SInt> sub(DRes<SInt> a, BigInteger b) {
-        SpdzSubtractProtocolKnownRight spdzSubtractProtocolKnownRight =
-            new SpdzSubtractProtocolKnownRight(a, b);
-        return protocolBuilder.append(spdzSubtractProtocolKnownRight);
-      }
-
-      @Override
-      public DRes<SInt> mult(DRes<SInt> a, DRes<SInt> b) {
-        SpdzMultProtocol spdzMultProtocol = new SpdzMultProtocol(a, b);
-        return protocolBuilder.append(spdzMultProtocol);
-      }
-
-      @Override
-      public DRes<SInt> mult(BigInteger a, DRes<SInt> b) {
-        SpdzMultProtocolKnownLeft spdzMultProtocol4 = new SpdzMultProtocolKnownLeft(a, b);
-        return protocolBuilder.append(spdzMultProtocol4);
-      }
-
-      @Override
-      public DRes<SInt> randomBit() {
-        return protocolBuilder.append(new SpdzRandomBitProtocol());
-      }
-
-      @Override
-      public DRes<SInt> randomElement() {
-        return protocolBuilder.append(new SpdzRandomProtocol());
-      }
-
-      @Override
-      public DRes<SInt> known(BigInteger value) {
-        return protocolBuilder.append(new SpdzKnownSIntProtocol(value));
-      }
-
-      @Override
-      public DRes<SInt> input(BigInteger value, int inputParty) {
-        SpdzInputProtocol protocol = new SpdzInputProtocol(value, inputParty);
-        return protocolBuilder.append(protocol);
-      }
-
-      @Override
-      public DRes<BigInteger> open(DRes<SInt> secretShare) {
-        SpdzOutputToAllProtocol openProtocol = new SpdzOutputToAllProtocol(secretShare);
-        return protocolBuilder.append(openProtocol);
-      }
-
-      @Override
-      public DRes<BigInteger> open(DRes<SInt> secretShare, int outputParty) {
-        SpdzOutputSingleProtocol openProtocol = new SpdzOutputSingleProtocol(secretShare,
-            outputParty);
-        return protocolBuilder.append(openProtocol);
-      }
-    };
-  }
-
+    @Override
+    public Numeric createNumeric(ProtocolBuilderNumeric protocolBuilder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

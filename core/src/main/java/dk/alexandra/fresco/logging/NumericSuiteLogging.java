@@ -14,60 +14,43 @@ import java.util.Map;
  *
  * @param <ResourcePoolT> the resource pool of the original decorated suite.
  */
-public class NumericSuiteLogging<ResourcePoolT extends NumericResourcePool>
-    implements ProtocolSuiteNumeric<ResourcePoolT>, PerformanceLogger {
+public class NumericSuiteLogging<ResourcePoolT extends NumericResourcePool> implements ProtocolSuiteNumeric<ResourcePoolT>, PerformanceLogger {
 
-  private final ProtocolSuiteNumeric<ResourcePoolT> delegateSuite;
-  private final PerformanceLoggerCountingAggregate aggregate;
+    private final ProtocolSuiteNumeric<ResourcePoolT> delegateSuite;
 
-  /**
-   * Creates a new logging decorator for the protocol suite.
-   *
-   * @param protocolSuite the original protocol suite to log for.
-   */
-  public NumericSuiteLogging(ProtocolSuiteNumeric<ResourcePoolT> protocolSuite) {
-    this(protocolSuite, new PerformanceLoggerCountingAggregate());
-  }
+    private final PerformanceLoggerCountingAggregate aggregate;
 
-  NumericSuiteLogging(ProtocolSuiteNumeric<ResourcePoolT> protocolSuite,
-      PerformanceLoggerCountingAggregate aggregate) {
-    this.delegateSuite = protocolSuite;
-    this.aggregate = aggregate;
+    /**
+     * Creates a new logging decorator for the protocol suite.
+     *
+     * @param protocolSuite the original protocol suite to log for.
+     */
+    public NumericSuiteLogging(ProtocolSuiteNumeric<ResourcePoolT> protocolSuite) {
+        this(protocolSuite, new PerformanceLoggerCountingAggregate());
+    }
 
-  }
+    NumericSuiteLogging(ProtocolSuiteNumeric<ResourcePoolT> protocolSuite, PerformanceLoggerCountingAggregate aggregate) {
+        this.delegateSuite = protocolSuite;
+        this.aggregate = aggregate;
+    }
 
-  @Override
-  public BuilderFactoryNumeric init(ResourcePoolT resourcePool) {
-    final BuilderFactoryNumeric delegateFactory = delegateSuite.init(resourcePool);
-    return new BuilderFactoryNumeric() {
+    @Override
+    public BuilderFactoryNumeric init(ResourcePoolT resourcePool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-      @Override
-      public BasicNumericContext getBasicNumericContext() {
-        return delegateFactory.getBasicNumericContext();
-      }
+    @Override
+    public RoundSynchronization<ResourcePoolT> createRoundSynchronization() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-      @Override
-      public Numeric createNumeric(ProtocolBuilderNumeric builder) {
-        NumericLoggingDecorator numericLoggingDecorator =
-            new NumericLoggingDecorator(delegateFactory.createNumeric(builder));
-        aggregate.add(numericLoggingDecorator);
-        return numericLoggingDecorator;
-      }
-    };
-  }
+    @Override
+    public void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public RoundSynchronization<ResourcePoolT> createRoundSynchronization() {
-    return delegateSuite.createRoundSynchronization();
-  }
-
-  @Override
-  public void reset() {
-    aggregate.reset();
-  }
-
-  @Override
-  public Map<String, Long> getLoggedValues() {
-    return aggregate.getLoggedValues();
-  }
+    @Override
+    public Map<String, Long> getLoggedValues() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -6,61 +6,62 @@ package dk.alexandra.fresco.tools.mascot;
  */
 public class MascotSecurityParameters {
 
-  private final int lambdaSecurityParam;
-  private final int prgSeedLength;
-  private final int numCandidatesPerTriple;
+    private final int lambdaSecurityParam;
 
-  /**
-   * Creates new {@link MascotSecurityParameters}.
-   *
-   * @param lambdaSecurityParam OT security parameter num bits (lambda in Mascot paper)
-   * @param prgSeedLength bit length of seed used to underlying prg
-   * @param numCandidatesPerTriple number of factors that go into Sacrifice step of Protocol 4
-   *     (tau in Mascot paper) For each triple we generate, we will generate and
-   *     numCandidatesPerTriple - 1 triples for a single right factor and sacrifice these to
-   *     authenticate the triple.
-   */
-  public MascotSecurityParameters(
-      int lambdaSecurityParam, int prgSeedLength, int numCandidatesPerTriple) {
-    this.lambdaSecurityParam = lambdaSecurityParam;
-    this.prgSeedLength = prgSeedLength;
-    this.numCandidatesPerTriple = numCandidatesPerTriple;
-  }
+    private final int prgSeedLength;
 
-  /**
-   * Creates new {@link MascotSecurityParameters} with realistic parameters (based on paper
-   * recommendations).
-   */
-  public MascotSecurityParameters() {
-    this(64, 256, 3);
-  }
+    private final int numCandidatesPerTriple;
 
-  /**
-   * Gets OT security parameter num bits (lambda in Mascot paper).
-   *
-   * @return lambda security parameter
-   */
-  public int getLambdaSecurityParam() {
-    return lambdaSecurityParam;
-  }
+    /**
+     * Creates new {@link MascotSecurityParameters}.
+     *
+     * @param lambdaSecurityParam OT security parameter num bits (lambda in Mascot paper)
+     * @param prgSeedLength bit length of seed used to underlying prg
+     * @param numCandidatesPerTriple number of factors that go into Sacrifice step of Protocol 4
+     *     (tau in Mascot paper) For each triple we generate, we will generate and
+     *     numCandidatesPerTriple - 1 triples for a single right factor and sacrifice these to
+     *     authenticate the triple.
+     */
+    public MascotSecurityParameters(int lambdaSecurityParam, int prgSeedLength, int numCandidatesPerTriple) {
+        this.lambdaSecurityParam = lambdaSecurityParam;
+        this.prgSeedLength = prgSeedLength;
+        this.numCandidatesPerTriple = numCandidatesPerTriple;
+    }
 
-  /**
-   * Gets bit length of seed used to underlying prg.
-   *
-   * @return prg seed bit length
-   */
-  public int getPrgSeedLength() {
-    return prgSeedLength;
-  }
+    /**
+     * Creates new {@link MascotSecurityParameters} with realistic parameters (based on paper
+     * recommendations).
+     */
+    public MascotSecurityParameters() {
+        this(64, 256, 3);
+    }
 
-  /**
-   * Gets number of factors that go into sacrifice step of Protocol 4 (tau in Mascot paper). <p> For
-   * each triple we generate, we will generate and numCandidatesPerTriple - 1 triples for a single
-   * right factor and sacrifice these to authenticate the triple.</p>
-   *
-   * @return number of factors
-   */
-  public int getNumCandidatesPerTriple() {
-    return numCandidatesPerTriple;
-  }
+    /**
+     * Gets OT security parameter num bits (lambda in Mascot paper).
+     *
+     * @return lambda security parameter
+     */
+    public int getLambdaSecurityParam() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Gets bit length of seed used to underlying prg.
+     *
+     * @return prg seed bit length
+     */
+    public int getPrgSeedLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Gets number of factors that go into sacrifice step of Protocol 4 (tau in Mascot paper). <p> For
+     * each triple we generate, we will generate and numCandidatesPerTriple - 1 triples for a single
+     * right factor and sacrifice these to authenticate the triple.</p>
+     *
+     * @return number of factors
+     */
+    public int getNumCandidatesPerTriple() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -4,45 +4,39 @@ import dk.alexandra.fresco.framework.DRes;
 
 public class Pair<S, T> {
 
-  private final S first;
-  private final T second;
+    private final S first;
 
-  public Pair(S first, T second) {
-    this.first = first;
-    this.second = second;
-  }
+    private final T second;
 
-  public static <S, T> DRes<Pair<S, T>> lazy(S first, T second) {
-    return () -> new Pair<>(first, second);
-  }
-
-  public S getFirst() {
-    return first;
-  }
-
-  public T getSecond() {
-    return second;
-  }
-
-  @Override
-  public boolean equals(Object obj) {
-    if (obj instanceof Pair<?, ?>) {
-      Pair<?, ?> other = (Pair<?, ?>) obj;
-      if (other.getFirst().equals(first) && other.getSecond().equals(second)) {
-        return true;
-      }
+    public Pair(S first, T second) {
+        this.first = first;
+        this.second = second;
     }
-    return false;
-  }
 
-  @Override
-  public String toString() {
-    return "<" + first + ", " + second + ">";
-  }
+    public static <S, T> DRes<Pair<S, T>> lazy(S first, T second) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public int hashCode() {
-    return (first.hashCode() + second.hashCode()) % Integer.MAX_VALUE;
-  }
+    public S getFirst() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public T getSecond() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

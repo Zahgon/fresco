@@ -14,29 +14,17 @@ import java.util.List;
  */
 public class Variance implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  private final List<DRes<SInt>> data;
-  private final DRes<SInt> mean;
+    private final List<DRes<SInt>> data;
 
-  public Variance(List<DRes<SInt>> data, DRes<SInt> mean) {
-    this.data = data;
-    this.mean = mean;
-  }
+    private final DRes<SInt> mean;
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    return builder.par((par) -> {
-      List<DRes<SInt>> terms = new ArrayList<>(data.size());
-      for (DRes<SInt> value : data) {
-        DRes<SInt> term = par.seq((seq) -> {
-          Numeric numeric = seq.numeric();
-          DRes<SInt> tmp = numeric.sub(value, mean);
-          return numeric.mult(tmp, tmp);
-        });
-        terms.add(term);
-      }
-      return () -> terms;
-    }).seq((seq, terms) -> seq.seq(new Mean(terms, data.size() - 1))
-    );
-  }
+    public Variance(List<DRes<SInt>> data, DRes<SInt> mean) {
+        this.data = data;
+        this.mean = mean;
+    }
 
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

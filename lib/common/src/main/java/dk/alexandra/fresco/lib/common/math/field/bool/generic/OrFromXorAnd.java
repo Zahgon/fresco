@@ -13,23 +13,19 @@ import dk.alexandra.fresco.framework.value.SBool;
  *
  * (a AND b) XOR a XOR b
  */
-public class OrFromXorAnd implements
-    dk.alexandra.fresco.framework.builder.Computation<SBool, ProtocolBuilderBinary> {
+public class OrFromXorAnd implements dk.alexandra.fresco.framework.builder.Computation<SBool, ProtocolBuilderBinary> {
 
-  private DRes<SBool> inA;
-  private DRes<SBool> inB;
+    private DRes<SBool> inA;
 
-  public OrFromXorAnd(DRes<SBool> inA, DRes<SBool> inB) {
-    this.inA = inA;
-    this.inB = inB;
-  }
+    private DRes<SBool> inB;
 
-  @Override
-  public DRes<SBool> buildComputation(ProtocolBuilderBinary builder) {
+    public OrFromXorAnd(DRes<SBool> inA, DRes<SBool> inB) {
+        this.inA = inA;
+        this.inB = inB;
+    }
 
-    DRes<SBool> t0 = builder.binary().and(inA, inB);
-    DRes<SBool> t1 = builder.binary().xor(inA, inB);
-    
-    return builder.binary().xor(t0, t1);
-  }
+    @Override
+    public DRes<SBool> buildComputation(ProtocolBuilderBinary builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

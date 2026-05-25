@@ -10,92 +10,83 @@ import java.io.Serializable;
  */
 public class SpdzSInt implements SInt, Serializable {
 
-  private static final long serialVersionUID = 8828769687281856043L;
-  private final FieldElement share;
-  private final FieldElement mac;
+    private static final long serialVersionUID = 8828769687281856043L;
 
-  /**
-   * Create a SpdzSInt containing a share, mac and modulus.
-   *
-   * @param share The share
-   * @param mac The mac
-   */
-  public SpdzSInt(FieldElement share, FieldElement mac) {
-    this.share = share;
-    this.mac = mac;
-  }
+    private final FieldElement share;
 
-  public FieldElement getShare() {
-    return share;
-  }
+    private final FieldElement mac;
 
-  public FieldElement getMac() {
-    return mac;
-  }
-
-  /**
-   * Adds two {@link SpdzSInt} instances.
-   *
-   * @param e The value to add
-   * @return The sum
-   */
-  public SpdzSInt add(SpdzSInt e) {
-    FieldElement share = this.share.add(e.getShare());
-    FieldElement mac = this.mac.add(e.getMac());
-    return new SpdzSInt(share, mac);
-  }
-
-  /**
-   * Add a public value to this {@link SpdzSInt}.
-   *
-   * @param e The value to add
-   * @param id The party id (used to determine if this call was made by party 1 or not)
-   * @return The sum
-   */
-  public SpdzSInt add(SpdzSInt e, int id) {
-    FieldElement share = this.share;
-    FieldElement mac = this.mac.add(e.getMac());
-    if (id == 1) {
-      share = share.add(e.getShare());
+    /**
+     * Create a SpdzSInt containing a share, mac and modulus.
+     *
+     * @param share The share
+     * @param mac The mac
+     */
+    public SpdzSInt(FieldElement share, FieldElement mac) {
+        this.share = share;
+        this.mac = mac;
     }
-    return new SpdzSInt(share, mac);
-  }
 
-  /**
-   * Subtract a {@link SpdzSInt} from this value.
-   *
-   * @param e The value to subtract
-   * @return The difference
-   */
-  public SpdzSInt subtract(SpdzSInt e) {
-    FieldElement share = this.share.subtract(e.getShare());
-    FieldElement mac = this.mac.subtract(e.getMac());
-    return new SpdzSInt(share, mac);
-  }
+    public FieldElement getShare() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Multiply this {@link SpdzSInt} with a constant.
-   *
-   * @param c The constant to multiply
-   * @return The product
-   */
-  public SpdzSInt multiply(FieldElement c) {
-    FieldElement share = this.share.multiply(c);
-    FieldElement mac = this.mac.multiply(c);
-    return new SpdzSInt(share, mac);
-  }
+    public FieldElement getMac() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String toString() {
-    return "spdz(" + share + ", " + mac + ")";
-  }
+    /**
+     * Adds two {@link SpdzSInt} instances.
+     *
+     * @param e The value to add
+     * @return The sum
+     */
+    public SpdzSInt add(SpdzSInt e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public SInt out() {
-    return this;
-  }
+    /**
+     * Add a public value to this {@link SpdzSInt}.
+     *
+     * @param e The value to add
+     * @param id The party id (used to determine if this call was made by party 1 or not)
+     * @return The sum
+     */
+    public SpdzSInt add(SpdzSInt e, int id) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public byte[] serializeShare(ByteSerializer<FieldElement> serializer) {
-    return serializer.serialize(getShare());
-  }
+    /**
+     * Subtract a {@link SpdzSInt} from this value.
+     *
+     * @param e The value to subtract
+     * @return The difference
+     */
+    public SpdzSInt subtract(SpdzSInt e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Multiply this {@link SpdzSInt} with a constant.
+     *
+     * @param c The constant to multiply
+     * @return The product
+     */
+    public SpdzSInt multiply(FieldElement c) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SInt out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public byte[] serializeShare(ByteSerializer<FieldElement> serializer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

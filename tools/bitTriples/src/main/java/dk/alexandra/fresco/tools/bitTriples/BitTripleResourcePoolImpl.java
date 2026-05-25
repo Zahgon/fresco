@@ -19,104 +19,74 @@ import java.security.MessageDigest;
 
 public class BitTripleResourcePoolImpl extends ResourcePoolImpl implements BitTripleResourcePool {
 
-  private final int instanceId;
-  private final BytePrg localSampler;
-  private final MessageDigest messageDigest;
-  private final BitTripleSecurityParameters bitTripleSecurityParameters;
-  private final Drbg drbg;
+    private final int instanceId;
 
-  /**
-   * Creates new {@link BitTripleResourcePoolImpl}.
-   *
-   * @param myId                        this party's id
-   * @param noOfParties                 number of parties
-   * @param instanceId                  the instance ID which is unique for this particular resource
-   *                                    pool object, but only in the given execution.
-   * @param drbg                        source of randomness - Must be initiated with same seed
-   * @param bitTripleSecurityParameters mascot security parameters
-   *                                    ({@link BitTripleSecurityParameters})
-   */
-  public BitTripleResourcePoolImpl(
-      int myId,
-      int noOfParties,
-      int instanceId,
-      Drbg drbg,
-      BitTripleSecurityParameters bitTripleSecurityParameters) {
-    super(myId, noOfParties);
-    ValidationUtils.assertValidId(myId, noOfParties);
-    this.drbg = drbg;
-    this.instanceId = instanceId;
-    this.bitTripleSecurityParameters = bitTripleSecurityParameters;
-    this.localSampler = new BytePrgImpl(drbg);
-    this.messageDigest =
-        ExceptionConverter.safe(
-            () -> MessageDigest.getInstance("SHA-256"),
-            "Configuration error, SHA-256 is needed for Mascot");
-  }
+    private final BytePrg localSampler;
 
-  @Override
-  public int getInstanceId() {
-    return instanceId;
-  }
+    private final MessageDigest messageDigest;
 
-  @Override
-  public int getComputationalSecurityBitParameter() {
-    return bitTripleSecurityParameters.getComputationalSecurityBitParameter();
-  }
+    private final BitTripleSecurityParameters bitTripleSecurityParameters;
 
-  @Override
-  public int getStatisticalSecurityByteParameter() {
-    return bitTripleSecurityParameters.getStatisticalSecurityByteParameter();
-  }
+    private final Drbg drbg;
 
-  @Override
-  public BytePrg getLocalSampler() {
-    return localSampler;
-  }
-
-  @Override
-  public CoteFactory createCote(int otherId, Network network, StrictBitVector choices) {
-    if (getMyId() == otherId) {
-      throw new IllegalArgumentException("Cannot initialize with self");
+    /**
+     * Creates new {@link BitTripleResourcePoolImpl}.
+     *
+     * @param myId                        this party's id
+     * @param noOfParties                 number of parties
+     * @param instanceId                  the instance ID which is unique for this particular resource
+     *                                    pool object, but only in the given execution.
+     * @param drbg                        source of randomness - Must be initiated with same seed
+     * @param bitTripleSecurityParameters mascot security parameters
+     *                                    ({@link BitTripleSecurityParameters})
+     */
+    public BitTripleResourcePoolImpl(int myId, int noOfParties, int instanceId, Drbg drbg, BitTripleSecurityParameters bitTripleSecurityParameters) {
+        super(myId, noOfParties);
+        ValidationUtils.assertValidId(myId, noOfParties);
+        this.drbg = drbg;
+        this.instanceId = instanceId;
+        this.bitTripleSecurityParameters = bitTripleSecurityParameters;
+        this.localSampler = new BytePrgImpl(drbg);
+        this.messageDigest = ExceptionConverter.safe(() -> MessageDigest.getInstance("SHA-256"), "Configuration error, SHA-256 is needed for Mascot");
     }
-    CoinTossing ct = new CoinTossing(getMyId(), otherId, getRandomGenerator());
-    ct.initialize(network);
-    AbstractNaorPinkasOT ot =
-        new BigIntNaorPinkas(otherId, getRandomGenerator(), network);
-    RotList currentSeedOts = new RotList(drbg, choices.getSize(), choices);
-    if (getMyId() < otherId) {
-      currentSeedOts.send(ot);
-      currentSeedOts.receive(ot);
-    } else {
-      currentSeedOts.receive(ot);
-      currentSeedOts.send(ot);
+
+    @Override
+    public int getInstanceId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    OtExtensionResourcePool otResources =
-        new BristolOtExtensionResourcePool(
-            getMyId(),
-            otherId,
-            choices.getSize(),
-            getStatisticalSecurityByteParameter(),
-            getInstanceId(),
-            getRandomGenerator(),
-            ct,
-            currentSeedOts);
 
-    return new CoteFactory(otResources, network);
-  }
+    @Override
+    public int getComputationalSecurityBitParameter() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public Drbg getRandomGenerator() {
-    return drbg;
-  }
+    @Override
+    public int getStatisticalSecurityByteParameter() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public MessageDigest getMessageDigest() {
-    return messageDigest;
-  }
+    @Override
+    public BytePrg getLocalSampler() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public int getPrgSeedBitLength() {
-    return bitTripleSecurityParameters.getPrgSeedBitLength();
-  }
+    @Override
+    public CoteFactory createCote(int otherId, Network network, StrictBitVector choices) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Drbg getRandomGenerator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public MessageDigest getMessageDigest() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int getPrgSeedBitLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

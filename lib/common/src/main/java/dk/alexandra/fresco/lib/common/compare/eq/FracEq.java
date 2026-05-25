@@ -17,34 +17,24 @@ import dk.alexandra.fresco.lib.common.compare.Comparison;
  */
 public class FracEq implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  private final DRes<SInt> n0, d0, n1, d1;
+    private final DRes<SInt> n0, d0, n1, d1;
 
-  /**
-   * @param n0 numerator of first fraction
-   * @param d0 denominator of first fraction
-   * @param n1 numerator of first fraction
-   * @param d1 denominator of first fraction
-   */
-  public FracEq(DRes<SInt> n0, DRes<SInt> d0, DRes<SInt> n1,
-      DRes<SInt> d1) {
-    super();
-    this.n0 = n0;
-    this.d0 = d0;
-    this.n1 = n1;
-    this.d1 = d1;
-  }
+    /**
+     * @param n0 numerator of first fraction
+     * @param d0 denominator of first fraction
+     * @param n1 numerator of first fraction
+     * @param d1 denominator of first fraction
+     */
+    public FracEq(DRes<SInt> n0, DRes<SInt> d0, DRes<SInt> n1, DRes<SInt> d1) {
+        super();
+        this.n0 = n0;
+        this.d0 = d0;
+        this.n1 = n1;
+        this.d1 = d1;
+    }
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    return builder.par(par -> {
-      Numeric numeric = par.numeric();
-      return Pair.lazy(
-          numeric.mult(d0, n1),
-          numeric.mult(d1, n0)
-      );
-    }).seq((seq, pair) ->
-        Comparison.using(seq).equals(pair.getFirst(), pair.getSecond())
-    );
-  }
-
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

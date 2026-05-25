@@ -9,32 +9,33 @@ import dk.alexandra.fresco.tools.ot.base.DummyOt;
  * give a network supplier, rather than a direct network during construction.
  */
 public class TinyTablesDummyOt implements TinyTablesOt {
-  private final int otherId;
-  private DummyOt ot;
 
-  /**
-   * Construct an insecure dummy OT object based on a real network.
-   *
-   * @param otherId
-   *          The ID of the other party
-   */
-  public TinyTablesDummyOt(int otherId) {
-    this.otherId = otherId;
-  }
+    private final int otherId;
 
-  @Override
-  public void init(Network network) {
-    ot = new DummyOt(otherId, network);
-  }
+    private DummyOt ot;
 
-  @Override
-  public void send(StrictBitVector messageZero, StrictBitVector messageOne) {
-    ot.send(messageZero, messageOne);
-  }
+    /**
+     * Construct an insecure dummy OT object based on a real network.
+     *
+     * @param otherId
+     *          The ID of the other party
+     */
+    public TinyTablesDummyOt(int otherId) {
+        this.otherId = otherId;
+    }
 
-  @Override
-  public StrictBitVector receive(boolean choiceBit) {
-    return ot.receive(choiceBit);
-  }
+    @Override
+    public void init(Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public void send(StrictBitVector messageZero, StrictBitVector messageOne) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public StrictBitVector receive(boolean choiceBit) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

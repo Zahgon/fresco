@@ -26,100 +26,31 @@ import java.util.Objects;
  *
  * @param <PlainT> the type representing open values
  */
-public class Spdz2kBuilder<PlainT extends CompUInt<?, ?, PlainT>> implements
-    BuilderFactoryNumeric {
+public class Spdz2kBuilder<PlainT extends CompUInt<?, ?, PlainT>> implements BuilderFactoryNumeric {
 
-  private final CompUIntFactory<PlainT> factory;
-  private final BasicNumericContext numericContext;
+    private final CompUIntFactory<PlainT> factory;
 
-  public Spdz2kBuilder(CompUIntFactory<PlainT> factory, BasicNumericContext numericContext) {
-    this.factory = factory;
-    this.numericContext = numericContext;
-  }
+    private final BasicNumericContext numericContext;
 
-  @Override
-  public BasicNumericContext getBasicNumericContext() {
-    return numericContext;
-  }
+    public Spdz2kBuilder(CompUIntFactory<PlainT> factory, BasicNumericContext numericContext) {
+        this.factory = factory;
+        this.numericContext = numericContext;
+    }
 
-  @Override
-  public Numeric createNumeric(ProtocolBuilderNumeric builder) {
-    return new Numeric() {
-      @Override
-      public DRes<SInt> add(DRes<SInt> a, DRes<SInt> b) {
-        return () -> toSpdz2kSInt(a).add(toSpdz2kSInt(b));
-      }
+    @Override
+    public BasicNumericContext getBasicNumericContext() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-      @Override
-      public DRes<SInt> add(BigInteger a, DRes<SInt> b) {
-        return builder.append(new Spdz2kAddKnownProtocol<>(factory.createElement(a), b));
-      }
+    @Override
+    public Numeric createNumeric(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-      @Override
-      public DRes<SInt> sub(DRes<SInt> a, DRes<SInt> b) {
-        return () -> (toSpdz2kSInt(a)).subtract(toSpdz2kSInt(b));
-      }
-
-      @Override
-      public DRes<SInt> sub(BigInteger a, DRes<SInt> b) {
-        return builder.append(
-            new Spdz2kSubtractFromKnownProtocol<>(factory.createElement(a), b));
-      }
-
-      @Override
-      public DRes<SInt> sub(DRes<SInt> a, BigInteger b) {
-        return builder.append(
-            new Spdz2kAddKnownProtocol<>(factory.createElement(b).negateUInt(), a));
-      }
-
-      @Override
-      public DRes<SInt> mult(DRes<SInt> a, DRes<SInt> b) {
-        return builder.append(new Spdz2kMultiplyProtocol<>(a, b));
-      }
-
-      @Override
-      public DRes<SInt> mult(BigInteger a, DRes<SInt> b) {
-        return () -> toSpdz2kSInt(b).multiply(factory.createElement(a));
-      }
-
-      @Override
-      public DRes<SInt> randomBit() {
-        return builder.append(new Spdz2kRandomBitProtocol<>());
-      }
-
-      @Override
-      public DRes<SInt> randomElement() {
-        return builder.append(new Spdz2kRandomElementProtocol<>());
-      }
-
-      @Override
-      public DRes<SInt> known(BigInteger value) {
-        return builder.append(new Spdz2kKnownSIntProtocol<>(factory.createElement(value)));
-      }
-
-      @Override
-      public DRes<SInt> input(BigInteger value, int inputParty) {
-        return builder.seq(
-            new Spdz2kInputComputation<>(factory.createElement(value), inputParty)
-        );
-      }
-
-      @Override
-      public DRes<BigInteger> open(DRes<SInt> secretShare) {
-        return builder.append(new Spdz2kOutputToAllProtocol<>(secretShare));
-      }
-
-      @Override
-      public DRes<BigInteger> open(DRes<SInt> secretShare, int outputParty) {
-        return builder.append(new Spdz2kOutputSinglePartyProtocol<>(secretShare, outputParty));
-      }
-    };
-  }
-
-  /**
-   * Get result from deferred and downcast result to {@link Spdz2kSInt<PlainT>}.
-   */
-  private Spdz2kSInt<PlainT> toSpdz2kSInt(DRes<SInt> value) {
-    return Objects.requireNonNull((Spdz2kSInt<PlainT>) value.out());
-  }
+    /**
+     * Get result from deferred and downcast result to {@link Spdz2kSInt<PlainT>}.
+     */
+    private Spdz2kSInt<PlainT> toSpdz2kSInt(DRes<SInt> value) {
+        return Objects.requireNonNull((Spdz2kSInt<PlainT>) value.out());
+    }
 }

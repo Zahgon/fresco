@@ -22,62 +22,42 @@ import dk.alexandra.fresco.suite.tinytables.prepro.datatypes.TinyTablesPreproSBo
  */
 public class TinyTablesPreproANDProtocol extends TinyTablesPreproProtocol<SBool> {
 
-  private DRes<SBool> inLeft, inRight;
-  private TinyTablesPreproSBool out;
+    private DRes<SBool> inLeft, inRight;
 
-  public TinyTablesPreproANDProtocol(int id, DRes<SBool> inLeft, DRes<SBool> inRight) {
-    super();
-    this.id = id;
-    this.inLeft = inLeft;
-    this.inRight = inRight;
-  }
+    private TinyTablesPreproSBool out;
 
-  public TinyTablesPreproSBool getInLeft() {
-    return (TinyTablesPreproSBool) inLeft.out();
-  }
+    public TinyTablesPreproANDProtocol(int id, DRes<SBool> inLeft, DRes<SBool> inRight) {
+        super();
+        this.id = id;
+        this.inLeft = inLeft;
+        this.inRight = inRight;
+    }
 
-  public TinyTablesPreproSBool getInRight() {
-    return (TinyTablesPreproSBool) inRight.out();
-  }
+    public TinyTablesPreproSBool getInLeft() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public SBool out() {
-    return out;
-  }
+    public TinyTablesPreproSBool getInRight() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public EvaluationStatus evaluate(
-      int round, TinyTablesPreproResourcePool resourcePool, Network network) {
+    @Override
+    public SBool out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    /*
-     * Here we only pick the mask of the output wire. The TinyTable is calculated after all AND
-     * gates has been preprocessed.
+    @Override
+    public EvaluationStatus evaluate(int round, TinyTablesPreproResourcePool resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Calculate the TinyTable for this gate.
+     *
+     * @param playerId The ID of this player.
+     * @param product A share of the product of input values for this gate.
      */
-    boolean rO = resourcePool.getDrng().nextBit();
-    out = new TinyTablesPreproSBool(TinyTablesElement.getInstance(rO));
-
-    /*
-     * We need to finish the processing of this gate after all preprocessing is done (see
-     * calculateTinyTable). To do this, we keep a reference to all AND gates.
-     */
-    resourcePool.addAndProtocol(this);
-
-    return EvaluationStatus.IS_DONE;
-  }
-
-  /**
-   * Calculate the TinyTable for this gate.
-   *
-   * @param playerId The ID of this player.
-   * @param product A share of the product of input values for this gate.
-   */
-  public TinyTable calculateTinyTable(int playerId, TinyTablesElement product) {
-
-    TinyTablesElement[] entries = new TinyTablesElement[4];
-    entries[0] = product.add(this.out.getValue());
-    entries[1] = entries[0].add(getInLeft().getValue());
-    entries[2] = entries[0].add(getInRight().getValue());
-    entries[3] = entries[0].add(getInLeft().getValue()).add(getInRight().getValue()).not(playerId);
-    return new TinyTable(entries);
-  }
+    public TinyTable calculateTinyTable(int playerId, TinyTablesElement product) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

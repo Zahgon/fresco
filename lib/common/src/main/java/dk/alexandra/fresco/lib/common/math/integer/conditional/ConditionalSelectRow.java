@@ -12,31 +12,23 @@ import java.util.List;
  * Does a conditional select on two lists rather than on two numbers. Equivalent to the java
  * expression: <code>condition ? left : right</code>
  */
-public class ConditionalSelectRow<T extends DRes<SInt>>
-    implements ComputationParallel<List<DRes<SInt>>, ProtocolBuilderNumeric> {
+public class ConditionalSelectRow<T extends DRes<SInt>> implements ComputationParallel<List<DRes<SInt>>, ProtocolBuilderNumeric> {
 
-  private final DRes<SInt> condition;
-  private final DRes<List<T>> left;
-  private final DRes<List<T>> right;
+    private final DRes<SInt> condition;
 
-  public ConditionalSelectRow(DRes<SInt> selector,
-      DRes<List<T>> left,
-      DRes<List<T>> right) {
-    // TODO: throw if different sizes
-    this.condition = selector;
-    this.left = left;
-    this.right = right;
-  }
+    private final DRes<List<T>> left;
 
-  @Override
-  public DRes<List<DRes<SInt>>> buildComputation(ProtocolBuilderNumeric builder) {
-    List<DRes<SInt>> selected = new ArrayList<>();
-    List<? extends DRes<SInt>> leftOut = left.out();
-    List<? extends DRes<SInt>> rightOut = right.out();
-    AdvancedNumeric advancedNumeric = AdvancedNumeric.using(builder);
-    for (int i = 0; i < leftOut.size(); i++) {
-      selected.add(advancedNumeric.condSelect(condition, leftOut.get(i), rightOut.get(i)));
+    private final DRes<List<T>> right;
+
+    public ConditionalSelectRow(DRes<SInt> selector, DRes<List<T>> left, DRes<List<T>> right) {
+        // TODO: throw if different sizes
+        this.condition = selector;
+        this.left = left;
+        this.right = right;
     }
-    return () -> selected;
-  }
+
+    @Override
+    public DRes<List<DRes<SInt>>> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -5,84 +5,82 @@ import java.math.BigInteger;
 
 final class MersennePrimeFieldElement implements FieldElement {
 
-  private final BigInteger value;
-  private final MersennePrimeModulus modulus;
+    private final BigInteger value;
 
-  private MersennePrimeFieldElement(BigInteger value, MersennePrimeModulus modulus) {
-    if (value.signum() < 0) {
-      BigInteger positiveValue = modulus.ensureInField(value.abs());
-      this.value = modulus.getPrime().subtract(positiveValue);
-    } else {
-      this.value = modulus.ensureInField(value);
+    private final MersennePrimeModulus modulus;
+
+    private MersennePrimeFieldElement(BigInteger value, MersennePrimeModulus modulus) {
+        if (value.signum() < 0) {
+            BigInteger positiveValue = modulus.ensureInField(value.abs());
+            this.value = modulus.getPrime().subtract(positiveValue);
+        } else {
+            this.value = modulus.ensureInField(value);
+        }
+        this.modulus = modulus;
     }
-    this.modulus = modulus;
-  }
 
-  private FieldElement create(BigInteger value) {
-    return new MersennePrimeFieldElement(value, modulus);
-  }
+    private FieldElement create(BigInteger value) {
+        return new MersennePrimeFieldElement(value, modulus);
+    }
 
-  static FieldElement create(BigInteger value, MersennePrimeModulus modulus) {
-    return new MersennePrimeFieldElement(value, modulus);
-  }
+    static FieldElement create(BigInteger value, MersennePrimeModulus modulus) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  static FieldElement create(long value, MersennePrimeModulus modulus) {
-    return create(BigInteger.valueOf(value), modulus);
-  }
+    static FieldElement create(long value, MersennePrimeModulus modulus) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  static FieldElement create(String string, MersennePrimeModulus modulus) {
-    return create(new BigInteger(string), modulus);
-  }
+    static FieldElement create(String string, MersennePrimeModulus modulus) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement add(FieldElement operand) {
-    return create(value.add(operand.toBigInteger()));
-  }
+    @Override
+    public FieldElement add(FieldElement operand) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement subtract(FieldElement operand) {
-    return create(value.subtract(operand.toBigInteger()));
-  }
+    @Override
+    public FieldElement subtract(FieldElement operand) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement negate() {
-    return create(getModulus().subtract(value));
-  }
+    @Override
+    public FieldElement negate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement multiply(FieldElement operand) {
-    return create(value.multiply(operand.toBigInteger()));
-  }
+    @Override
+    public FieldElement multiply(FieldElement operand) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement sqrt() {
-    return create(MathUtils.modularSqrt(value, getModulus()));
-  }
+    @Override
+    public FieldElement sqrt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement modInverse() {
-    return create(modulus.inverse(value));
-  }
+    @Override
+    public FieldElement modInverse() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public boolean isZero() {
-    return BigInteger.ZERO.equals(value);
-  }
+    @Override
+    public boolean isZero() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public BigInteger toBigInteger() {
-    return value;
-  }
+    @Override
+    public BigInteger toBigInteger() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private BigInteger getModulus() {
-    return modulus.getPrime();
-  }
+    private BigInteger getModulus() {
+        return modulus.getPrime();
+    }
 
-  @Override
-  public String toString() {
-    return "MersennePrimeFieldElement{"
-        + "value=" + value
-        + ", modulus =" + modulus
-        + '}';
-  }
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

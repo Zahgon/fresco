@@ -10,35 +10,29 @@ import java.util.stream.Stream;
  */
 public interface Addable<T> {
 
-  T add(T other);
+    T add(T other);
 
-  /**
-   * Computes sum of values in stream.
-   */
-  static <A extends Addable<A>> A sum(Stream<A> summands) {
-    return summands.reduce(Addable::add).get();
-  }
-
-  /**
-   * Computes sum of values in list.
-   */
-  static <A extends Addable<A>> A sum(List<A> summands) {
-    return sum(summands.stream());
-  }
-
-  /**
-   * Adds up elements in each column.
-   *
-   * @param rows rows to be added up
-   * @return sum of rows
-   */
-  static <A extends Addable<A>> List<A> sumRows(List<List<A>> rows) {
-    List<List<A>> tilted = TransposeUtils.transpose(rows);
-    List<A> sums = new ArrayList<>(tilted.size());
-    for (List<A> row : tilted) {
-      sums.add(sum(row));
+    /**
+     * Computes sum of values in stream.
+     */
+    static <A extends Addable<A>> A sum(Stream<A> summands) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return sums;
-  }
 
+    /**
+     * Computes sum of values in list.
+     */
+    static <A extends Addable<A>> A sum(List<A> summands) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Adds up elements in each column.
+     *
+     * @param rows rows to be added up
+     * @return sum of rows
+     */
+    static <A extends Addable<A>> List<A> sumRows(List<List<A>> rows) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

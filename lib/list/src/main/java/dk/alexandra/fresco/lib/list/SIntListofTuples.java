@@ -7,48 +7,43 @@ import java.util.List;
 
 /**
  * Container for a tuple of data points and the duplicate indicators.
- */ 
+ */
 public class SIntListofTuples {
 
-  private List<List<DRes<SInt>>> theData = new ArrayList<>();
-  private List<DRes<SInt>> duplicateP = new ArrayList<>();
+    private List<List<DRes<SInt>>> theData = new ArrayList<>();
 
-  /**
-   * id is first element in tuple.
-   */ 
-  public final int rowWidth;
+    private List<DRes<SInt>> duplicateP = new ArrayList<>();
 
-  /**
-   * @param row the data values (and id in first column)
-   * @param falseValue an Sint representing zero, to mark the row as non-duplicate.
-   */ 
-  public SIntListofTuples add(List<DRes<SInt>> row, DRes<SInt> falseValue) {
-    if (row.size() != rowWidth) {
-      throw new RuntimeException("Row width wrong. Should be " + rowWidth);
+    /**
+     * id is first element in tuple.
+     */
+    public final int rowWidth;
+
+    /**
+     * @param row the data values (and id in first column)
+     * @param falseValue an Sint representing zero, to mark the row as non-duplicate.
+     */
+    public SIntListofTuples add(List<DRes<SInt>> row, DRes<SInt> falseValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    theData.add(row);
-    duplicateP.add(falseValue);
-    return this;
-  }
 
-  public DRes<SInt> getId(int index) {
-    return theData.get(index).get(0);
-  }
+    public DRes<SInt> getId(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public SIntListofTuples(int rowWidth) {
-    this.rowWidth = rowWidth;
-  }
+    public SIntListofTuples(int rowWidth) {
+        this.rowWidth = rowWidth;
+    }
 
-  public void setDuplicate(int index, DRes<SInt> value) {
-    duplicateP.set(index, value);
-  }
+    public void setDuplicate(int index, DRes<SInt> value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public DRes<SInt> getDuplicate(int index) {
-    return duplicateP.get(index);
-  }
+    public DRes<SInt> getDuplicate(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public int size() {
-    return theData.size();
-  }
-
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

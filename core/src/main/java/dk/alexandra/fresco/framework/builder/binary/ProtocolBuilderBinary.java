@@ -10,18 +10,16 @@ import dk.alexandra.fresco.framework.builder.ProtocolBuilderImpl;
  */
 public class ProtocolBuilderBinary extends ProtocolBuilderImpl<ProtocolBuilderBinary> {
 
-  private BuilderFactoryBinary factory;
-  private Binary binaryBuilder;
+    private BuilderFactoryBinary factory;
 
-  ProtocolBuilderBinary(BuilderFactoryBinary factory, boolean parallel) {
-    super(factory, parallel);
-    this.factory = factory;
-  }
+    private Binary binaryBuilder;
 
-  public Binary binary() {
-    if (this.binaryBuilder == null) {
-      this.binaryBuilder = this.factory.createBinary(this);
+    ProtocolBuilderBinary(BuilderFactoryBinary factory, boolean parallel) {
+        super(factory, parallel);
+        this.factory = factory;
     }
-    return this.binaryBuilder;
-  }
+
+    public Binary binary() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

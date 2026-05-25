@@ -8,34 +8,34 @@ import java.util.List;
 
 public class SimpleLPPrefix {
 
-  private final Matrix<DRes<SInt>> updateMatrix;
-  private final LPTableau tableau;
-  private final DRes<SInt> pivot;
-  private final List<DRes<SInt>> basis;
+    private final Matrix<DRes<SInt>> updateMatrix;
 
-  public SimpleLPPrefix(Matrix<DRes<SInt>> updateMatrix, LPTableau tableau,
-      DRes<SInt> pivot,
-      List<DRes<SInt>> basis) {
-    this.updateMatrix = updateMatrix;
-    this.tableau = tableau;
-    this.pivot = pivot;
-    this.basis = basis;
-  }
+    private final LPTableau tableau;
 
+    private final DRes<SInt> pivot;
 
-  public LPTableau getTableau() {
-    return tableau;
-  }
+    private final List<DRes<SInt>> basis;
 
-  public Matrix<DRes<SInt>> getUpdateMatrix() {
-    return updateMatrix;
-  }
+    public SimpleLPPrefix(Matrix<DRes<SInt>> updateMatrix, LPTableau tableau, DRes<SInt> pivot, List<DRes<SInt>> basis) {
+        this.updateMatrix = updateMatrix;
+        this.tableau = tableau;
+        this.pivot = pivot;
+        this.basis = basis;
+    }
 
-  public DRes<SInt> getPivot() {
-    return pivot;
-  }
+    public LPTableau getTableau() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public List<DRes<SInt>> getBasis() {
-    return basis;
-  }
+    public Matrix<DRes<SInt>> getUpdateMatrix() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public DRes<SInt> getPivot() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<DRes<SInt>> getBasis() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -22,139 +22,35 @@ import java.math.BigInteger;
  * BasicNumericContext#getMaxBitLength()} / 4. Just like
  * regular integer division, this division will always truncate the result instead of rounding.</p>
  */
-public class SecretSharedDivisor
-    implements Computation<SInt, ProtocolBuilderNumeric> {
+public class SecretSharedDivisor implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  private final DRes<SInt> numerator;
-  private final DRes<SInt> denominator;
+    private final DRes<SInt> numerator;
 
-  public SecretSharedDivisor(
-      DRes<SInt> numerator,
-      DRes<SInt> denominator) {
-    this.numerator = numerator;
-    this.denominator = denominator;
-  }
+    private final DRes<SInt> denominator;
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+    public SecretSharedDivisor(DRes<SInt> numerator, DRes<SInt> denominator) {
+        this.numerator = numerator;
+        this.denominator = denominator;
+    }
 
-    BasicNumericContext basicNumericContext = builder.getBasicNumericContext();
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    // Calculate maximum number of bits we can represent without overflows.
-    // We lose half of the precision because we need to multiply two numbers without overflow.
-    // And we lose half again because we need to be able to shift the numerator left,
-    // depending on the bit length of the denominator
-    int maximumBitLength = basicNumericContext.getMaxBitLength() / 4;
+    private int log2(int number) {
+        return (int) Math.ceil(Math.log(number) / Math.log(2));
+    }
 
-    // Calculate amount of iterations that are needed to get a precise answer in all decimal bits
-    int amountOfIterations = log2(maximumBitLength);
+    private DRes<SInt> getBitLength(ProtocolBuilderNumeric builder, DRes<SInt> input, int maximumBitLength) {
+        return AdvancedNumeric.using(builder).bitLength(input, maximumBitLength);
+    }
 
-    // Convert 2 to fixed point notation with 'maximumBitLength' decimals.
-    BigInteger two = BigInteger.valueOf(2).shiftLeft(maximumBitLength);
+    private DRes<SInt> exp2(ProtocolBuilderNumeric builder, DRes<SInt> exponent, int maxExponentLength) {
+        return AdvancedNumeric.using(builder).exp(BigInteger.valueOf(2), exponent, maxExponentLength);
+    }
 
-    return builder.seq(seq -> Pair.lazy(numerator, denominator)
-        ).pairInPar((seq, pair) -> {
-          // Determine sign of numerator and ensure positive
-          DRes<SInt> numerator = pair.getFirst();
-          Comparison comparison = Comparison.using(seq);
-          DRes<SInt> sign = comparison.sign(numerator);
-
-          return Pair.lazy(sign, seq.numeric().mult(sign, numerator));
-        }, (seq, pair) -> {
-            // Determine sign of denominator and ensure positive
-            DRes<SInt> denominator = pair.getSecond();
-            Comparison comparison = Comparison.using(seq);
-            DRes<SInt> sign = comparison.sign(denominator);
-
-            return Pair.lazy(sign, seq.numeric().mult(sign, denominator));
-          }).seq((seq, pair) -> {
-            DRes<SInt> denominator = pair.getSecond().getSecond();
-            // Determine the actual number of bits in the denominator.
-            DRes<SInt> denominatorBitLength = getBitLength(seq, denominator, maximumBitLength);
-            // Determine the maximum number of bits we can shift the denominator
-            // left in order to gain more precision.
-            BigInteger maxBitLength = BigInteger.valueOf(maximumBitLength);
-            DRes<SInt> leftShift = seq.numeric().sub(maxBitLength, denominatorBitLength);
-            DRes<SInt> leftShiftFactor = exp2(seq, leftShift, log2(maximumBitLength));
-            return Pair.lazy(leftShiftFactor, pair);
-            // Left shift numerator and denominator for greater precision.
-            // We're allowed to do this because shifting numerator and denominator
-            // by the same amount doesn't change the outcome of the division.
-          }).pairInPar((seq, pair) -> {
-            DRes<SInt> numeratorSign = pair.getSecond().getFirst().getFirst();
-            DRes<SInt> numerator = pair.getSecond().getFirst().getSecond();
-            DRes<SInt> shiftNumerator = seq.numeric().mult(pair.getFirst(), numerator);
-            return Pair.lazy(numeratorSign, shiftNumerator);
-          },
-            (seq, pair) -> {
-              DRes<SInt> denomintator = pair.getSecond().getSecond().getSecond();
-              DRes<SInt> denomintatorSign = pair.getSecond().getSecond().getFirst();
-              DRes<SInt> shiftedDenominator = seq.numeric().mult(pair.getFirst(), denomintator);
-              return Pair.lazy(denomintatorSign, shiftedDenominator);
-            }
-            ).seq((seq, pair) -> {
-              DRes<Pair<SInt, SInt>> iterationPair = Pair
-                  .lazy(pair.getFirst().getSecond().out(), pair.getSecond().getSecond().out());
-              // Goldschmidt iteration
-              for (int i = 0; i < amountOfIterations; i++) {
-                DRes<Pair<SInt, SInt>> finalPair = iterationPair;
-                iterationPair = seq.seq((innerSeq) -> {
-                  Pair<SInt, SInt> iteration = finalPair.out();
-                  DRes<SInt> d = iteration::getSecond;
-                  DRes<SInt> f = innerSeq.numeric().sub(two, d);
-                  return Pair.lazy(f, iteration);
-                }).pairInPar((innerSeq, innerPair) -> {
-                  Numeric innerNumeric = innerSeq.numeric();
-                  DRes<SInt> n = () -> innerPair.getSecond().getFirst();
-                  DRes<SInt> f = innerPair.getFirst();
-                  return shiftRight(innerSeq, innerNumeric.mult(f, n), maximumBitLength);
-                }, (innerSeq, innerPair) -> {
-                    Numeric innerNumeric = innerSeq.numeric();
-                    DRes<SInt> d = () -> innerPair.getSecond().getSecond();
-                    DRes<SInt> f = innerPair.getFirst();
-                    return shiftRight(innerSeq, innerNumeric.mult(f, d), maximumBitLength);
-                  });
-              }
-              DRes<Pair<SInt, SInt>> iterationResult = iterationPair;
-              return () -> new Pair<>(
-                  iterationResult.out().getFirst(),
-                  new Pair<>(pair.getFirst().getFirst(), pair.getSecond().getFirst()));
-            }).seq((seq, pair) -> {
-              DRes<SInt> n = pair::getFirst;
-              Pair<DRes<SInt>, DRes<SInt>> signs = pair.getSecond();
-              Numeric numeric = seq.numeric();
-              // Right shift to remove decimals, rounding last decimal up.
-              n = numeric.add(BigInteger.ONE, n);
-              n = shiftRight(seq, n, maximumBitLength);
-              // Ensure that result has the correct sign
-              n = numeric.mult(n, signs.getFirst());
-              n = numeric.mult(n, signs.getSecond());
-              return n;
-            });
-  }
-
-  private int log2(int number) {
-    return (int) Math.ceil(Math.log(number) / Math.log(2));
-  }
-
-  private DRes<SInt> getBitLength(ProtocolBuilderNumeric builder, DRes<SInt> input,
-      int maximumBitLength) {
-    return AdvancedNumeric.using(builder)
-        .bitLength(input, maximumBitLength);
-  }
-
-  private DRes<SInt> exp2(ProtocolBuilderNumeric builder, DRes<SInt> exponent,
-      int maxExponentLength) {
-    return AdvancedNumeric.using(builder).exp(
-        BigInteger.valueOf(2),
-        exponent,
-        maxExponentLength
-        );
-  }
-
-  private DRes<SInt> shiftRight(ProtocolBuilderNumeric builder, DRes<SInt> input,
-      int numberOfPositions) {
-    return AdvancedNumeric.using(builder)
-        .rightShift(input, numberOfPositions);
-  }
+    private DRes<SInt> shiftRight(ProtocolBuilderNumeric builder, DRes<SInt> input, int numberOfPositions) {
+        return AdvancedNumeric.using(builder).rightShift(input, numberOfPositions);
+    }
 }

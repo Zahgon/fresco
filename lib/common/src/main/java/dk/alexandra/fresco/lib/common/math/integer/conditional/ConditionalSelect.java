@@ -12,21 +12,20 @@ import dk.alexandra.fresco.framework.value.SInt;
  */
 public class ConditionalSelect implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  private final DRes<SInt> left;
-  private final DRes<SInt> right;
-  private final DRes<SInt> condition;
+    private final DRes<SInt> left;
 
-  public ConditionalSelect(DRes<SInt> selector, DRes<SInt> left, DRes<SInt> right) {
-    this.condition = selector;
-    this.left = left;
-    this.right = right;
-  }
+    private final DRes<SInt> right;
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    Numeric numeric = builder.numeric();
-    DRes<SInt> sub = numeric.sub(left, right);
-    DRes<SInt> mult = numeric.mult(condition, sub);
-    return numeric.add(mult, right);
-  }
+    private final DRes<SInt> condition;
+
+    public ConditionalSelect(DRes<SInt> selector, DRes<SInt> left, DRes<SInt> right) {
+        this.condition = selector;
+        this.left = left;
+        this.right = right;
+    }
+
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

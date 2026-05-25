@@ -11,21 +11,16 @@ import dk.alexandra.fresco.framework.value.SBool;
  */
 public class ConditionalSelect implements Computation<SBool, ProtocolBuilderBinary> {
 
-  private final DRes<SBool> a, b, selector;
+    private final DRes<SBool> a, b, selector;
 
-  public ConditionalSelect(DRes<SBool> selector, DRes<SBool> a, DRes<SBool> b) {
-    this.a = a;
-    this.b = b;
-    this.selector = selector;
-  }
+    public ConditionalSelect(DRes<SBool> selector, DRes<SBool> a, DRes<SBool> b) {
+        this.a = a;
+        this.b = b;
+        this.selector = selector;
+    }
 
-  @Override
-  public DRes<SBool> buildComputation(ProtocolBuilderBinary builder) {
-    Binary binary = builder.binary();
-
-    DRes<SBool> x = binary.xor(a, b);
-    DRes<SBool> y = binary.and(selector, x);
-    return binary.xor(y, b);
-  }
-
+    @Override
+    public DRes<SBool> buildComputation(ProtocolBuilderBinary builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

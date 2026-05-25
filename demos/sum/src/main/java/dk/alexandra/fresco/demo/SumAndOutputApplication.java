@@ -14,25 +14,14 @@ import java.math.BigInteger;
  */
 public class SumAndOutputApplication implements Application<BigInteger, ProtocolBuilderNumeric> {
 
+    private InputApplication inputApp;
 
-  private InputApplication inputApp;
+    public SumAndOutputApplication(InputApplication inputApp) {
+        this.inputApp = inputApp;
+    }
 
-  public SumAndOutputApplication(InputApplication inputApp) {
-    this.inputApp = inputApp;
-  }
-
-  @Override
-  public DRes<BigInteger> buildComputation(ProtocolBuilderNumeric producer) {
-    return producer.seq(inputApp).seq((seq, inputs) -> {
-      DRes<SInt> sum = null;
-      for (SInt input : inputs) {
-        if (sum == null) {
-          sum = input;
-        } else {
-          sum = seq.numeric().add(sum, input);
-        }
-      }
-      return seq.numeric().open(sum);
-    });
-  }
+    @Override
+    public DRes<BigInteger> buildComputation(ProtocolBuilderNumeric producer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -16,38 +16,25 @@ import java.util.RandomAccess;
  */
 public class InnerProduct implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  private final List<DRes<SInt>> vectorA;
-  private final List<DRes<SInt>> vectorB;
+    private final List<DRes<SInt>> vectorA;
 
-  public InnerProduct(
-      List<DRes<SInt>> vectorA,
-      List<DRes<SInt>> vectorB) {
-    this.vectorA = getRandomAccessList(vectorA);
-    this.vectorB = getRandomAccessList(vectorB);
-  }
+    private final List<DRes<SInt>> vectorB;
 
-  private List<DRes<SInt>> getRandomAccessList(List<DRes<SInt>> vectorA) {
-    if (vectorA instanceof RandomAccess) {
-      return vectorA;
-    } else {
-      return new ArrayList<>(vectorA);
+    public InnerProduct(List<DRes<SInt>> vectorA, List<DRes<SInt>> vectorB) {
+        this.vectorA = getRandomAccessList(vectorA);
+        this.vectorB = getRandomAccessList(vectorB);
     }
-  }
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    return builder
-        .par(parallel -> {
-          List<DRes<SInt>> products = new ArrayList<>(vectorA.size());
-          Numeric numericBuilder = parallel.numeric();
-          for (int i = 0; i < vectorA.size(); i++) {
-            DRes<SInt> nextA = vectorA.get(i);
-            DRes<SInt> nextB = vectorB.get(i);
-            products.add(numericBuilder.mult(nextA, nextB));
-          }
-          return () -> products;
-        })
-        .seq((seq, list) -> AdvancedNumeric.using(seq).sum(list)
-        );
-  }
+    private List<DRes<SInt>> getRandomAccessList(List<DRes<SInt>> vectorA) {
+        if (vectorA instanceof RandomAccess) {
+            return vectorA;
+        } else {
+            return new ArrayList<>(vectorA);
+        }
+    }
+
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

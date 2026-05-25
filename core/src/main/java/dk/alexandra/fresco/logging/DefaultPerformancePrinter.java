@@ -5,12 +5,8 @@ import org.slf4j.LoggerFactory;
 
 public class DefaultPerformancePrinter implements PerformancePrinter {
 
-  @Override
-  public void printPerformanceLog(PerformanceLogger logger) {
-    String s = "";
-    for (Entry<String, Long> e : logger.getLoggedValues().entrySet()) {
-      s += "[" + e.getKey().toString() + ": " + e.getValue().toString() + "]";
+    @Override
+    public void printPerformanceLog(PerformanceLogger logger) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    LoggerFactory.getLogger(logger.getClass()).info(s);
-  }
 }

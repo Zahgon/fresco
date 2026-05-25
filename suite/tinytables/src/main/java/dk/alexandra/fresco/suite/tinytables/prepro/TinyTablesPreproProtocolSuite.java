@@ -34,54 +34,41 @@ import dk.alexandra.fresco.suite.tinytables.storage.TinyTablesStorage;
  * the protocols are created in exactly the same order in the preprocessing and online phases.
  * </p>
  */
-public class TinyTablesPreproProtocolSuite
-    implements ProtocolSuite<TinyTablesPreproResourcePool, ProtocolBuilderBinary> {
+public class TinyTablesPreproProtocolSuite implements ProtocolSuite<TinyTablesPreproResourcePool, ProtocolBuilderBinary> {
 
-
-  public TinyTablesPreproProtocolSuite() {
-  }
-
-  @Override
-  public BuilderFactory<ProtocolBuilderBinary> init(
-      TinyTablesPreproResourcePool resourcePool) {
-    return new TinyTablesPreproBuilderFactory();
-  }
-
-  @Override
-  public RoundSynchronization<TinyTablesPreproResourcePool> createRoundSynchronization() {
-    return new PreProRoundSync();
-  }
-
-  private class PreProRoundSync implements
-      RoundSynchronization<TinyTablesPreproResourcePool> {
-
-    /**
-     * The number of unprocessed AND protocols to collect before we compute their TinyTables.
-     */
-    private static final int UNPROCESSED_BUFFER_SIZE = 1000;
-
-    @Override
-    public void beforeBatch(
-        ProtocolCollection<TinyTablesPreproResourcePool> protocols,
-        TinyTablesPreproResourcePool resourcePool,
-        Network network) {
-      // Ignore
+    public TinyTablesPreproProtocolSuite() {
     }
 
     @Override
-    public void finishedBatch(int gatesEvaluated,
-        TinyTablesPreproResourcePool resourcePool, Network network) {
-      if (resourcePool.getUnprocessedAnds().size() > UNPROCESSED_BUFFER_SIZE) {
-        resourcePool.calculateTinyTables(network);
-      }
+    public BuilderFactory<ProtocolBuilderBinary> init(TinyTablesPreproResourcePool resourcePool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void finishedEval(TinyTablesPreproResourcePool resourcePool, Network network) {
-      resourcePool.calculateTinyTables(network);
-      resourcePool.closeEvaluation();
+    public RoundSynchronization<TinyTablesPreproResourcePool> createRoundSynchronization() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
+    private class PreProRoundSync implements RoundSynchronization<TinyTablesPreproResourcePool> {
 
+        /**
+         * The number of unprocessed AND protocols to collect before we compute their TinyTables.
+         */
+        private static final int UNPROCESSED_BUFFER_SIZE = 1000;
+
+        @Override
+        public void beforeBatch(ProtocolCollection<TinyTablesPreproResourcePool> protocols, TinyTablesPreproResourcePool resourcePool, Network network) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public void finishedBatch(int gatesEvaluated, TinyTablesPreproResourcePool resourcePool, Network network) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public void finishedEval(TinyTablesPreproResourcePool resourcePool, Network network) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

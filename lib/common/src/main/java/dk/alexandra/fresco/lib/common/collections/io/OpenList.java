@@ -9,23 +9,17 @@ import java.math.BigInteger;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class OpenList<T extends DRes<SInt>>
-    implements ComputationParallel<List<DRes<BigInteger>>, ProtocolBuilderNumeric> {
+public class OpenList<T extends DRes<SInt>> implements ComputationParallel<List<DRes<BigInteger>>, ProtocolBuilderNumeric> {
 
-  private final DRes<List<T>> closedList;
+    private final DRes<List<T>> closedList;
 
-  public OpenList(DRes<List<T>> closedList) {
-    super();
-    this.closedList = closedList;
-  }
+    public OpenList(DRes<List<T>> closedList) {
+        super();
+        this.closedList = closedList;
+    }
 
-  @Override
-  public DRes<List<DRes<BigInteger>>> buildComputation(ProtocolBuilderNumeric builder) {
-    Numeric nb = builder.numeric();
-    // for each input value, call input
-    List<DRes<BigInteger>> openList =
-        closedList.out().stream().map(nb::open).collect(Collectors.toList());
-    return () -> openList;
-  }
-
+    @Override
+    public DRes<List<DRes<BigInteger>>> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

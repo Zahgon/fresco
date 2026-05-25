@@ -11,16 +11,12 @@ import java.util.Objects;
 /**
  * Generic native Spdz2k protocol.
  */
-public abstract class Spdz2kNativeProtocol<
-    OutputT,
-    PlainT extends CompUInt<?, ?, PlainT>> implements
-    NativeProtocol<OutputT, Spdz2kResourcePool<PlainT>> {
+public abstract class Spdz2kNativeProtocol<OutputT, PlainT extends CompUInt<?, ?, PlainT>> implements NativeProtocol<OutputT, Spdz2kResourcePool<PlainT>> {
 
-  /**
-   * Get result from deferred and downcast result to {@link Spdz2kSInt<PlainT>}.
-   */
-  Spdz2kSInt<PlainT> toSpdz2kSInt(DRes<SInt> value) {
-    return Objects.requireNonNull((Spdz2kSInt<PlainT>) value.out());
-  }
-
+    /**
+     * Get result from deferred and downcast result to {@link Spdz2kSInt<PlainT>}.
+     */
+    Spdz2kSInt<PlainT> toSpdz2kSInt(DRes<SInt> value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -15,70 +15,17 @@ import dk.alexandra.fresco.suite.tinytables.online.protocols.TinyTablesXORProtoc
 
 public class TinyTablesBuilderFactory implements BuilderFactoryBinary {
 
-  private int counter = 0;
+    private int counter = 0;
 
-  public TinyTablesBuilderFactory() {}
+    public TinyTablesBuilderFactory() {
+    }
 
-  private int getNextId() {
-    return counter++;
-  }
+    private int getNextId() {
+        return counter++;
+    }
 
-  @Override
-  public Binary createBinary(ProtocolBuilderBinary builder) {
-    return new Binary() {
-
-      @Override
-      public DRes<SBool> xor(DRes<SBool> left, DRes<SBool> right) {
-        TinyTablesXORProtocol p = new TinyTablesXORProtocol(left, right);
-        builder.append(p);
-        return p;
-      }
-
-      @Override
-      public DRes<SBool> randomBit() {
-        throw new UnsupportedOperationException(
-            "The random bit computation is not implemented for TinyTables");
-      }
-
-      @Override
-      public DRes<Boolean> open(DRes<SBool> toOpen, int towardsPartyId) {
-        throw new UnsupportedOperationException(
-            "Opening towards a party id is not implemented for TinyTables");
-      }
-
-      @Override
-      public DRes<Boolean> open(DRes<SBool> toOpen) {
-        TinyTablesOpenToAllProtocol p = new TinyTablesOpenToAllProtocol(getNextId(), toOpen);
-        builder.append(p);
-        return p;
-      }
-
-      @Override
-      public DRes<SBool> not(DRes<SBool> in) {
-        TinyTablesNOTProtocol p = new TinyTablesNOTProtocol(in);
-        builder.append(p);
-        return p;
-      }
-
-      @Override
-      public DRes<SBool> known(boolean known) {
-        return () -> TinyTablesSBool.getInstance(TinyTablesElement.getInstance(known));
-      }
-
-      @Override
-      public DRes<SBool> input(boolean in, int inputter) {
-        TinyTablesCloseProtocol p = new TinyTablesCloseProtocol(getNextId(), inputter, in);
-        builder.append(p);
-        return p;
-      }
-
-      @Override
-      public DRes<SBool> and(DRes<SBool> left, DRes<SBool> right) {
-        TinyTablesANDProtocol p = new TinyTablesANDProtocol(getNextId(), left, right);
-        builder.append(p);
-        return p;
-      }
-    };
-  }
-
+    @Override
+    public Binary createBinary(ProtocolBuilderBinary builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

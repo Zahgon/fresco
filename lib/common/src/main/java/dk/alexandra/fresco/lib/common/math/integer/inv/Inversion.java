@@ -12,22 +12,14 @@ import java.math.BigInteger;
  */
 public class Inversion implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  private final DRes<SInt> value;
+    private final DRes<SInt> value;
 
-  public Inversion(DRes<SInt> value) {
-    this.value = value;
-  }
+    public Inversion(DRes<SInt> value) {
+        this.value = value;
+    }
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    Numeric numeric = builder.numeric();
-    DRes<SInt> random = numeric.randomElement();
-    DRes<SInt> product = numeric.mult(value, random);
-    DRes<BigInteger> open = numeric.open(product);
-    return builder.seq((seq) -> {
-      BigInteger value = open.out();
-      BigInteger inverse = value.modInverse(seq.getBasicNumericContext().getModulus());
-      return seq.numeric().mult(inverse, random);
-    });
-  }
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

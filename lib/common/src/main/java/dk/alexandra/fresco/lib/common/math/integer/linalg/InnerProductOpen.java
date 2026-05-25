@@ -16,26 +16,17 @@ import java.util.List;
  */
 public class InnerProductOpen implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  private final List<BigInteger> vectorA;
-  private final List<DRes<SInt>> vectorB;
+    private final List<BigInteger> vectorA;
 
-  public InnerProductOpen(List<BigInteger> vectorA,
-      List<DRes<SInt>> vectorB) {
-    this.vectorA = vectorA;
-    this.vectorB = vectorB;
-  }
+    private final List<DRes<SInt>> vectorB;
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    return builder.par(parallel -> {
-      List<DRes<SInt>> result = new ArrayList<>(vectorA.size());
-      Numeric numericBuilder = parallel.numeric();
-      for (int i = 0; i < vectorA.size(); i++) {
-        BigInteger nextA = vectorA.get(i);
-        DRes<SInt> nextB = vectorB.get(i);
-        result.add(numericBuilder.mult(nextA, nextB));
-      }
-      return () -> result;
-    }).seq((seq, list) -> AdvancedNumeric.using(seq).sum(list));
-  }
+    public InnerProductOpen(List<BigInteger> vectorA, List<DRes<SInt>> vectorB) {
+        this.vectorA = vectorA;
+        this.vectorB = vectorB;
+    }
+
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

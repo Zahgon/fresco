@@ -9,24 +9,19 @@ import dk.alexandra.fresco.framework.value.SBool;
 /**
  * Uses a straightforward way of computing the addition plus the carry.
  */
-public class OneBitHalfAdder
-    implements Computation<Pair<SBool, SBool>, ProtocolBuilderBinary> {
+public class OneBitHalfAdder implements Computation<Pair<SBool, SBool>, ProtocolBuilderBinary> {
 
-  private DRes<SBool> left;
-  private DRes<SBool> right;
+    private DRes<SBool> left;
 
-  public OneBitHalfAdder(DRes<SBool> left, DRes<SBool> right) {
-    this.left = left;
-    this.right = right;
-  }
+    private DRes<SBool> right;
 
-  @Override
-  public DRes<Pair<SBool, SBool>> buildComputation(ProtocolBuilderBinary builder) {
-    return builder.par(par -> {
-      DRes<SBool> res = par.binary().xor(left, right);
-      DRes<SBool> carry = par.binary().and(left, right);
-      return () -> new Pair<SBool, SBool>(res.out(), carry.out());
-    });
-  }
+    public OneBitHalfAdder(DRes<SBool> left, DRes<SBool> right) {
+        this.left = left;
+        this.right = right;
+    }
 
+    @Override
+    public DRes<Pair<SBool, SBool>> buildComputation(ProtocolBuilderBinary builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

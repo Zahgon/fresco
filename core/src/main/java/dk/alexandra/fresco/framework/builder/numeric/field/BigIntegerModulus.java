@@ -3,7 +3,6 @@ package dk.alexandra.fresco.framework.builder.numeric.field;
 import java.io.Serializable;
 import java.math.BigInteger;
 import java.util.Objects;
-
 import dk.alexandra.fresco.framework.util.ModularReductionAlgorithm;
 
 /**
@@ -13,44 +12,40 @@ import dk.alexandra.fresco.framework.util.ModularReductionAlgorithm;
  */
 final class BigIntegerModulus implements Serializable {
 
-  private static final long serialVersionUID = 1L;
-  private final BigInteger value;
-  private transient ModularReductionAlgorithm reducer;
+    private static final long serialVersionUID = 1L;
 
-  /**
-   * Creates a new modulus object. The bid integer must be larger than 0.
-   *
-   * @param value the underlying value to use as modulus.
-   */
-  BigIntegerModulus(BigInteger value) {
-    if (value.compareTo(BigInteger.ZERO) <= 0) {
-      throw new IllegalArgumentException("Only positive modulus is acceptable");
-    }
-    this.value = Objects.requireNonNull(value);
-  }
+    private final BigInteger value;
 
-  BigInteger getBigInteger() {
-    return value;
-  }
-  
-  /**
-   * Compute <i>x</i> modulus this modulus <i>M</i> assuming that <i>0 &le; x < M<sup>2</sup></i>
-   * 
-   * @param x A non-negative integer smaller than the modulus squared.
-   * @return A BigInteger equal to x mod M.
-   */
-  BigInteger reduceModThis(BigInteger x) {
-    // We don't serialize the reducer and create it lazily if needed
-    if (reducer == null) {
-      reducer = ModularReductionAlgorithm.getReductionAlgorithm(value);
+    private transient ModularReductionAlgorithm reducer;
+
+    /**
+     * Creates a new modulus object. The bid integer must be larger than 0.
+     *
+     * @param value the underlying value to use as modulus.
+     */
+    BigIntegerModulus(BigInteger value) {
+        if (value.compareTo(BigInteger.ZERO) <= 0) {
+            throw new IllegalArgumentException("Only positive modulus is acceptable");
+        }
+        this.value = Objects.requireNonNull(value);
     }
-    return reducer.apply(x);
-  }
-  
-  @Override
-  public String toString() {
-    return "BigIntegerModulus{"
-        + "value=" + value
-        + '}';
-  }
+
+    BigInteger getBigInteger() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Compute <i>x</i> modulus this modulus <i>M</i> assuming that <i>0 &le; x < M<sup>2</sup></i>
+     *
+     * @param x A non-negative integer smaller than the modulus squared.
+     * @return A BigInteger equal to x mod M.
+     */
+    BigInteger reduceModThis(BigInteger x) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

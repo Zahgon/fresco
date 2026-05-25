@@ -29,41 +29,32 @@ import dk.alexandra.fresco.suite.spdz2k.synchronization.Spdz2kRoundSynchronizati
  * @param <LowT> type representing least significant bit portion of open values
  * @param <PlainT> the type representing open values
  */
-public abstract class Spdz2kProtocolSuite<
-    HighT extends UInt<HighT>,
-    LowT extends UInt<LowT>,
-    PlainT extends CompUInt<HighT, LowT, PlainT>>
-    implements ProtocolSuiteNumeric<Spdz2kResourcePool<PlainT>> {
+public abstract class Spdz2kProtocolSuite<HighT extends UInt<HighT>, LowT extends UInt<LowT>, PlainT extends CompUInt<HighT, LowT, PlainT>> implements ProtocolSuiteNumeric<Spdz2kResourcePool<PlainT>> {
 
-  private final CompUIntConverter<HighT, LowT, PlainT> converter;
+    private final CompUIntConverter<HighT, LowT, PlainT> converter;
 
-  /**
-   * Constructs new {@link Spdz2kProtocolSuite}.
-   *
-   * @param converter helper which allows converting {@link HighT}, and {@link LowT} instances to
-   * {@link PlainT}. This is necessary for the mac-check protocol where we perform arithmetic
-   * between these different types.
-   */
-  Spdz2kProtocolSuite(CompUIntConverter<HighT, LowT, PlainT> converter) {
-    this.converter = converter;
-  }
+    /**
+     * Constructs new {@link Spdz2kProtocolSuite}.
+     *
+     * @param converter helper which allows converting {@link HighT}, and {@link LowT} instances to
+     * {@link PlainT}. This is necessary for the mac-check protocol where we perform arithmetic
+     * between these different types.
+     */
+    Spdz2kProtocolSuite(CompUIntConverter<HighT, LowT, PlainT> converter) {
+        this.converter = converter;
+    }
 
-  @Override
-  public BuilderFactoryNumeric init(Spdz2kResourcePool<PlainT> resourcePool) {
-    return new Spdz2kBuilder<>(resourcePool.getFactory(), createBasicNumericContext(resourcePool));
-  }
+    @Override
+    public BuilderFactoryNumeric init(Spdz2kResourcePool<PlainT> resourcePool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public RoundSynchronization<Spdz2kResourcePool<PlainT>> createRoundSynchronization() {
-    return new Spdz2kRoundSynchronization<>(this, converter);
-  }
+    @Override
+    public RoundSynchronization<Spdz2kResourcePool<PlainT>> createRoundSynchronization() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public BasicNumericContext createBasicNumericContext(Spdz2kResourcePool<PlainT> resourcePool) {
-    return new BasicNumericContext(
-        resourcePool.getMaxBitLength(),
-        resourcePool.getMyId(),
-        resourcePool.getNoOfParties(),
-        resourcePool.getFieldDefinition(),
-        resourcePool.getMaxBitLength() / 8); // Fixed point precision
-  }
+    public BasicNumericContext createBasicNumericContext(Spdz2kResourcePool<PlainT> resourcePool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

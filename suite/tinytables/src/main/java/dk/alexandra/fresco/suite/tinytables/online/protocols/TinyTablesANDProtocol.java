@@ -34,43 +34,25 @@ import java.util.Objects;
  */
 public class TinyTablesANDProtocol extends TinyTablesProtocol<SBool> {
 
-  private int id;
-  private DRes<SBool> inLeft, inRight;
-  private TinyTablesSBool out;
+    private int id;
 
-  public TinyTablesANDProtocol(int id, DRes<SBool> inLeft, DRes<SBool> inRight) {
-    this.id = id;
-    this.inLeft = inLeft;
-    this.inRight = inRight;
-  }
+    private DRes<SBool> inLeft, inRight;
 
-  @Override
-  public EvaluationStatus evaluate(int round, ResourcePoolImpl resourcePool, Network network) {
-    TinyTablesProtocolSuite ps = TinyTablesProtocolSuite.getInstance(resourcePool.getMyId());
+    private TinyTablesSBool out;
 
-    if (round == 0) {
-      TinyTable tinyTable = Objects.requireNonNull(ps.getStorage().getTinyTable(id),
-          "Unable to find TinyTable for gate with id " + id);
-      TinyTablesElement myShare = tinyTable.getValue(((TinyTablesSBool) inLeft.out()).getValue(),
-          ((TinyTablesSBool) inRight.out()).getValue());
-
-      network.sendToAll(new byte[]{BooleanSerializer.toBytes(myShare.getShare())});
-      return EvaluationStatus.HAS_MORE_ROUNDS;
-    } else {
-      List<byte[]> buffers = network.receiveFromAll();
-      List<TinyTablesElement> shares = new ArrayList<>();
-      for (byte[] bytes : buffers) {
-        shares.add(TinyTablesElement.getInstance(BooleanSerializer.fromBytes(bytes[0])));
-      }
-      boolean open = TinyTablesElement.open(shares);
-      this.out = TinyTablesSBool.getInstance(TinyTablesElement.getInstance(open));
-      return EvaluationStatus.IS_DONE;
+    public TinyTablesANDProtocol(int id, DRes<SBool> inLeft, DRes<SBool> inRight) {
+        this.id = id;
+        this.inLeft = inLeft;
+        this.inRight = inRight;
     }
-  }
 
-  @Override
-  public SBool out() {
-    return out;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, ResourcePoolImpl resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public SBool out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

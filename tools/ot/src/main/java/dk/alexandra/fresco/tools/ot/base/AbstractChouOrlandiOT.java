@@ -7,21 +7,20 @@ import dk.alexandra.fresco.tools.ot.otextension.PseudoOtp;
 import org.bouncycastle.crypto.Mac;
 import org.bouncycastle.crypto.digests.SHA3Digest;
 import org.bouncycastle.crypto.macs.HMac;
-
 import java.math.BigInteger;
 
 /**
  * Uses Chou-Orlandi with fixes as seen in https://eprint.iacr.org/2021/1218
- *
  */
 public abstract class AbstractChouOrlandiOT<T extends InterfaceOtElement<T>> implements Ot {
 
     private final int otherId;
+
     private final Network network;
+
     protected final Drng randNum;
 
     private final Mac mac;
-
 
     /**
      * Decodes an encoded element
@@ -44,32 +43,12 @@ public abstract class AbstractChouOrlandiOT<T extends InterfaceOtElement<T>> imp
 
     @Override
     public void send(StrictBitVector messageZero, StrictBitVector messageOne) {
-        int maxBitLength = Math.max(messageZero.getSize(), messageOne.getSize());
-        Pair<byte[], byte[]> seedMessages = sendRandomOt();
-        byte[] encryptedZeroMessage = PseudoOtp.encrypt(messageZero.toByteArray(),
-                seedMessages.getFirst(), maxBitLength / Byte.SIZE);
-        byte[] encryptedOneMessage = PseudoOtp.encrypt(messageOne.toByteArray(),
-                seedMessages.getSecond(), maxBitLength / Byte.SIZE);
-        network.send(otherId, encryptedZeroMessage);
-        network.send(otherId, encryptedOneMessage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StrictBitVector receive(boolean choiceBit) {
-        byte[] seed = receiveRandomOt(choiceBit);
-        byte[] encryptedZeroMessage = network.receive(otherId);
-        byte[] encryptedOneMessage = network.receive(otherId);
-
-        if (encryptedZeroMessage.length != encryptedOneMessage.length) {
-            throw new MaliciousException("The length of the two choice messages is not equal");
-        }
-        byte[] unpaddedMessage;
-        if (choiceBit == false) {
-            unpaddedMessage = PseudoOtp.decrypt(encryptedZeroMessage, seed);
-        } else {
-            unpaddedMessage = PseudoOtp.decrypt(encryptedOneMessage, seed);
-        }
-        return new StrictBitVector(unpaddedMessage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +71,6 @@ public abstract class AbstractChouOrlandiOT<T extends InterfaceOtElement<T>> imp
             U = A.exponentiation(BigInteger.ONE).groupOp(getGenerator().exponentiation(x));
         }
         network.send(otherId, U.toByteArray());
-
         // k = H(A, A^x)
         byte[] key = new byte[mac.getMacSize()];
         mac.update(A.toByteArray(), 0, A.toByteArray().length);
@@ -118,29 +96,22 @@ public abstract class AbstractChouOrlandiOT<T extends InterfaceOtElement<T>> imp
         byte[] rBytes = network.receive(otherId);
         // U
         T U = decodeElement(rBytes);
-
         byte[] k0Hash = new byte[mac.getMacSize()];
         byte[] k1Hash = new byte[mac.getMacSize()];
-
         byte[] aBytes = A.toByteArray();
-
         mac.update(aBytes, 0, aBytes.length);
         // (U * B^(0))^y == U^y
         byte[] key0 = U.exponentiation(y).toByteArray();
         mac.update(key0, 0, key0.length);
         mac.doFinal(k0Hash, 0);
         mac.reset();
-
         mac.update(aBytes, 0, aBytes.length);
         // (U * B^(-1))^y
         byte[] key1 = (U.groupOp(A.inverse())).exponentiation(y).toByteArray();
         mac.update(key1, 0, key1.length);
         mac.doFinal(k1Hash, 0);
         mac.reset();
-
         // sending of the Encrypted messages is done in outer function
         return new Pair<>(k0Hash, k1Hash);
     }
-
-
 }

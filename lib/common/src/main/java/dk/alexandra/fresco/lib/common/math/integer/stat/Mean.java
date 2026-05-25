@@ -13,27 +13,21 @@ import java.util.List;
  */
 public class Mean implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  private final List<DRes<SInt>> data;
-  private final int degreesOfFreedom;
+    private final List<DRes<SInt>> data;
 
-  public Mean(List<DRes<SInt>> data) {
-    this(data, data.size());
-  }
+    private final int degreesOfFreedom;
 
-  public Mean(List<DRes<SInt>> data, int degreesOfFreedom) {
-    this.data = data;
-    this.degreesOfFreedom = degreesOfFreedom;
-  }
+    public Mean(List<DRes<SInt>> data) {
+        this(data, data.size());
+    }
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    return builder.seq(seq ->
-        () -> this.data
-    ).seq((seq, list) -> AdvancedNumeric.using(seq).sum(list)
-    ).seq((seq, sum) -> {
-      BigInteger n = BigInteger.valueOf(this.degreesOfFreedom);
-      return AdvancedNumeric.using(seq).div(() -> sum, n);
-    });
-  }
+    public Mean(List<DRes<SInt>> data, int degreesOfFreedom) {
+        this.data = data;
+        this.degreesOfFreedom = degreesOfFreedom;
+    }
 
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

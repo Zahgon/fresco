@@ -11,49 +11,44 @@ import java.util.List;
  */
 public class CoinTossingMpc extends CommitmentBasedInput<StrictBitVector> {
 
-  /**
-   * Creates new coin-tossing protocol.
-   */
-  public CoinTossingMpc(MascotResourcePool resourcePool, Network network) {
-    super(resourcePool, network, resourcePool.getStrictBitVectorSerializer());
-  }
-
-  /**
-   * Computes all parties seeds into one by xoring.
-   * 
-   * @param seeds all parties' seeds
-   * @return shared seed
-   */
-  private StrictBitVector combine(List<StrictBitVector> seeds) {
-    StrictBitVector acc = seeds.get(0);
-    for (StrictBitVector seed : seeds.subList(1, seeds.size())) {
-      acc.xor(seed);
+    /**
+     * Creates new coin-tossing protocol.
+     */
+    public CoinTossingMpc(MascotResourcePool resourcePool, Network network) {
+        super(resourcePool, network, resourcePool.getStrictBitVectorSerializer());
     }
-    return acc;
-  }
 
-  /**
-   * Generates random seed and calls {@link CoinTossingMpc#generateJointSeed(StrictBitVector)}.
-   * 
-   * @param bitLengthSeed bit length of seed
-   * @return shared seed
-   */
-  public StrictBitVector generateJointSeed(int bitLengthSeed) {
-    // generate own seed
-    return generateJointSeed(new StrictBitVector(bitLengthSeed, super.getResourcePool().getRandomGenerator()));
-  }
+    /**
+     * Computes all parties seeds into one by xoring.
+     *
+     * @param seeds all parties' seeds
+     * @return shared seed
+     */
+    private StrictBitVector combine(List<StrictBitVector> seeds) {
+        StrictBitVector acc = seeds.get(0);
+        for (StrictBitVector seed : seeds.subList(1, seeds.size())) {
+            acc.xor(seed);
+        }
+        return acc;
+    }
 
-  /**
-   * Distribute seeds and combine into single, joint seed.
-   * 
-   * @param ownSeed own random seed
-   * @return shared seed
-   */
-  public StrictBitVector generateJointSeed(StrictBitVector ownSeed) {
-    // distribute seeds
-    List<StrictBitVector> allSeeds = allCommit(ownSeed);
-    // combine seeds
-    return combine(allSeeds);
-  }
+    /**
+     * Generates random seed and calls {@link CoinTossingMpc#generateJointSeed(StrictBitVector)}.
+     *
+     * @param bitLengthSeed bit length of seed
+     * @return shared seed
+     */
+    public StrictBitVector generateJointSeed(int bitLengthSeed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * Distribute seeds and combine into single, joint seed.
+     *
+     * @param ownSeed own random seed
+     * @return shared seed
+     */
+    public StrictBitVector generateJointSeed(StrictBitVector ownSeed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

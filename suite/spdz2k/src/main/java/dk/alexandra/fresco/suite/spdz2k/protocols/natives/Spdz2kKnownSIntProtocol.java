@@ -11,34 +11,28 @@ import dk.alexandra.fresco.suite.spdz2k.resource.storage.Spdz2kDataSupplier;
 /**
  * Native protocol for converting a public constant into a secret value.
  */
-public class Spdz2kKnownSIntProtocol<PlainT extends CompUInt<?, ?, PlainT>>
-    extends Spdz2kNativeProtocol<SInt, PlainT> {
+public class Spdz2kKnownSIntProtocol<PlainT extends CompUInt<?, ?, PlainT>> extends Spdz2kNativeProtocol<SInt, PlainT> {
 
-  private final PlainT input;
-  private SInt out;
+    private final PlainT input;
 
-  /**
-   * Creates new {@link Spdz2kKnownSIntProtocol}.
-   *
-   * @param input public value to input
-   */
-  public Spdz2kKnownSIntProtocol(PlainT input) {
-    this.input = input;
-  }
+    private SInt out;
 
-  @Override
-  public EvaluationStatus evaluate(int round, Spdz2kResourcePool<PlainT> resourcePool,
-      Network network) {
-    CompUIntFactory<PlainT> factory = resourcePool.getFactory();
-    Spdz2kDataSupplier<PlainT> dataSupplier = resourcePool.getDataSupplier();
-    boolean isPartyOne = (resourcePool.getMyId() == 1);
-    out = new Spdz2kSInt<>(input, dataSupplier.getSecretSharedKey(), factory.zero(), isPartyOne);
-    return EvaluationStatus.IS_DONE;
-  }
+    /**
+     * Creates new {@link Spdz2kKnownSIntProtocol}.
+     *
+     * @param input public value to input
+     */
+    public Spdz2kKnownSIntProtocol(PlainT input) {
+        this.input = input;
+    }
 
-  @Override
-  public SInt out() {
-    return out;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, Spdz2kResourcePool<PlainT> resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public SInt out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

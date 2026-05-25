@@ -11,37 +11,30 @@ import dk.alexandra.fresco.framework.value.SInt;
  */
 public class DummyArithmeticCloseProtocol extends DummyArithmeticNativeProtocol<SInt> {
 
-  private int targetId;
-  private FieldElement open;
-  private DummyArithmeticSInt closed;
+    private int targetId;
 
-  /**
-   * Constructs a protocol to close an open value.
-   *
-   * @param open a computation output the value to close.
-   * @param targetId id of the party supplying the open value.
-   */
-  public DummyArithmeticCloseProtocol(FieldElement open, int targetId) {
-    this.targetId = targetId;
-    this.open = open;
-  }
+    private FieldElement open;
 
-  @Override
-  public EvaluationStatus evaluate(int round, DummyArithmeticResourcePool rp, Network network) {
-    if (round == 0) {
-      if (targetId == rp.getMyId()) {
-        network.sendToAll(rp.getFieldDefinition().serialize(open));
-      }
-      return EvaluationStatus.HAS_MORE_ROUNDS;
-    } else { //if (round == 1) {
-      byte[] bin = network.receive(targetId);
-      closed = new DummyArithmeticSInt(rp.getFieldDefinition().deserialize(bin));
-      return EvaluationStatus.IS_DONE;
+    private DummyArithmeticSInt closed;
+
+    /**
+     * Constructs a protocol to close an open value.
+     *
+     * @param open a computation output the value to close.
+     * @param targetId id of the party supplying the open value.
+     */
+    public DummyArithmeticCloseProtocol(FieldElement open, int targetId) {
+        this.targetId = targetId;
+        this.open = open;
     }
-  }
 
-  @Override
-  public SInt out() {
-    return closed;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, DummyArithmeticResourcePool rp, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SInt out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -24,22 +24,21 @@ import dk.alexandra.fresco.suite.tinytables.prepro.protocols.TinyTablesPreproNOT
  */
 public class TinyTablesNOTProtocol extends TinyTablesProtocol<SBool> {
 
-  private DRes<SBool> in;
-  private TinyTablesSBool out;
+    private DRes<SBool> in;
 
-  public TinyTablesNOTProtocol(DRes<SBool> in) {
-    this.in = in;
-  }
+    private TinyTablesSBool out;
 
-  @Override
-  public EvaluationStatus evaluate(int round, ResourcePoolImpl resourcePool, Network network) {
-    this.out = TinyTablesSBool.getInstance(((TinyTablesSBool) in.out()).getValue().flip());
-    return EvaluationStatus.IS_DONE;
-  }
+    public TinyTablesNOTProtocol(DRes<SBool> in) {
+        this.in = in;
+    }
 
-  @Override
-  public SBool out() {
-    return out;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, ResourcePoolImpl resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public SBool out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

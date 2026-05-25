@@ -11,38 +11,32 @@ import dk.alexandra.fresco.suite.spdz2k.resource.Spdz2kResourcePool;
  * Native protocol for subtracting a secret value from a known public values. <p>Note that the
  * result is a secret value.</p>
  */
-public class Spdz2kSubtractFromKnownProtocol<PlainT extends CompUInt<?, ?, PlainT>>
-    extends Spdz2kNativeProtocol<SInt, PlainT> {
+public class Spdz2kSubtractFromKnownProtocol<PlainT extends CompUInt<?, ?, PlainT>> extends Spdz2kNativeProtocol<SInt, PlainT> {
 
-  private final PlainT left;
-  private final DRes<SInt> right;
-  private SInt difference;
+    private final PlainT left;
 
-  /**
-   * Creates new {@link Spdz2kSubtractFromKnownProtocol}.
-   *
-   * @param left plain value
-   * @param right secret value to be subtracted
-   */
-  public Spdz2kSubtractFromKnownProtocol(PlainT left, DRes<SInt> right) {
-    this.left = left;
-    this.right = right;
-  }
+    private final DRes<SInt> right;
 
-  @Override
-  public EvaluationStatus evaluate(int round, Spdz2kResourcePool<PlainT> resourcePool,
-      Network network) {
-    PlainT secretSharedKey = resourcePool.getDataSupplier().getSecretSharedKey();
-    PlainT zero = resourcePool.getFactory().zero();
-    Spdz2kSInt<PlainT> leftSInt = new Spdz2kSInt<>(left, secretSharedKey, zero,
-        resourcePool.getMyId() == 1);
-    difference = leftSInt.subtract(toSpdz2kSInt(right));
-    return EvaluationStatus.IS_DONE;
-  }
+    private SInt difference;
 
-  @Override
-  public SInt out() {
-    return difference;
-  }
+    /**
+     * Creates new {@link Spdz2kSubtractFromKnownProtocol}.
+     *
+     * @param left plain value
+     * @param right secret value to be subtracted
+     */
+    public Spdz2kSubtractFromKnownProtocol(PlainT left, DRes<SInt> right) {
+        this.left = left;
+        this.right = right;
+    }
 
+    @Override
+    public EvaluationStatus evaluate(int round, Spdz2kResourcePool<PlainT> resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SInt out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

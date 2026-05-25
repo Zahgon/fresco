@@ -9,18 +9,19 @@ import dk.alexandra.fresco.framework.value.SInt;
  * is defined by the context.
  */
 public class SFixed implements DRes<SFixed> {
-  private final DRes<SInt> value;
 
-  public SFixed(DRes<SInt> value) {
-    this.value = value;
-  }
+    private final DRes<SInt> value;
 
-  public DRes<SInt> getSInt() {
-    return value;
-  }
+    public SFixed(DRes<SInt> value) {
+        this.value = value;
+    }
 
-  @Override
-  public SFixed out() {
-    return this;
-  }
+    public DRes<SInt> getSInt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SFixed out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

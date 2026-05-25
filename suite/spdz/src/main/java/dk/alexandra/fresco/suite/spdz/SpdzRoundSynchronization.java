@@ -21,87 +21,61 @@ import java.util.stream.StreamSupport;
  */
 public class SpdzRoundSynchronization implements RoundSynchronization<SpdzResourcePool> {
 
-  private static final int DEFAULT_VALUE_THRESHOLD = 1000000;
-  private static final int DEFAULT_BATCH_SIZE = 128;
-  private final int openValueThreshold;
-  private final SpdzProtocolSuite spdzProtocolSuite;
-  private final SecureRandom secRand;
-  private boolean isCheckRequired = false;
-  private final int batchSize;
+    private static final int DEFAULT_VALUE_THRESHOLD = 1000000;
 
-  /**
-   * Creates new {@link SpdzRoundSynchronization}.
-   *
-   * @param spdzProtocolSuite the spdz protocol suite which we will use for the mac-check
-   * computation
-   * @param openValueThreshold number of open values we accumulating before forcing mac-check (the
-   * mac-check will always run if there are output gates but in order to reduce memory usage we will
-   * run the mac-check even when there are no output gates yet but the threshold is exceeded)
-   * @param batchSize batch size for mac-check protocol
-   */
-  public SpdzRoundSynchronization(SpdzProtocolSuite spdzProtocolSuite, int openValueThreshold,
-      int batchSize) {
-    this.spdzProtocolSuite = spdzProtocolSuite;
-    this.secRand = new SecureRandom();
-    this.openValueThreshold = openValueThreshold;
-    this.batchSize = batchSize;
-  }
+    private static final int DEFAULT_BATCH_SIZE = 128;
 
-  public SpdzRoundSynchronization(SpdzProtocolSuite spdzProtocolSuite) {
-    this(spdzProtocolSuite, DEFAULT_VALUE_THRESHOLD, DEFAULT_BATCH_SIZE);
-  }
+    private final int openValueThreshold;
 
-  protected void doMacCheck(SpdzResourcePool resourcePool, Network network) {
-    SpdzBuilder spdzBuilder = new SpdzBuilder(
-        spdzProtocolSuite.createNumericContext(resourcePool));
-    BatchEvaluationStrategy<SpdzResourcePool> batchStrategy = new BatchedStrategy<>();
-    BatchedProtocolEvaluator<SpdzResourcePool> evaluator =
-        new BatchedProtocolEvaluator<>(batchStrategy, spdzProtocolSuite, batchSize);
-    OpenedValueStore<SpdzSInt, FieldElement> store = resourcePool.getOpenedValueStore();
-    SpdzMacCheckProtocol macCheck = new SpdzMacCheckProtocol(
-        store.popValues(),
-        resourcePool.getModulus(),
-        resourcePool::createRandomGenerator,
-        resourcePool.getDataSupplier().getSecretSharedKey(),
-        resourcePool.getDrbgSeedBitLength());
-    ProtocolBuilderNumeric sequential = spdzBuilder.createSequential();
-    macCheck.buildComputation(sequential);
-    evaluator.eval(sequential.build(), resourcePool, network);
-  }
+    private final SpdzProtocolSuite spdzProtocolSuite;
 
-  @Override
-  public void finishedBatch(int gatesEvaluated, SpdzResourcePool resourcePool, Network network) {
-    OpenedValueStore<SpdzSInt, FieldElement> store = resourcePool.getOpenedValueStore();
-    if (isCheckRequired) {
-      doMacCheck(resourcePool, network);
-      isCheckRequired = false;
-    } else if (store.exceedsThreshold(openValueThreshold)) {
-      doMacCheck(resourcePool, network);
-      isCheckRequired = false;
+    private final SecureRandom secRand;
+
+    private boolean isCheckRequired = false;
+
+    private final int batchSize;
+
+    /**
+     * Creates new {@link SpdzRoundSynchronization}.
+     *
+     * @param spdzProtocolSuite the spdz protocol suite which we will use for the mac-check
+     * computation
+     * @param openValueThreshold number of open values we accumulating before forcing mac-check (the
+     * mac-check will always run if there are output gates but in order to reduce memory usage we will
+     * run the mac-check even when there are no output gates yet but the threshold is exceeded)
+     * @param batchSize batch size for mac-check protocol
+     */
+    public SpdzRoundSynchronization(SpdzProtocolSuite spdzProtocolSuite, int openValueThreshold, int batchSize) {
+        this.spdzProtocolSuite = spdzProtocolSuite;
+        this.secRand = new SecureRandom();
+        this.openValueThreshold = openValueThreshold;
+        this.batchSize = batchSize;
     }
-  }
 
-  @Override
-  public void finishedEval(SpdzResourcePool resourcePool, Network network) {
-    OpenedValueStore<SpdzSInt, FieldElement> store = resourcePool.getOpenedValueStore();
-    if (store.hasPendingValues()) {
-      doMacCheck(resourcePool, network);
+    public SpdzRoundSynchronization(SpdzProtocolSuite spdzProtocolSuite) {
+        this(spdzProtocolSuite, DEFAULT_VALUE_THRESHOLD, DEFAULT_BATCH_SIZE);
     }
-  }
 
-  @Override
-  public void beforeBatch(
-      ProtocolCollection<SpdzResourcePool> protocols, SpdzResourcePool resourcePool,
-      Network network) {
-    isCheckRequired = StreamSupport.stream(protocols.spliterator(), false)
-        .anyMatch(p -> p instanceof SpdzOutputProtocol);
-    OpenedValueStore<SpdzSInt, FieldElement> store = resourcePool.getOpenedValueStore();
-    if (store.hasPendingValues() && isCheckRequired) {
-      doMacCheck(resourcePool, network);
+    protected void doMacCheck(SpdzResourcePool resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  protected int getBatchSize() {
-    return batchSize;
-  }
+    @Override
+    public void finishedBatch(int gatesEvaluated, SpdzResourcePool resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void finishedEval(SpdzResourcePool resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void beforeBatch(ProtocolCollection<SpdzResourcePool> protocols, SpdzResourcePool resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected int getBatchSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -10,53 +10,49 @@ import dk.alexandra.fresco.lib.field.integer.BasicNumericContext;
  */
 public class ProtocolBuilderNumeric extends ProtocolBuilderImpl<ProtocolBuilderNumeric> {
 
-  private final BuilderFactoryNumeric factory;
-  private BasicNumericContext basicNumericContext;
-  private Numeric numeric;
-  private PreprocessedValues preprocessedValues;
-  ProtocolBuilderNumeric(BuilderFactoryNumeric factory, boolean parallel) {
-    super(factory, parallel);
-    this.factory = factory;
-    this.basicNumericContext = factory.getBasicNumericContext();
-  }
+    private final BuilderFactoryNumeric factory;
 
-  /**
-   * Returns the container for information about the field of operation.
-   * 
-   * @return The {@link BasicNumericContext} used within this protocol builder.
-   */
-  public BasicNumericContext getBasicNumericContext() {
-    return basicNumericContext;
-  }
-  
+    private BasicNumericContext basicNumericContext;
 
-  /**
-   * Creates a {@link Numeric} computation directory for this instance - i.e. this intended
-   * producer. Contains only protocol suite native basic operations such as Addition and
-   * multiplication.
-   * 
-   * @return The {@link Numeric} computation directory.
-   */
-  public Numeric numeric() {
-    if (numeric == null) {
-      numeric = factory.createNumeric(this);
+    private Numeric numeric;
+
+    private PreprocessedValues preprocessedValues;
+
+    ProtocolBuilderNumeric(BuilderFactoryNumeric factory, boolean parallel) {
+        super(factory, parallel);
+        this.factory = factory;
+        this.basicNumericContext = factory.getBasicNumericContext();
     }
-    return numeric;
-  }
 
-  /**
-   * Creates a {@link PreprocessedValues} computation directory for this instance - i.e. this
-   * intended producer. Contains elements which, if created prior to this evaluation, would save
-   * computation and network. Preprocessed values does not depend on the input of the function to
-   * evaluate.
-   * 
-   * @return The preprocessed values computation directory.
-   */
-  public PreprocessedValues preprocessedValues() {
-    if (preprocessedValues == null) {
-      preprocessedValues = factory.createPreprocessedValues(this);
+    /**
+     * Returns the container for information about the field of operation.
+     *
+     * @return The {@link BasicNumericContext} used within this protocol builder.
+     */
+    public BasicNumericContext getBasicNumericContext() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return preprocessedValues;
-  }
 
+    /**
+     * Creates a {@link Numeric} computation directory for this instance - i.e. this intended
+     * producer. Contains only protocol suite native basic operations such as Addition and
+     * multiplication.
+     *
+     * @return The {@link Numeric} computation directory.
+     */
+    public Numeric numeric() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Creates a {@link PreprocessedValues} computation directory for this instance - i.e. this
+     * intended producer. Contains elements which, if created prior to this evaluation, would save
+     * computation and network. Preprocessed values does not depend on the input of the function to
+     * evaluate.
+     *
+     * @return The preprocessed values computation directory.
+     */
+    public PreprocessedValues preprocessedValues() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

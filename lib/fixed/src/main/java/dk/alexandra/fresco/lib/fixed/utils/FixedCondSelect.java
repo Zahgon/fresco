@@ -13,19 +13,18 @@ import dk.alexandra.fresco.lib.fixed.SFixed;
  */
 public class FixedCondSelect implements Computation<SFixed, ProtocolBuilderNumeric> {
 
-  private DRes<SInt> condition;
-  private SFixed first, second;
+    private DRes<SInt> condition;
 
-  public FixedCondSelect(DRes<SInt> condition, SFixed first, SFixed second) {
-    this.condition = condition;
-    this.first = first;
-    this.second = second;
-  }
+    private SFixed first, second;
 
-  @Override
-  public DRes<SFixed> buildComputation(ProtocolBuilderNumeric builder) {
-    return new SFixed(
-        AdvancedNumeric.using(builder).condSelect(condition, first.getSInt(), second.getSInt()));
-  }
+    public FixedCondSelect(DRes<SInt> condition, SFixed first, SFixed second) {
+        this.condition = condition;
+        this.first = first;
+        this.second = second;
+    }
 
+    @Override
+    public DRes<SFixed> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

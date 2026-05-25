@@ -8,22 +8,18 @@ import java.util.concurrent.Callable;
  */
 public class ExceptionConverter {
 
-  ExceptionConverter() {}
-
-  /**
-   * Use this method to create a safe call.
-   *
-   * @param callable the method to execute
-   * @param message the error message if there is an exception
-   * @param <T> the return type
-   * @return the computed value
-   */
-  public static <T> T safe(Callable<T> callable, String message) {
-    try {
-      return callable.call();
-    } catch (Exception e) {
-      throw new RuntimeException(message, e);
+    ExceptionConverter() {
     }
-  }
 
+    /**
+     * Use this method to create a safe call.
+     *
+     * @param callable the method to execute
+     * @param message the error message if there is an exception
+     * @param <T> the return type
+     * @return the computed value
+     */
+    public static <T> T safe(Callable<T> callable, String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

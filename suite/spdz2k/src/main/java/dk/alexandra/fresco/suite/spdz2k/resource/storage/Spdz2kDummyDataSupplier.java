@@ -14,64 +14,52 @@ import java.math.BigInteger;
  * Insecure implementation of {@link Spdz2kDataSupplier}. <p>This class deterministically generates
  * pre-processing material for each party and can therefore not be used in production.</p>
  */
-public class Spdz2kDummyDataSupplier<
-    PlainT extends CompUInt<?, ?, PlainT>> implements
-    Spdz2kDataSupplier<PlainT> {
+public class Spdz2kDummyDataSupplier<PlainT extends CompUInt<?, ?, PlainT>> implements Spdz2kDataSupplier<PlainT> {
 
-  private final int myId;
-  private final ArithmeticDummyDataSupplier supplier;
-  private final PlainT secretSharedKey;
-  private final CompUIntFactory<PlainT> factory;
+    private final int myId;
 
-  public Spdz2kDummyDataSupplier(int myId, int noOfParties, PlainT secretSharedKey,
-      CompUIntFactory<PlainT> factory) {
-    this.myId = myId;
-    this.secretSharedKey = secretSharedKey;
-    this.factory = factory;
-    this.supplier = new ArithmeticDummyDataSupplier(myId, noOfParties,
-        BigInteger.ONE.shiftLeft(factory.getCompositeBitLength()));
-  }
+    private final ArithmeticDummyDataSupplier supplier;
 
-  @Override
-  public Spdz2kTriple<PlainT> getNextTripleShares() {
-    MultiplicationTripleShares rawTriple = supplier.getMultiplicationTripleShares();
-    return new Spdz2kTriple<>(
-        toSpdz2kSInt(rawTriple.getLeft()),
-        toSpdz2kSInt(rawTriple.getRight()),
-        toSpdz2kSInt(rawTriple.getProduct()));
-  }
+    private final PlainT secretSharedKey;
 
-  @Override
-  public Spdz2kInputMask<PlainT> getNextInputMask(int towardPlayerId) {
-    Pair<BigInteger, BigInteger> raw = supplier.getRandomElementShare();
-    if (myId == towardPlayerId) {
-      return new Spdz2kInputMask<>(toSpdz2kSInt(raw),
-          factory.createElement(raw.getFirst()));
-    } else {
-      return new Spdz2kInputMask<>(toSpdz2kSInt(raw));
+    private final CompUIntFactory<PlainT> factory;
+
+    public Spdz2kDummyDataSupplier(int myId, int noOfParties, PlainT secretSharedKey, CompUIntFactory<PlainT> factory) {
+        this.myId = myId;
+        this.secretSharedKey = secretSharedKey;
+        this.factory = factory;
+        this.supplier = new ArithmeticDummyDataSupplier(myId, noOfParties, BigInteger.ONE.shiftLeft(factory.getCompositeBitLength()));
     }
-  }
 
-  @Override
-  public Spdz2kSInt<PlainT> getNextBitShare() {
-    return toSpdz2kSInt(supplier.getRandomBitShare());
-  }
+    @Override
+    public Spdz2kTriple<PlainT> getNextTripleShares() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public PlainT getSecretSharedKey() {
-    return secretSharedKey;
-  }
+    @Override
+    public Spdz2kInputMask<PlainT> getNextInputMask(int towardPlayerId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public Spdz2kSInt<PlainT> getNextRandomElementShare() {
-    return toSpdz2kSInt(supplier.getRandomElementShare());
-  }
+    @Override
+    public Spdz2kSInt<PlainT> getNextBitShare() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private Spdz2kSInt<PlainT> toSpdz2kSInt(Pair<BigInteger, BigInteger> raw) {
-    PlainT openValue = factory.createElement(raw.getFirst());
-    PlainT share = factory.createElement(raw.getSecond());
-    PlainT macShare = openValue.multiply(secretSharedKey);
-    return new Spdz2kSInt<>(share, macShare);
-  }
+    @Override
+    public PlainT getSecretSharedKey() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public Spdz2kSInt<PlainT> getNextRandomElementShare() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private Spdz2kSInt<PlainT> toSpdz2kSInt(Pair<BigInteger, BigInteger> raw) {
+        PlainT openValue = factory.createElement(raw.getFirst());
+        PlainT share = factory.createElement(raw.getSecond());
+        PlainT macShare = openValue.multiply(secretSharedKey);
+        return new Spdz2kSInt<>(share, macShare);
+    }
 }

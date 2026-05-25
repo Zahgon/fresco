@@ -15,52 +15,30 @@ import java.util.List;
 /**
  * Native protocol for opening a secret value to all parties.
  */
-public class Spdz2kOutputToAllProtocol<PlainT extends CompUInt<?, ?, PlainT>>
-    extends Spdz2kNativeProtocol<BigInteger, PlainT>
-    implements RequiresMacCheck {
+public class Spdz2kOutputToAllProtocol<PlainT extends CompUInt<?, ?, PlainT>> extends Spdz2kNativeProtocol<BigInteger, PlainT> implements RequiresMacCheck {
 
-  private final DRes<SInt> share;
-  private BigInteger opened;
-  private Spdz2kSInt<PlainT> authenticatedElement;
+    private final DRes<SInt> share;
 
-  /**
-   * Creates new {@link Spdz2kOutputToAllProtocol}.
-   *
-   * @param share value to open
-   */
-  public Spdz2kOutputToAllProtocol(DRes<SInt> share) {
-    this.share = share;
-  }
+    private BigInteger opened;
 
-  @Override
-  public EvaluationStatus evaluate(int round, Spdz2kResourcePool<PlainT> resourcePool,
-      Network network) {
-    OpenedValueStore<Spdz2kSInt<PlainT>, PlainT> openedValueStore = resourcePool
-        .getOpenedValueStore();
-    if (round == 0) {
-      authenticatedElement = toSpdz2kSInt(share);
-      network.sendToAll(authenticatedElement
-          .getShare()
-          .getLeastSignificant()
-          .toByteArray());
-      return EvaluationStatus.HAS_MORE_ROUNDS;
-    } else {
-      ByteSerializer<PlainT> serializer = resourcePool
-          .getFactory()
-          .getSerializer();
-      List<PlainT> shares = serializer.deserializeList(network.receiveFromAll());
-      PlainT recombined = UInt.sum(shares);
-      openedValueStore.pushOpenedValue(authenticatedElement, recombined);
-      this.opened = recombined
-          .getLeastSignificant()
-          .toBigInteger();
-      return EvaluationStatus.IS_DONE;
+    private Spdz2kSInt<PlainT> authenticatedElement;
+
+    /**
+     * Creates new {@link Spdz2kOutputToAllProtocol}.
+     *
+     * @param share value to open
+     */
+    public Spdz2kOutputToAllProtocol(DRes<SInt> share) {
+        this.share = share;
     }
-  }
 
-  @Override
-  public BigInteger out() {
-    return opened;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, Spdz2kResourcePool<PlainT> resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public BigInteger out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -13,21 +13,19 @@ import dk.alexandra.fresco.framework.value.SBool;
  *
  * NOT ( a XOR b )
  */
-public class XnorFromXorAndNot implements
-    dk.alexandra.fresco.framework.builder.Computation<SBool, ProtocolBuilderBinary> {
+public class XnorFromXorAndNot implements dk.alexandra.fresco.framework.builder.Computation<SBool, ProtocolBuilderBinary> {
 
-  private DRes<SBool> inA;
-  private DRes<SBool> inB;
+    private DRes<SBool> inA;
 
-  public XnorFromXorAndNot(DRes<SBool> inA, DRes<SBool> inB) {
-    this.inA = inA;
-    this.inB = inB;
-  }
+    private DRes<SBool> inB;
 
-  @Override
-  public DRes<SBool> buildComputation(ProtocolBuilderBinary builder) {
-    DRes<SBool> tmp = builder.binary().xor(inA, inB);
-    
-    return builder.binary().not(tmp);
-  }
+    public XnorFromXorAndNot(DRes<SBool> inA, DRes<SBool> inB) {
+        this.inA = inA;
+        this.inB = inB;
+    }
+
+    @Override
+    public DRes<SBool> buildComputation(ProtocolBuilderBinary builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

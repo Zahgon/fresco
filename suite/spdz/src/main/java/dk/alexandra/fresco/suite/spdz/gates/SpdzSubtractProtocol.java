@@ -8,27 +8,24 @@ import dk.alexandra.fresco.suite.spdz.datatypes.SpdzSInt;
 
 public class SpdzSubtractProtocol extends SpdzNativeProtocol<SInt> {
 
-  private DRes<SInt> left;
-  private DRes<SInt> right;
-  private SpdzSInt out;
+    private DRes<SInt> left;
 
-  public SpdzSubtractProtocol(DRes<SInt> left, DRes<SInt> right) {
-    this.left = left;
-    this.right = right;
-  }
+    private DRes<SInt> right;
 
-  @Override
-  public SpdzSInt out() {
-    return out;
-  }
+    private SpdzSInt out;
 
-  @Override
-  public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool,
-      Network network) {
-    SpdzSInt left = (SpdzSInt) this.left.out();
-    SpdzSInt right = (SpdzSInt) this.right.out();
-    this.out = left.subtract(right);
-    return EvaluationStatus.IS_DONE;
-  }
+    public SpdzSubtractProtocol(DRes<SInt> left, DRes<SInt> right) {
+        this.left = left;
+        this.right = right;
+    }
 
+    @Override
+    public SpdzSInt out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

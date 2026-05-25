@@ -8,30 +8,30 @@ import dk.alexandra.fresco.framework.builder.numeric.field.FieldElement;
  */
 public class InputMask {
 
-  private final FieldElement openValue;
-  private final AuthenticatedElement maskShare;
+    private final FieldElement openValue;
 
-  /**
-   * Creates new {@link InputMask}.
-   *
-   * @param openValue the actual value
-   * @param maskShare the authenticated share of the value
-   */
-  public InputMask(FieldElement openValue, AuthenticatedElement maskShare) {
-    this.openValue = openValue;
-    this.maskShare = maskShare;
-  }
+    private final AuthenticatedElement maskShare;
 
-  public InputMask(AuthenticatedElement maskShare) {
-    this(null, maskShare);
-  }
+    /**
+     * Creates new {@link InputMask}.
+     *
+     * @param openValue the actual value
+     * @param maskShare the authenticated share of the value
+     */
+    public InputMask(FieldElement openValue, AuthenticatedElement maskShare) {
+        this.openValue = openValue;
+        this.maskShare = maskShare;
+    }
 
-  public FieldElement getOpenValue() {
-    return openValue;
-  }
+    public InputMask(AuthenticatedElement maskShare) {
+        this(null, maskShare);
+    }
 
-  public AuthenticatedElement getMaskShare() {
-    return maskShare;
-  }
+    public FieldElement getOpenValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public AuthenticatedElement getMaskShare() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

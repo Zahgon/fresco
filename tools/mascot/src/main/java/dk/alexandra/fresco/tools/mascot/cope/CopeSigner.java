@@ -24,71 +24,64 @@ import java.util.stream.IntStream;
  */
 public class CopeSigner {
 
-  private final List<FieldElementPrg> prgs;
-  private final FieldElement macKeyShare;
-  private final MultiplyLeftHelper multiplier;
-  private final int otherId;
-  private final MascotResourcePool resourcePool;
-  private final Network network;
+    private final List<FieldElementPrg> prgs;
 
-  /**
-   * Creates new cope signer.
-   *
-   * <p>This will run the initialization sub-protocol of COPE using an OT protocol to set up the PRG
-   * seeds used in the <i>Extend</i> sub-protocol.</p>
-   *
-   * @param resourcePool The resource pool for the protocol
-   * @param network the network to use for communication
-   * @param otherId the id of the other party
-   * @param macKeyShare this party's share of the mac key
-   */
-  public CopeSigner(MascotResourcePool resourcePool, Network network, int otherId,
-      FieldElement macKeyShare) {
-    this.otherId = otherId;
-    this.resourcePool = resourcePool;
-    this.network = network;
-    this.macKeyShare = macKeyShare;
-    this.multiplier = new MultiplyLeftHelper(resourcePool, network, otherId);
-    this.prgs = new ArrayList<>();
-    seedPrgs(multiplier.generateSeeds(macKeyShare, resourcePool.getLambdaSecurityParam()));
-  }
+    private final FieldElement macKeyShare;
 
-  /**
-   * Computes shares of product of this party's mac key share and other party's inputs.
-   *
-   * @param numInputs number of other party's inputs
-   * @return shares of product
-   */
-  public List<FieldElement> extend(int numInputs) {
-    // compute chosen masks
-    List<FieldElement> chosenMasks = generateMasks(numInputs);
-    // use mac share for each input
-    List<FieldElement> macKeyShares =
-        IntStream.range(0, numInputs).mapToObj(idx -> macKeyShare).collect(Collectors.toList());
-    // receive diffs from other party
-    List<FieldElement> diffs =
-        resourcePool.getFieldDefinition().deserializeList(network.receive(otherId));
-    // compute product shares
-    return multiplier.computeProductShares(macKeyShares, chosenMasks, diffs);
-  }
+    private final MultiplyLeftHelper multiplier;
 
-  private List<FieldElement> generateMasks(int numInputs) {
-    // for each input pair, we use our prgs to get the next set of masks
-    List<FieldElement> masks = new ArrayList<>();
-    // generate mask for each input
-    for (int i = 0; i < numInputs; i++) {
-      // generate masks for single input
-      List<FieldElement> singleInputMasks = prgs.parallelStream()
-          .map(FieldElementPrg::getNext)
-          .collect(Collectors.toList());
-      masks.addAll(singleInputMasks);
+    private final int otherId;
+
+    private final MascotResourcePool resourcePool;
+
+    private final Network network;
+
+    /**
+     * Creates new cope signer.
+     *
+     * <p>This will run the initialization sub-protocol of COPE using an OT protocol to set up the PRG
+     * seeds used in the <i>Extend</i> sub-protocol.</p>
+     *
+     * @param resourcePool The resource pool for the protocol
+     * @param network the network to use for communication
+     * @param otherId the id of the other party
+     * @param macKeyShare this party's share of the mac key
+     */
+    public CopeSigner(MascotResourcePool resourcePool, Network network, int otherId, FieldElement macKeyShare) {
+        this.otherId = otherId;
+        this.resourcePool = resourcePool;
+        this.network = network;
+        this.macKeyShare = macKeyShare;
+        this.multiplier = new MultiplyLeftHelper(resourcePool, network, otherId);
+        this.prgs = new ArrayList<>();
+        seedPrgs(multiplier.generateSeeds(macKeyShare, resourcePool.getLambdaSecurityParam()));
     }
-    return masks;
-  }
 
-  private void seedPrgs(List<StrictBitVector> seeds) {
-    for (StrictBitVector seed : seeds) {
-      prgs.add(new FieldElementPrgImpl(seed, resourcePool.getFieldDefinition()));
+    /**
+     * Computes shares of product of this party's mac key share and other party's inputs.
+     *
+     * @param numInputs number of other party's inputs
+     * @return shares of product
+     */
+    public List<FieldElement> extend(int numInputs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
+
+    private List<FieldElement> generateMasks(int numInputs) {
+        // for each input pair, we use our prgs to get the next set of masks
+        List<FieldElement> masks = new ArrayList<>();
+        // generate mask for each input
+        for (int i = 0; i < numInputs; i++) {
+            // generate masks for single input
+            List<FieldElement> singleInputMasks = prgs.parallelStream().map(FieldElementPrg::getNext).collect(Collectors.toList());
+            masks.addAll(singleInputMasks);
+        }
+        return masks;
+    }
+
+    private void seedPrgs(List<StrictBitVector> seeds) {
+        for (StrictBitVector seed : seeds) {
+            prgs.add(new FieldElementPrgImpl(seed, resourcePool.getFieldDefinition()));
+        }
+    }
 }

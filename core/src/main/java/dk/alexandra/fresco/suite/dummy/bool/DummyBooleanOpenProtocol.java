@@ -11,47 +11,44 @@ import dk.alexandra.fresco.framework.value.SBool;
  */
 public class DummyBooleanOpenProtocol extends DummyBooleanNativeProtocol<Boolean> {
 
-  private Boolean open;
-  private DRes<SBool> closed;
+    private Boolean open;
 
-  private int target;
+    private DRes<SBool> closed;
 
-  /**
-   * Constructs a native protocol to open a closed boolean to all players.
-   *
-   * @param in a computation supplying the {@link SBool} to open
-   */
-  DummyBooleanOpenProtocol(DRes<SBool> in) {
-    open = null;
-    closed = in;
-    target = -1; // open to all
-  }
+    private int target;
 
-  /**
-   * Constructs a native protocol to open a closed boolean towards a spcecific player.
-   * 
-   * @param c a computation supplying the {@link SBool} to open
-   * @param target the id of party to open towards
-   */
-  public DummyBooleanOpenProtocol(DRes<SBool> c, int target) {
-    super();
-    this.target = target;
-    this.closed = c;
-    this.open = null;
-  }
-
-  @Override
-  public EvaluationStatus evaluate(int round, ResourcePool resourcePool,
-      Network network) {
-    boolean openToAll = target == -1;
-    if (resourcePool.getMyId() == target || openToAll) {
-      this.open = ((DummyBooleanSBool) this.closed.out()).getValue();
+    /**
+     * Constructs a native protocol to open a closed boolean to all players.
+     *
+     * @param in a computation supplying the {@link SBool} to open
+     */
+    DummyBooleanOpenProtocol(DRes<SBool> in) {
+        open = null;
+        closed = in;
+        // open to all
+        target = -1;
     }
-    return EvaluationStatus.IS_DONE;
-  }
-  
-  @Override
-  public Boolean out() {
-    return this.open;
-  }
+
+    /**
+     * Constructs a native protocol to open a closed boolean towards a spcecific player.
+     *
+     * @param c a computation supplying the {@link SBool} to open
+     * @param target the id of party to open towards
+     */
+    public DummyBooleanOpenProtocol(DRes<SBool> c, int target) {
+        super();
+        this.target = target;
+        this.closed = c;
+        this.open = null;
+    }
+
+    @Override
+    public EvaluationStatus evaluate(int round, ResourcePool resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Boolean out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

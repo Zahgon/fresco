@@ -7,31 +7,30 @@ import dk.alexandra.fresco.framework.value.SInt;
 
 public class DummyArithmeticSubtractProtocol extends DummyArithmeticNativeProtocol<SInt> {
 
-  private DRes<SInt> left;
-  private DRes<SInt> right;
-  private DummyArithmeticSInt out;
+    private DRes<SInt> left;
 
-  /**
-   * Constructs a native subtraction protocol for the Dummy Arithmetic suite.
-   *
-   * @param left the left operand
-   * @param right the right operand
-   */
-  public DummyArithmeticSubtractProtocol(DRes<SInt> left, DRes<SInt> right) {
-    this.left = left;
-    this.right = right;
-  }
+    private DRes<SInt> right;
 
-  @Override
-  public EvaluationStatus evaluate(int round, DummyArithmeticResourcePool rp, Network network) {
-    FieldElement left = ((DummyArithmeticSInt) this.left.out()).getValue();
-    FieldElement right = ((DummyArithmeticSInt) this.right.out()).getValue();
-    out = new DummyArithmeticSInt(left.subtract(right));
-    return EvaluationStatus.IS_DONE;
-  }
+    private DummyArithmeticSInt out;
 
-  @Override
-  public SInt out() {
-    return out;
-  }
+    /**
+     * Constructs a native subtraction protocol for the Dummy Arithmetic suite.
+     *
+     * @param left the left operand
+     * @param right the right operand
+     */
+    public DummyArithmeticSubtractProtocol(DRes<SInt> left, DRes<SInt> right) {
+        this.left = left;
+        this.right = right;
+    }
+
+    @Override
+    public EvaluationStatus evaluate(int round, DummyArithmeticResourcePool rp, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SInt out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

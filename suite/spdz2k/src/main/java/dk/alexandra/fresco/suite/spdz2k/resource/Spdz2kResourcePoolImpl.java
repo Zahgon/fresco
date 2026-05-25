@@ -36,119 +36,100 @@ import java.util.function.Supplier;
  * seed is needed, {@link #initializeJointRandomness(Supplier, Function, int)} must be called before
  * using this class.</p>
  */
-public class Spdz2kResourcePoolImpl<PlainT extends CompUInt<?, ?, PlainT>>
-    extends ResourcePoolImpl
-    implements Spdz2kResourcePool<PlainT> {
+public class Spdz2kResourcePoolImpl<PlainT extends CompUInt<?, ?, PlainT>> extends ResourcePoolImpl implements Spdz2kResourcePool<PlainT> {
 
-  private final int effectiveBitLength;
-  private final OpenedValueStore<Spdz2kSInt<PlainT>, PlainT> storage;
-  private final Spdz2kDataSupplier<PlainT> supplier;
-  private final CompUIntFactory<PlainT> factory;
-  private final ByteSerializer<PlainT> rawSerializer;
-  private final Drbg localDrbg;
-  private Drbg drbg;
+    private final int effectiveBitLength;
 
-  /**
-   * Creates new {@link Spdz2kResourcePoolImpl}.
-   */
-  public Spdz2kResourcePoolImpl(int myId, int noOfPlayers, Drbg drbg,
-      OpenedValueStore<Spdz2kSInt<PlainT>, PlainT> storage,
-      Spdz2kDataSupplier<PlainT> supplier, CompUIntFactory<PlainT> factory) {
-    super(myId, noOfPlayers);
-    ValidationUtils.assertValidId(myId, noOfPlayers);
-    Objects.requireNonNull(storage);
-    Objects.requireNonNull(supplier);
-    Objects.requireNonNull(factory);
-    this.effectiveBitLength = factory.getLowBitLength();
-    this.storage = storage;
-    this.supplier = supplier;
-    this.factory = factory;
-    this.rawSerializer = factory.getSerializer();
-    this.drbg = drbg;
-    this.localDrbg = new AesCtrDrbg();
-  }
+    private final OpenedValueStore<Spdz2kSInt<PlainT>, PlainT> storage;
 
-  @Override
-  public int getMaxBitLength() {
-    return effectiveBitLength;
-  }
+    private final Spdz2kDataSupplier<PlainT> supplier;
 
-  @Override
-  public OpenedValueStore<Spdz2kSInt<PlainT>, PlainT> getOpenedValueStore() {
-    return storage;
-  }
+    private final CompUIntFactory<PlainT> factory;
 
-  @Override
-  public Spdz2kDataSupplier<PlainT> getDataSupplier() {
-    return supplier;
-  }
+    private final ByteSerializer<PlainT> rawSerializer;
 
-  @Override
-  public CompUIntFactory<PlainT> getFactory() {
-    return factory;
-  }
+    private final Drbg localDrbg;
 
-  @Override
-  public void initializeJointRandomness(Supplier<Network> networkSupplier,
-      Function<byte[], Drbg> drbgGenerator, int seedLength) {
-    Network network = networkSupplier.get();
-    Computation<byte[], ProtocolBuilderNumeric> coinTossing =
-        new CoinTossingComputation(seedLength, new HashBasedCommitmentSerializer(),
-            getLocalRandomGenerator());
-    byte[] jointSeed = runCoinTossing(coinTossing, network);
-    drbg = drbgGenerator.apply(jointSeed);
-    ExceptionConverter.safe(() -> {
-      ((Closeable) network).close();
-      return null;
-    }, "Failed to close network");
-  }
+    private Drbg drbg;
 
-  @Override
-  public FieldDefinition getFieldDefinition() {
-    return factory;
-  }
-
-  @Override
-  public BigInteger getModulus() {
-    return BigInteger.ONE.shiftLeft(effectiveBitLength);
-  }
-
-  @Override
-  public Drbg getRandomGenerator() {
-    if (drbg == null) {
-      throw new IllegalStateException("Joint drbg must be initialized before use");
+    /**
+     * Creates new {@link Spdz2kResourcePoolImpl}.
+     */
+    public Spdz2kResourcePoolImpl(int myId, int noOfPlayers, Drbg drbg, OpenedValueStore<Spdz2kSInt<PlainT>, PlainT> storage, Spdz2kDataSupplier<PlainT> supplier, CompUIntFactory<PlainT> factory) {
+        super(myId, noOfPlayers);
+        ValidationUtils.assertValidId(myId, noOfPlayers);
+        Objects.requireNonNull(storage);
+        Objects.requireNonNull(supplier);
+        Objects.requireNonNull(factory);
+        this.effectiveBitLength = factory.getLowBitLength();
+        this.storage = storage;
+        this.supplier = supplier;
+        this.factory = factory;
+        this.rawSerializer = factory.getSerializer();
+        this.drbg = drbg;
+        this.localDrbg = new AesCtrDrbg();
     }
-    return drbg;
-  }
 
-  @Override
-  public Drbg getLocalRandomGenerator() {
-    return localDrbg;
-  }
+    @Override
+    public int getMaxBitLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Evaluates, on the fly, a coin-tossing computation to get joint seed.
-   */
-  private byte[] runCoinTossing(Computation<byte[], ProtocolBuilderNumeric> coinTossing,
-      Network network) {
-    NetworkBatchDecorator networkBatchDecorator =
-        new NetworkBatchDecorator(
-            this.getNoOfParties(),
-            network);
-    BuilderFactoryNumeric builderFactory = new Spdz2kBuilder<>(factory,
-        new BasicNumericContext(effectiveBitLength, getMyId(), getNoOfParties(), null, getMaxBitLength()));
-    ProtocolBuilderNumeric root = builderFactory.createSequential();
-    DRes<byte[]> jointSeed = coinTossing
-        .buildComputation(root);
-    ProtocolProducer coinTossingProducer = root.build();
-    do {
-      ProtocolCollectionList<Spdz2kResourcePool> protocolCollectionList =
-          new ProtocolCollectionList<>(
-              128); // batch size is irrelevant since this is a very light-weight protocol
-      coinTossingProducer.getNextProtocols(protocolCollectionList);
-      new BatchedStrategy<Spdz2kResourcePool>()
-          .processBatch(protocolCollectionList, this, networkBatchDecorator);
-    } while (coinTossingProducer.hasNextProtocols());
-    return jointSeed.out();
-  }
+    @Override
+    public OpenedValueStore<Spdz2kSInt<PlainT>, PlainT> getOpenedValueStore() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Spdz2kDataSupplier<PlainT> getDataSupplier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public CompUIntFactory<PlainT> getFactory() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void initializeJointRandomness(Supplier<Network> networkSupplier, Function<byte[], Drbg> drbgGenerator, int seedLength) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public FieldDefinition getFieldDefinition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public BigInteger getModulus() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Drbg getRandomGenerator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Drbg getLocalRandomGenerator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Evaluates, on the fly, a coin-tossing computation to get joint seed.
+     */
+    private byte[] runCoinTossing(Computation<byte[], ProtocolBuilderNumeric> coinTossing, Network network) {
+        NetworkBatchDecorator networkBatchDecorator = new NetworkBatchDecorator(this.getNoOfParties(), network);
+        BuilderFactoryNumeric builderFactory = new Spdz2kBuilder<>(factory, new BasicNumericContext(effectiveBitLength, getMyId(), getNoOfParties(), null, getMaxBitLength()));
+        ProtocolBuilderNumeric root = builderFactory.createSequential();
+        DRes<byte[]> jointSeed = coinTossing.buildComputation(root);
+        ProtocolProducer coinTossingProducer = root.build();
+        do {
+            ProtocolCollectionList<Spdz2kResourcePool> protocolCollectionList = new ProtocolCollectionList<>(// batch size is irrelevant since this is a very light-weight protocol
+            128);
+            coinTossingProducer.getNextProtocols(protocolCollectionList);
+            new BatchedStrategy<Spdz2kResourcePool>().processBatch(protocolCollectionList, this, networkBatchDecorator);
+        } while (coinTossingProducer.hasNextProtocols());
+        return jointSeed.out();
+    }
 }

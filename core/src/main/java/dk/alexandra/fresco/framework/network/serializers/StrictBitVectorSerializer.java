@@ -5,23 +5,23 @@ import java.util.List;
 
 public class StrictBitVectorSerializer implements ByteSerializer<StrictBitVector> {
 
-  @Override
-  public byte[] serialize(StrictBitVector obj) {
-    return obj.toByteArray();
-  }
+    @Override
+    public byte[] serialize(StrictBitVector obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public StrictBitVector deserialize(byte[] data) {
-    return new StrictBitVector(data);
-  }
+    @Override
+    public StrictBitVector deserialize(byte[] data) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public byte[] serialize(List<StrictBitVector> objs) {
-    throw new UnsupportedOperationException();
-  }
+    @Override
+    public byte[] serialize(List<StrictBitVector> objs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public List<StrictBitVector> deserializeList(byte[] data) {
-    throw new UnsupportedOperationException();
-  }
+    @Override
+    public List<StrictBitVector> deserializeList(byte[] data) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

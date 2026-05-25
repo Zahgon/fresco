@@ -17,107 +17,73 @@ import java.util.function.BiConsumer;
  */
 public class OnlinePhase {
 
-  private final TripleGeneration tripleGeneration;
-  private final ElementGeneration elementGeneration;
-  private final FieldElement macKeyShare;
-  private final OpenedValueStore openedValueStore;
-  private final MascotResourcePool resourcePool;
+    private final TripleGeneration tripleGeneration;
 
-  /**
-   * Creates new {@link OnlinePhase}.
-   */
-  public OnlinePhase(MascotResourcePool resourcePool, TripleGeneration tripleGeneration,
-      ElementGeneration elementGeneration,
-      FieldElement macKeyShare) {
-    this.resourcePool = resourcePool;
-    this.tripleGeneration = tripleGeneration;
-    this.elementGeneration = elementGeneration;
-    this.macKeyShare = macKeyShare;
-    this.openedValueStore = new OpenedValueStore();
-  }
+    private final ElementGeneration elementGeneration;
 
-  /**
-   * Performs an "online" multiplication protocol, i.e., computes authenticated products of left and
-   * right factors.
-   *
-   * @param leftFactors left factors
-   * @param rightFactors right factors
-   * @return authenticated products
-   */
-  public List<AuthenticatedElement> multiply(List<AuthenticatedElement> leftFactors,
-      List<AuthenticatedElement> rightFactors) {
-    List<MultiplicationTriple> triples = tripleGeneration.triple(leftFactors.size());
-    List<AuthenticatedElement> epsilons = new ArrayList<>(leftFactors.size());
-    List<AuthenticatedElement> deltas = new ArrayList<>(leftFactors.size());
-    for (int i = 0; i < leftFactors.size(); i++) {
-      AuthenticatedElement left = leftFactors.get(i);
-      AuthenticatedElement right = rightFactors.get(i);
-      MultiplicationTriple triple = triples.get(i);
-      epsilons.add(left.subtract(triple.getLeft()));
-      deltas.add(right.subtract(triple.getRight()));
-    }
-    List<FieldElement> openEpsilons = open(epsilons);
-    List<FieldElement> openDeltas = open(deltas);
-    List<AuthenticatedElement> products = new ArrayList<>(leftFactors.size());
-    for (int i = 0; i < leftFactors.size(); i++) {
-      MultiplicationTriple triple = triples.get(i);
-      AuthenticatedElement left = triple.getLeft();
-      AuthenticatedElement right = triple.getRight();
-      FieldElement epsilon = openEpsilons.get(i);
-      FieldElement delta = openDeltas.get(i);
-      FieldElement epsilonDeltaProd = epsilon.multiply(delta);
-      // [c] + epsilon * [b] + delta * [a] + epsilon * delta
-      AuthenticatedElement product = triple.getProduct().add(right.multiply(epsilon))
-          .add(left.multiply(delta))
-          .add(resourcePool.getFieldDefinition(), epsilonDeltaProd, resourcePool.getMyId(),
-              macKeyShare);
-      products.add(product);
-    }
-    return products;
-  }
+    private final FieldElement macKeyShare;
 
-  /**
-   * Runs open protocol and stores all opened values along with the macs for later validation.
-   */
-  public List<FieldElement> open(List<AuthenticatedElement> closed) {
-    List<FieldElement> opened = elementGeneration.open(closed);
-    openedValueStore.addValues(closed, opened);
-    return opened;
-  }
+    private final OpenedValueStore openedValueStore;
 
-  /**
-   * Manual way to initialize mac check on all unchecked values opened so far.
-   */
-  public void triggerMacCheck() {
-    openedValueStore.checkAllAndClear(elementGeneration::check);
-  }
+    private final MascotResourcePool resourcePool;
 
-  /**
-   * A class that stores all opened values along with their macs and runs mac checks when required.
-   */
-  private class OpenedValueStore {
-
-    private final List<AuthenticatedElement> sharesWithMacs;
-    private final List<FieldElement> openedValues;
-
-    OpenedValueStore() {
-      this.sharesWithMacs = new ArrayList<>();
-      this.openedValues = new ArrayList<>();
+    /**
+     * Creates new {@link OnlinePhase}.
+     */
+    public OnlinePhase(MascotResourcePool resourcePool, TripleGeneration tripleGeneration, ElementGeneration elementGeneration, FieldElement macKeyShare) {
+        this.resourcePool = resourcePool;
+        this.tripleGeneration = tripleGeneration;
+        this.elementGeneration = elementGeneration;
+        this.macKeyShare = macKeyShare;
+        this.openedValueStore = new OpenedValueStore();
     }
 
-    void addValues(List<AuthenticatedElement> newSharesWithMacs,
-        List<FieldElement> newOpenedValues) {
-      this.sharesWithMacs.addAll(newSharesWithMacs);
-      this.openedValues.addAll(newOpenedValues);
+    /**
+     * Performs an "online" multiplication protocol, i.e., computes authenticated products of left and
+     * right factors.
+     *
+     * @param leftFactors left factors
+     * @param rightFactors right factors
+     * @return authenticated products
+     */
+    public List<AuthenticatedElement> multiply(List<AuthenticatedElement> leftFactors, List<AuthenticatedElement> rightFactors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    void checkAllAndClear(
-        BiConsumer<List<AuthenticatedElement>, List<FieldElement>> checker) {
-      checker.accept(this.sharesWithMacs, this.openedValues);
-      this.sharesWithMacs.clear();
-      this.openedValues.clear();
+    /**
+     * Runs open protocol and stores all opened values along with the macs for later validation.
+     */
+    public List<FieldElement> open(List<AuthenticatedElement> closed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-  }
+    /**
+     * Manual way to initialize mac check on all unchecked values opened so far.
+     */
+    public void triggerMacCheck() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * A class that stores all opened values along with their macs and runs mac checks when required.
+     */
+    private class OpenedValueStore {
+
+        private final List<AuthenticatedElement> sharesWithMacs;
+
+        private final List<FieldElement> openedValues;
+
+        OpenedValueStore() {
+            this.sharesWithMacs = new ArrayList<>();
+            this.openedValues = new ArrayList<>();
+        }
+
+        void addValues(List<AuthenticatedElement> newSharesWithMacs, List<FieldElement> newOpenedValues) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        void checkAllAndClear(BiConsumer<List<AuthenticatedElement>, List<FieldElement>> checker) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

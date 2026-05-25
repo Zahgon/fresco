@@ -6,28 +6,29 @@ import dk.alexandra.fresco.framework.util.StrictBitVector;
 
 public class BytePrgImpl implements BytePrg {
 
-  private final Drbg drbg;
+    private final Drbg drbg;
 
-  /**
-   * Creates new byte prg.
-   *
-   * @param seed seed to the underlying DRNG.
-   */
-  public BytePrgImpl(StrictBitVector seed) {
-    byte[] bytes = seed.toByteArray();
-    drbg = AesCtrDrbgFactory.fromDerivedSeed(bytes);
-  }
-  /**
-   * Creates new byte prg.
-   *
-   * @param drbg the drbg.
-   */
-  public BytePrgImpl(Drbg drbg) {
-    this.drbg = drbg;
-  }
+    /**
+     * Creates new byte prg.
+     *
+     * @param seed seed to the underlying DRNG.
+     */
+    public BytePrgImpl(StrictBitVector seed) {
+        byte[] bytes = seed.toByteArray();
+        drbg = AesCtrDrbgFactory.fromDerivedSeed(bytes);
+    }
 
-  @Override
-  public StrictBitVector getNext(int size) {
-    return new StrictBitVector(size, drbg);
-  }
+    /**
+     * Creates new byte prg.
+     *
+     * @param drbg the drbg.
+     */
+    public BytePrgImpl(Drbg drbg) {
+        this.drbg = drbg;
+    }
+
+    @Override
+    public StrictBitVector getNext(int size) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

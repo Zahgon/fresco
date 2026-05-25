@@ -11,33 +11,31 @@ import dk.alexandra.fresco.framework.value.SBool;
  */
 public class DummyBooleanXorProtocol extends DummyBooleanNativeProtocol<SBool> {
 
-  private DRes<SBool> left;
-  private DRes<SBool> right;
-  private DummyBooleanSBool out;
+    private DRes<SBool> left;
 
-  /**
-   * Constructs a protocol to XOR the result of two computations.
-   *
-   * @param left the left operand
-   * @param right the right operand
-   */
-  public DummyBooleanXorProtocol(DRes<SBool> left, DRes<SBool> right) {
-    super();
-    this.left = left;
-    this.right = right;
-  }
+    private DRes<SBool> right;
 
-  @Override
-  public EvaluationStatus evaluate(int round, ResourcePool resourcePool, Network network) {
-    Boolean leftValue = ((DummyBooleanSBool) left.out()).getValue();
-    Boolean rightValue = ((DummyBooleanSBool) right.out()).getValue();
-    boolean value = leftValue ^ rightValue;
-    out = new DummyBooleanSBool(value);
-    return EvaluationStatus.IS_DONE;
-  }
+    private DummyBooleanSBool out;
 
-  @Override
-  public SBool out() {
-    return out;
-  }
+    /**
+     * Constructs a protocol to XOR the result of two computations.
+     *
+     * @param left the left operand
+     * @param right the right operand
+     */
+    public DummyBooleanXorProtocol(DRes<SBool> left, DRes<SBool> right) {
+        super();
+        this.left = left;
+        this.right = right;
+    }
+
+    @Override
+    public EvaluationStatus evaluate(int round, ResourcePool resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SBool out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

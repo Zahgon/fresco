@@ -9,25 +9,24 @@ import java.math.BigInteger;
 
 public class SpdzMultProtocolKnownLeft extends SpdzNativeProtocol<SInt> {
 
-  private BigInteger left;
-  private DRes<SInt> right;
-  private SpdzSInt out;
+    private BigInteger left;
 
-  public SpdzMultProtocolKnownLeft(BigInteger left, DRes<SInt> right) {
-    this.left = left;
-    this.right = right;
-  }
+    private DRes<SInt> right;
 
-  @Override
-  public SpdzSInt out() {
-    return out;
-  }
+    private SpdzSInt out;
 
-  @Override
-  public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool,
-      Network network) {
-    SpdzSInt right = (SpdzSInt) this.right.out();
-    out = right.multiply(spdzResourcePool.getFieldDefinition().createElement(left));
-    return EvaluationStatus.IS_DONE;
-  }
+    public SpdzMultProtocolKnownLeft(BigInteger left, DRes<SInt> right) {
+        this.left = left;
+        this.right = right;
+    }
+
+    @Override
+    public SpdzSInt out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

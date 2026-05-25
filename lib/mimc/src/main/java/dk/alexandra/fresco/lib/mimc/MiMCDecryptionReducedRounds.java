@@ -17,29 +17,27 @@ import dk.alexandra.fresco.framework.value.SInt;
  */
 public class MiMCDecryptionReducedRounds implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  private final DRes<SInt> cipherText;
-  private final DRes<SInt> encryptionKey;
+    private final DRes<SInt> cipherText;
 
-  /**
-   * Reduced round MiMC decryption.
-   *
-   * <p>This implementation is suitable only when using MIMC as an PRF and an adversary has access
-   * to at most <i>n</i> ciphertexts where <i>&lceil;log<sub>3</sub>(n)&rceil; &lt;
-   * &lceil;log<sub>3</sub>(p) - 2log<sub>3</sub>(log<sub>3</sub>(p))&rceil;</i>
-   *
-   * @param cipherText the ciphertext to decrypt.
-   * @param encryptionKey the symmetric key used to decrypt.
-   */
-  public MiMCDecryptionReducedRounds(DRes<SInt> cipherText, DRes<SInt> encryptionKey) {
-    this.cipherText = cipherText;
-    this.encryptionKey = encryptionKey;
-  }
+    private final DRes<SInt> encryptionKey;
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    int reducedRounds =
-        MiMCEncryptionReducedRounds.computeReducedRounds(
-            builder.getBasicNumericContext().getModulus());
-    return (new MiMCDecryption(cipherText, encryptionKey, reducedRounds)).buildComputation(builder);
-  }
+    /**
+     * Reduced round MiMC decryption.
+     *
+     * <p>This implementation is suitable only when using MIMC as an PRF and an adversary has access
+     * to at most <i>n</i> ciphertexts where <i>&lceil;log<sub>3</sub>(n)&rceil; &lt;
+     * &lceil;log<sub>3</sub>(p) - 2log<sub>3</sub>(log<sub>3</sub>(p))&rceil;</i>
+     *
+     * @param cipherText the ciphertext to decrypt.
+     * @param encryptionKey the symmetric key used to decrypt.
+     */
+    public MiMCDecryptionReducedRounds(DRes<SInt> cipherText, DRes<SInt> encryptionKey) {
+        this.cipherText = cipherText;
+        this.encryptionKey = encryptionKey;
+    }
+
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

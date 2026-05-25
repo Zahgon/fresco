@@ -10,34 +10,20 @@ import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RandomAdditiveMask implements
-    Computation<AdvancedNumeric.RandomAdditiveMask, ProtocolBuilderNumeric> {
+public class RandomAdditiveMask implements Computation<AdvancedNumeric.RandomAdditiveMask, ProtocolBuilderNumeric> {
 
-  private final int noOfBits;
+    private final int noOfBits;
 
-  private List<DRes<SInt>> bits;
-  private DRes<SInt> value;
+    private List<DRes<SInt>> bits;
 
-  public RandomAdditiveMask(int noOfBits) {
-    this.noOfBits = noOfBits;
-  }
+    private DRes<SInt> value;
 
-  @Override
-  public DRes<AdvancedNumeric.RandomAdditiveMask> buildComputation(
-      ProtocolBuilderNumeric builder) {
-    Numeric numericBuilder = builder.numeric();
-    bits = new ArrayList<>();
-    for (int i = 0; i < noOfBits; i++) {
-      DRes<SInt> randomBit = numericBuilder.randomBit();
-      bits.add(randomBit);
+    public RandomAdditiveMask(int noOfBits) {
+        this.noOfBits = noOfBits;
     }
 
-    MiscBigIntegerGenerators oIntGenerators = new MiscBigIntegerGenerators(builder.getBasicNumericContext().getModulus());
-    AdvancedNumeric advancedNumeric = AdvancedNumeric.using(builder);
-    List<BigInteger> twoPows = oIntGenerators.getTwoPowersList(noOfBits);
-    value = advancedNumeric.innerProductWithPublicPart(twoPows, bits);
-    return () -> new AdvancedNumeric.RandomAdditiveMask(
-        bits,
-        value.out());
-  }
+    @Override
+    public DRes<AdvancedNumeric.RandomAdditiveMask> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -11,26 +11,27 @@ import java.util.Objects;
 
 public class FieldElementPrgImpl implements FieldElementPrg {
 
-  private final Drng drng;
-  private FieldDefinition definition;
+    private final Drng drng;
 
-  /**
-   * Creates new FieldElement prg.
-   *
-   * @param seed seed to the underlying DRNG.
-   */
-  public FieldElementPrgImpl(StrictBitVector seed, FieldDefinition definition) {
-    this.definition = Objects.requireNonNull(definition);
-    byte[] bytes = seed.toByteArray();
-    if (bytes.length != AesCtrDrbg.SEED_LENGTH) {
-      this.drng = new DrngImpl(AesCtrDrbgFactory.fromDerivedSeed(bytes));
-    } else {
-      this.drng = new DrngImpl(AesCtrDrbgFactory.fromRandomSeed(bytes));
+    private FieldDefinition definition;
+
+    /**
+     * Creates new FieldElement prg.
+     *
+     * @param seed seed to the underlying DRNG.
+     */
+    public FieldElementPrgImpl(StrictBitVector seed, FieldDefinition definition) {
+        this.definition = Objects.requireNonNull(definition);
+        byte[] bytes = seed.toByteArray();
+        if (bytes.length != AesCtrDrbg.SEED_LENGTH) {
+            this.drng = new DrngImpl(AesCtrDrbgFactory.fromDerivedSeed(bytes));
+        } else {
+            this.drng = new DrngImpl(AesCtrDrbgFactory.fromRandomSeed(bytes));
+        }
     }
-  }
 
-  @Override
-  public FieldElement getNext() {
-    return definition.createElement(drng.nextBigInteger(definition.getModulus()));
-  }
+    @Override
+    public FieldElement getNext() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

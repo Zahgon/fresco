@@ -11,32 +11,32 @@ import dk.alexandra.fresco.framework.value.SBool;
  */
 public class DummyBooleanAndProtocol extends DummyBooleanNativeProtocol<SBool> {
 
-  private DRes<SBool> left;
-  private DRes<SBool> right;
-  private DummyBooleanSBool out;
+    private DRes<SBool> left;
 
-  /**
-   * Constructs a protocol to AND the result of two computations.
-   *
-   * @param left the left operand
-   * @param right the right operand
-   */
-  public DummyBooleanAndProtocol(DRes<SBool> left, DRes<SBool> right) {
-    super();
-    this.left = left;
-    this.right = right;
-    this.out = null;
-  }
+    private DRes<SBool> right;
 
-  @Override
-  public EvaluationStatus evaluate(int round, ResourcePool resourcePool, Network network) {
-    out = new DummyBooleanSBool(
-        ((DummyBooleanSBool) left.out()).getValue() & ((DummyBooleanSBool) right.out()).getValue());
-    return EvaluationStatus.IS_DONE;
-  }
+    private DummyBooleanSBool out;
 
-  @Override
-  public SBool out() {
-    return out;
-  }
+    /**
+     * Constructs a protocol to AND the result of two computations.
+     *
+     * @param left the left operand
+     * @param right the right operand
+     */
+    public DummyBooleanAndProtocol(DRes<SBool> left, DRes<SBool> right) {
+        super();
+        this.left = left;
+        this.right = right;
+        this.out = null;
+    }
+
+    @Override
+    public EvaluationStatus evaluate(int round, ResourcePool resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SBool out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

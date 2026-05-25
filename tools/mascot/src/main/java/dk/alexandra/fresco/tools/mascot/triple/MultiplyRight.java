@@ -34,61 +34,49 @@ import java.util.stream.Collectors;
  */
 class MultiplyRight {
 
-  private final MultiplyRightHelper multiplyRightHelper;
-  private final int otherId;
-  private final MascotResourcePool resourcePool;
-  private final Network network;
+    private final MultiplyRightHelper multiplyRightHelper;
 
-  MultiplyRight(MascotResourcePool resourcePool, Network network, int otherId) {
-    this.otherId = otherId;
-    this.resourcePool = resourcePool;
-    this.network = network;
-    multiplyRightHelper = new MultiplyRightHelper(resourcePool, network, otherId);
-  }
+    private final int otherId;
 
-  /**
-   * Runs a batch of the entry wise product protocol with a given of right hand vector.
-   *
-   * <p>
-   * For right vector <i><b>b</b>= b<sub>0</sub>, b<sub>1</sub>, ...)</i> and left vector of the
-   * other party <i><b>a</b> = (a<sub>0</sub>, a<sub>1</sub>, ...)</i>, the protocol computes secret
-   * shares of entry wise product <i>(a<sub>0</sub>b<sub>0</sub>, a<sub>1</sub>b<sub>1</sub>, ...
-   * </i>).
-   * </p>
-   *
-   * @param rightFactors this party's vector <i>b<sub>0</sub>, b<sub>1</sub> ...</i>
-   * @return shares of the products <i>a<sub>0</sub>b<sub>0</sub>, a<sub>1</sub>b<sub>1</sub> ...
-   *         </i>
-   */
-  public List<FieldElement> multiply(List<FieldElement> rightFactors) {
-    List<Pair<StrictBitVector, StrictBitVector>> seedPairs =
-        multiplyRightHelper.generateSeeds(rightFactors.size(), resourcePool.getModBitLength());
-    // convert seeds pairs to field elements so we can compute on them
-    List<Pair<FieldElement, FieldElement>> feSeedPairs =
-        seedsToFieldElements(seedPairs);
-    // compute q0 - q1 + b for each seed pair
-    List<FieldElement> diffs = multiplyRightHelper.computeDiffs(feSeedPairs, rightFactors);
-    // send diffs over to other party
-    network.send(otherId, resourcePool.getFieldDefinition().serialize(diffs));
-    // get zero index seeds
-    List<FieldElement> feZeroSeeds =
-        feSeedPairs.parallelStream().map(Pair::getFirst).collect(Collectors.toList());
-    // compute product shares
-    return multiplyRightHelper.computeProductShares(feZeroSeeds, rightFactors.size());
-  }
+    private final MascotResourcePool resourcePool;
 
-  private List<Pair<FieldElement, FieldElement>> seedsToFieldElements(
-      List<Pair<StrictBitVector, StrictBitVector>> seedPairs) {
-    return seedPairs.parallelStream().map(pair -> {
-      FieldElement t0 = fromBits(pair.getFirst());
-      FieldElement t1 = fromBits(pair.getSecond());
-      return new Pair<>(t0, t1);
-    }).collect(Collectors.toList());
-  }
+    private final Network network;
 
-  private FieldElement fromBits(StrictBitVector vector) {
-    // safe since the modulus is guaranteed to be close enough to 2^modBitLength
-    return resourcePool.getFieldDefinition().deserialize(vector.toByteArray());
-  }
+    MultiplyRight(MascotResourcePool resourcePool, Network network, int otherId) {
+        this.otherId = otherId;
+        this.resourcePool = resourcePool;
+        this.network = network;
+        multiplyRightHelper = new MultiplyRightHelper(resourcePool, network, otherId);
+    }
 
+    /**
+     * Runs a batch of the entry wise product protocol with a given of right hand vector.
+     *
+     * <p>
+     * For right vector <i><b>b</b>= b<sub>0</sub>, b<sub>1</sub>, ...)</i> and left vector of the
+     * other party <i><b>a</b> = (a<sub>0</sub>, a<sub>1</sub>, ...)</i>, the protocol computes secret
+     * shares of entry wise product <i>(a<sub>0</sub>b<sub>0</sub>, a<sub>1</sub>b<sub>1</sub>, ...
+     * </i>).
+     * </p>
+     *
+     * @param rightFactors this party's vector <i>b<sub>0</sub>, b<sub>1</sub> ...</i>
+     * @return shares of the products <i>a<sub>0</sub>b<sub>0</sub>, a<sub>1</sub>b<sub>1</sub> ...
+     *         </i>
+     */
+    public List<FieldElement> multiply(List<FieldElement> rightFactors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private List<Pair<FieldElement, FieldElement>> seedsToFieldElements(List<Pair<StrictBitVector, StrictBitVector>> seedPairs) {
+        return seedPairs.parallelStream().map(pair -> {
+            FieldElement t0 = fromBits(pair.getFirst());
+            FieldElement t1 = fromBits(pair.getSecond());
+            return new Pair<>(t0, t1);
+        }).collect(Collectors.toList());
+    }
+
+    private FieldElement fromBits(StrictBitVector vector) {
+        // safe since the modulus is guaranteed to be close enough to 2^modBitLength
+        return resourcePool.getFieldDefinition().deserialize(vector.toByteArray());
+    }
 }

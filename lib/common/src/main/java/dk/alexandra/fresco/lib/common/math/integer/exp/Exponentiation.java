@@ -14,45 +14,20 @@ import java.math.BigInteger;
  */
 public class Exponentiation implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  private final DRes<SInt> input;
-  private final DRes<SInt> exponent;
-  private final int maxExponentBitLength;
+    private final DRes<SInt> input;
 
-  public Exponentiation(DRes<SInt> input, DRes<SInt> exponent,
-      int maxExponentBitLength) {
-    this.input = input;
-    this.exponent = exponent;
-    this.maxExponentBitLength = maxExponentBitLength;
-  }
+    private final DRes<SInt> exponent;
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    return builder.seq((seq) ->
-        AdvancedNumeric.using(seq).toBits(exponent, maxExponentBitLength)
-    ).seq((seq, bits) -> {
-      DRes<SInt> e = input;
-      DRes<SInt> result = null;
-      Numeric numeric = seq.numeric();
-      for (DRes<SInt> bit : bits) {
-        /*
-         * result += bits[i] * (result * r - r) + r
-         *
-         *  aka.
-         *
-         *            result       if bits[i] = 0
-         * result = {
-         *            result * e   if bits[i] = 1
-         */
-        if (result == null) {
-          DRes<SInt> sub = numeric.sub(e, BigInteger.ONE);
-          result = numeric.add(BigInteger.ONE, numeric.mult(bit, sub));
-        } else {
-          DRes<SInt> sub = numeric.sub(numeric.mult(result, e), result);
-          result = numeric.add(result, numeric.mult(bit, sub));
-        }
-        e = numeric.mult(e, e);
-      }
-      return result;
-    });
-  }
+    private final int maxExponentBitLength;
+
+    public Exponentiation(DRes<SInt> input, DRes<SInt> exponent, int maxExponentBitLength) {
+        this.input = input;
+        this.exponent = exponent;
+        this.maxExponentBitLength = maxExponentBitLength;
+    }
+
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

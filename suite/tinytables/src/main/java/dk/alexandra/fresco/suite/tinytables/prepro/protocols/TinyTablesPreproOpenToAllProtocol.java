@@ -11,40 +11,31 @@ import dk.alexandra.fresco.suite.tinytables.prepro.datatypes.TinyTablesPreproSBo
  * This class represents an open-to-all protocol in the preprocessing phase of the TinyTables
  * protocol.
  * </p>
- * 
+ *
  * <p>
  * Here each player stores his share of the mask of the input wire. In the online phase this is then
  * shared with the other player to allow the unmasking of the input value.
  * </p>
- * 
- * @author Jonas Lindstrøm (jonas.lindstrom@alexandra.dk)
  *
+ * @author Jonas Lindstrøm (jonas.lindstrom@alexandra.dk)
  */
 public class TinyTablesPreproOpenToAllProtocol extends TinyTablesPreproProtocol<Void> {
 
-  private DRes<SBool> toOpen;
+    private DRes<SBool> toOpen;
 
-  public TinyTablesPreproOpenToAllProtocol(int id, DRes<SBool> toOpen) {
-    super();
-    this.id = id;
-    this.toOpen = toOpen;
-  }
+    public TinyTablesPreproOpenToAllProtocol(int id, DRes<SBool> toOpen) {
+        super();
+        this.id = id;
+        this.toOpen = toOpen;
+    }
 
-  @Override
-  public EvaluationStatus evaluate(int round, TinyTablesPreproResourcePool resourcePool,
-      Network network) {
-    /*
-     * To open a value, we use the same mask share as for the input which will cancel out the mask
-     * when the shares are combined.
-     */
-    resourcePool.getStorage().storeMaskShare(id, ((TinyTablesPreproSBool) toOpen.out()).getValue());
+    @Override
+    public EvaluationStatus evaluate(int round, TinyTablesPreproResourcePool resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return EvaluationStatus.IS_DONE;
-  }
-
-  @Override
-  public Void out() {
-    return null;
-  }
-
+    @Override
+    public Void out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

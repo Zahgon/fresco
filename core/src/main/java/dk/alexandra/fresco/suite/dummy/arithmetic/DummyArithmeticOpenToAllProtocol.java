@@ -12,29 +12,27 @@ import java.math.BigInteger;
  */
 public class DummyArithmeticOpenToAllProtocol extends DummyArithmeticNativeProtocol<BigInteger> {
 
-  DRes<SInt> closed;
-  BigInteger opened;
+    DRes<SInt> closed;
 
-  /**
-   * Constructs a native protocol to open a closed integer towards all parties.
-   *
-   * @param s a computation supplying the {@link SInt} to open
-   */
-  public DummyArithmeticOpenToAllProtocol(DRes<SInt> s) {
-    super();
-    this.closed = s;
-  }
+    BigInteger opened;
 
-  @Override
-  public EvaluationStatus evaluate(int round, DummyArithmeticResourcePool resourcePool,
-      Network network) {
-    FieldElement value = ((DummyArithmeticSInt) closed.out()).getValue();
-    opened = resourcePool.getFieldDefinition().convertToUnsigned(value);
-    return EvaluationStatus.IS_DONE;
-  }
+    /**
+     * Constructs a native protocol to open a closed integer towards all parties.
+     *
+     * @param s a computation supplying the {@link SInt} to open
+     */
+    public DummyArithmeticOpenToAllProtocol(DRes<SInt> s) {
+        super();
+        this.closed = s;
+    }
 
-  @Override
-  public BigInteger out() {
-    return opened;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, DummyArithmeticResourcePool resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public BigInteger out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

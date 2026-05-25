@@ -20,13 +20,13 @@ import dk.alexandra.fresco.framework.builder.ComputationDirectory;
  */
 public interface BuilderFactoryBinary extends BuilderFactory<ProtocolBuilderBinary> {
 
-  Binary createBinary(ProtocolBuilderBinary builder);
+    Binary createBinary(ProtocolBuilderBinary builder);
 
-  default ProtocolBuilderBinary createSequential() {
-    return new ProtocolBuilderBinary(this, false);
-  }
+    default ProtocolBuilderBinary createSequential() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  default ProtocolBuilderBinary createParallel() {
-    return new ProtocolBuilderBinary(this, true);
-  }
+    default ProtocolBuilderBinary createParallel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

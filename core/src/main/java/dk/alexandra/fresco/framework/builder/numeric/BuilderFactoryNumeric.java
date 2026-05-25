@@ -21,21 +21,21 @@ import dk.alexandra.fresco.lib.field.integer.BasicNumericContext;
  */
 public interface BuilderFactoryNumeric extends BuilderFactory<ProtocolBuilderNumeric> {
 
-  BasicNumericContext getBasicNumericContext();
+    BasicNumericContext getBasicNumericContext();
 
-  Numeric createNumeric(ProtocolBuilderNumeric builder);
+    Numeric createNumeric(ProtocolBuilderNumeric builder);
 
-  default PreprocessedValues createPreprocessedValues(ProtocolBuilderNumeric builder) {
-    return new DefaultPreprocessedValues(builder);
-  }
+    default PreprocessedValues createPreprocessedValues(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  default ProtocolBuilderNumeric createSequential() {
-    return new ProtocolBuilderNumeric(this, false);
-  }
+    @Override
+    default ProtocolBuilderNumeric createSequential() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  default ProtocolBuilderNumeric createParallel() {
-    return new ProtocolBuilderNumeric(this, true);
-  }
+    @Override
+    default ProtocolBuilderNumeric createParallel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

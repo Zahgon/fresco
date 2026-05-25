@@ -21,57 +21,21 @@ import java.math.BigInteger;
  */
 public class Truncate implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  // Input
-  private final DRes<SInt> input;
-  private final int shifts;
-  private final int maxBitLength;
+    // Input
+    private final DRes<SInt> input;
 
-  public Truncate(DRes<SInt> input, int shifts, int maxBitLength) {
-    this.input = input;
-    this.maxBitLength = maxBitLength;
-    this.shifts = shifts;
-  }
+    private final int shifts;
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    if (shifts >= maxBitLength) {
-      return builder.numeric().known(0);
+    private final int maxBitLength;
+
+    public Truncate(DRes<SInt> input, int shifts, int maxBitLength) {
+        this.input = input;
+        this.maxBitLength = maxBitLength;
+        this.shifts = shifts;
     }
 
-    return builder.seq(seq -> {
-
-      /*
-       * Generate random additive mask of the same length as the input + some extra to avoid
-       * leakage.
-       */
-      return AdvancedNumeric.using(seq)
-          .additiveMask(maxBitLength + builder.getBasicNumericContext().getStatisticalSecurityParam());
-
-    }).seq((seq, randomAdditiveMask) -> {
-
-      DRes<SInt> b = seq.numeric().add(BigInteger.ONE.shiftLeft(maxBitLength - 1), input);
-      DRes<SInt> result = seq.numeric().add(b, randomAdditiveMask.value);
-      DRes<BigInteger> open = seq.numeric().open(result);
-      return Pair.lazy(open, randomAdditiveMask);
-
-    }).seq((seq, maskedInput) -> {
-
-      BigInteger masked = maskedInput.getFirst().out();
-      BigInteger maskedPrime = masked.mod(BigInteger.ONE.shiftLeft(shifts));
-      RandomAdditiveMask mask = maskedInput.getSecond();
-
-      /*
-       * rBottom = r (mod 2^shifts).
-       */
-      final DRes<SInt> rBottom = AdvancedNumeric.using(seq)
-          .bitsToInteger(mask.bits.subList(0, shifts));
-
-      BigInteger inverse =
-          BigInteger.ONE.shiftLeft(shifts).modInverse(seq.getBasicNumericContext().getModulus());
-
-      DRes<SInt> aPrime = seq.numeric().sub(maskedPrime, rBottom);
-      DRes<SInt> d = seq.numeric().sub(input, aPrime);
-      return seq.numeric().mult(inverse, d);
-    });
-  }
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -15,33 +15,33 @@ import java.util.Objects;
  */
 public class DummyArithmeticSInt implements SInt {
 
-  private final FieldElement value;
+    private final FieldElement value;
 
-  /**
-   * Constructs an SInt with a given value.
-   *
-   * @param value the given value
-   */
-  public DummyArithmeticSInt(FieldElement value) {
-    this.value = Objects.requireNonNull(value);
-  }
+    /**
+     * Constructs an SInt with a given value.
+     *
+     * @param value the given value
+     */
+    public DummyArithmeticSInt(FieldElement value) {
+        this.value = Objects.requireNonNull(value);
+    }
 
-  /**
-   * Gets the value of this SInt.
-   *
-   * @return the value
-   */
-  public FieldElement getValue() {
-    return value;
-  }
+    /**
+     * Gets the value of this SInt.
+     *
+     * @return the value
+     */
+    public FieldElement getValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String toString() {
-    return "DummyArithmeticSInt [value=" + value + "]";
-  }
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public SInt out() {
-    return this;
-  }
+    @Override
+    public SInt out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

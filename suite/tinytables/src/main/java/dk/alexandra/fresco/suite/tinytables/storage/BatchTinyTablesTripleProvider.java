@@ -12,39 +12,37 @@ import org.slf4j.LoggerFactory;
  * This class implements a simple TinyTablesTripleProvider where triples are generated in batches,
  * and when a batch is used up a new batch is generated using the provided generator. The triples
  * are kept in memory and discarded when the program is closed.
- *
  */
 public class BatchTinyTablesTripleProvider implements TinyTablesTripleProvider {
 
-  private final static Logger logger = LoggerFactory.getLogger(BatchTinyTablesTripleProvider.class);
-  private Queue<TinyTablesTriple> triples = new ConcurrentLinkedQueue<>();
-  private TinyTablesTripleGenerator generator;
-  private int batchSize;
+    private final static Logger logger = LoggerFactory.getLogger(BatchTinyTablesTripleProvider.class);
 
-  public BatchTinyTablesTripleProvider(TinyTablesTripleGenerator generator, int batchSize) {
-    this.generator = generator;
-    this.batchSize = batchSize;
-    generateNewTriples();
-  }
+    private Queue<TinyTablesTriple> triples = new ConcurrentLinkedQueue<>();
 
-  @Override
-  public synchronized TinyTablesTriple getNextTriple() {
-    if (triples.isEmpty()) {
-      generateNewTriples();
+    private TinyTablesTripleGenerator generator;
+
+    private int batchSize;
+
+    public BatchTinyTablesTripleProvider(TinyTablesTripleGenerator generator, int batchSize) {
+        this.generator = generator;
+        this.batchSize = batchSize;
+        generateNewTriples();
     }
-    return triples.poll();
-  }
 
-  private void generateNewTriples() {
-    List<TinyTablesTriple> newTriples = generator.generate(batchSize);
-    for (TinyTablesTriple triple : newTriples) {
-      triples.offer(triple);
+    @Override
+    public synchronized TinyTablesTriple getNextTriple() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  @Override
-  public void close() {
+    private void generateNewTriples() {
+        List<TinyTablesTriple> newTriples = generator.generate(batchSize);
+        for (TinyTablesTriple triple : newTriples) {
+            triples.offer(triple);
+        }
+    }
 
-  }
-
+    @Override
+    public void close() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -16,40 +16,23 @@ import java.util.List;
  */
 public class ParallelProtocolProducer implements ProtocolProducer {
 
-  private final Deque<ProtocolProducer> subProducers;
+    private final Deque<ProtocolProducer> subProducers;
 
-  public ParallelProtocolProducer(List<ProtocolProducer> protocols) {
-    subProducers = new ArrayDeque<>(protocols);
-  }
-
-  @Override
-  public boolean hasNextProtocols() {
-    for (Iterator<ProtocolProducer> iterator = subProducers.iterator(); iterator.hasNext(); ) {
-      ProtocolProducer producer = iterator.next();
-      if (producer.hasNextProtocols()) {
-        return true;
-      } else {
-        iterator.remove();
-      }
+    public ParallelProtocolProducer(List<ProtocolProducer> protocols) {
+        subProducers = new ArrayDeque<>(protocols);
     }
-    return false;
-  }
 
-  @Override
-  public <ResourcePoolT extends ResourcePool> void getNextProtocols(
-      ProtocolCollection<ResourcePoolT> protocolCollection) {
-    iterate(subProducers.iterator(), protocolCollection);
-  }
-
-  protected <ResourcePoolT extends ResourcePool> void iterate(
-      Iterator<ProtocolProducer> iterator, ProtocolCollection<ResourcePoolT> protocolCollection) {
-    while (iterator.hasNext() && protocolCollection.hasFreeCapacity()) {
-      ProtocolProducer producer = iterator.next();
-      if (producer.hasNextProtocols()) {
-        producer.getNextProtocols(protocolCollection);
-      } else {
-        iterator.remove();
-      }
+    @Override
+    public boolean hasNextProtocols() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
+
+    @Override
+    public <ResourcePoolT extends ResourcePool> void getNextProtocols(ProtocolCollection<ResourcePoolT> protocolCollection) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected <ResourcePoolT extends ResourcePool> void iterate(Iterator<ProtocolProducer> iterator, ProtocolCollection<ResourcePoolT> protocolCollection) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

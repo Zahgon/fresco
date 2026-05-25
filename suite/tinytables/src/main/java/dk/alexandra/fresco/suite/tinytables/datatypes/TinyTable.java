@@ -14,47 +14,44 @@ import java.util.Arrays;
  * we allow arbitrary dimension since we allow protocols to take an arbitrary
  * number of inputs.
  * </p>
- *
  */
 public class TinyTable implements Serializable {
 
-  /**
-   *
-   */
-  private static final long serialVersionUID = -8858300334880894784L;
-  private TinyTablesElement[][] table;
+    /**
+     */
+    private static final long serialVersionUID = -8858300334880894784L;
 
-  public TinyTable(TinyTablesElement[] values) {
-    if (values.length != 4) {
-      throw new IllegalArgumentException("Array length must be 4");
+    private TinyTablesElement[][] table;
+
+    public TinyTable(TinyTablesElement[] values) {
+        if (values.length != 4) {
+            throw new IllegalArgumentException("Array length must be 4");
+        }
+        this.table = new TinyTablesElement[2][2];
+        this.table[0][0] = values[0];
+        this.table[0][1] = values[1];
+        this.table[1][0] = values[2];
+        this.table[1][1] = values[3];
     }
-    this.table = new TinyTablesElement[2][2];
-    this.table[0][0] = values[0];
-    this.table[0][1] = values[1];
-    this.table[1][0] = values[2];
-    this.table[1][1] = values[3];
-  }
 
+    /**
+     * Return the entry for this TinyTable corresponding to the given values of
+     * inputs.
+     *
+     * @param eu
+     * @param ev
+     * @return
+     */
+    public TinyTablesElement getValue(TinyTablesElement eu, TinyTablesElement ev) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Return the entry for this TinyTable corresponding to the given values of
-   * inputs.
-   *
-   * @param eu
-   * @param ev
-   * @return
-   */
-  public TinyTablesElement getValue(TinyTablesElement eu, TinyTablesElement ev) {
-    return table[asInt(eu.getShare())][asInt(ev.getShare())];
-  }
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String toString() {
-    return Arrays.deepToString(table);
-  }
-
-  private int asInt(boolean b) {
-    return b ? 1 : 0;
-  }
-
+    private int asInt(boolean b) {
+        return b ? 1 : 0;
+    }
 }

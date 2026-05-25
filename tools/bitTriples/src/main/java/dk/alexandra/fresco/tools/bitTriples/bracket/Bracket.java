@@ -16,130 +16,89 @@ import java.util.List;
  */
 public class Bracket {
 
-  private final Network network;
-  private final BitTripleResourcePool resourcePool;
-  private final CoteInstances COTeInstances;
-  private final BytePrg jointSampler;
-  private final StrictBitVector mac;
+    private final Network network;
 
-  /**
-   * Create a new []-protocol.
-   * @param resourcePool The resource pool
-   * @param network The network
-   * @param jointSampler a sampler constructed with a joint seed
-   */
-  public Bracket(BitTripleResourcePool resourcePool, Network network, BytePrg jointSampler) {
-    this(resourcePool, network, resourcePool.getLocalSampler().getNext(resourcePool.getComputationalSecurityBitParameter()), jointSampler);
-  }
+    private final BitTripleResourcePool resourcePool;
 
-  public Bracket(BitTripleResourcePool resourcePool, Network network, StrictBitVector mac, BytePrg jointSampler) {
-    this.resourcePool = resourcePool;
-    this.network = network;
-    this.jointSampler = jointSampler;
-    this.mac = mac;
-    COTeInstances = new CoteInstances(resourcePool,network,mac);
-  }
+    private final CoteInstances COTeInstances;
 
-  /**
-   * Constructs a sharing for a set of random elements.
-   * @param amountOfElements the amount of elements
-   * @return a list of sharings
-   */
+    private final BytePrg jointSampler;
 
-  public List<StrictBitVector> input(int amountOfElements) {
-    // Sample random input
-    StrictBitVector randomInput = resourcePool.getLocalSampler().getNext(amountOfElements);
-    return input(randomInput);
-  }
+    private final StrictBitVector mac;
 
-  /**
-   * Constructs a sharing for the given elements.
-   * @param input input elements
-   * @return a list of sharings
-   */
-
-  public List<StrictBitVector> input(StrictBitVector input) {
-    // Step 1. n-share to obtain shares
-    List<StrictBitVector> shares = nShare(input);
-    // Step 2. broadcast own input
-    StrictBitVector openInput = VectorOperations.openVector(input,resourcePool,network);
-    // Step 3. Check macs
-    MacCheck macCheckShares = new MacCheck(resourcePool, network, jointSampler);
-
-    macCheckShares.check(openInput, shares, mac);
-
-    return shares;
-  }
-
-  /**
-   * Runs n-Share described in Figure 6 and 7. where every party randomly pick a number of shares as
-   * input.
-   *
-   * @param myInput the choice bits as an input vector x^(i)_1,...,x^(i)_k
-   * @return
-   */
-  protected List<StrictBitVector> nShare(StrictBitVector myInput) {
-    List<List<StrictBitVector>> sharesWithMac = new ArrayList<>();
-    for (int receiverId = 1; receiverId <= resourcePool.getNoOfParties(); receiverId++) {
-      List<StrictBitVector> resultFromShare = share(receiverId, myInput);
-      sharesWithMac.add(resultFromShare);
+    /**
+     * Create a new []-protocol.
+     * @param resourcePool The resource pool
+     * @param network The network
+     * @param jointSampler a sampler constructed with a joint seed
+     */
+    public Bracket(BitTripleResourcePool resourcePool, Network network, BytePrg jointSampler) {
+        this(resourcePool, network, resourcePool.getLocalSampler().getNext(resourcePool.getComputationalSecurityBitParameter()), jointSampler);
     }
 
-    return VectorOperations.sumMatchingIndices(sharesWithMac, myInput.getSize());
-  }
-
-  /**
-   * shares input among the parties
-   *
-   * @param receiver party to input
-   * @param receiverInput the input
-   * @return list of bitvectors - the sum of the vector is the share of all kappa bits.
-   */
-  protected List<StrictBitVector> share(int receiver, StrictBitVector receiverInput) {
-    List<List<StrictBitVector>> tResults = new ArrayList<>();
-    List<StrictBitVector> qs = new ArrayList<>();
-    for (int sender = 1; sender <= resourcePool.getNoOfParties(); sender++) {
-      if (sender != receiver) {
-        CoteFactory instance = COTeInstances.get(receiver,sender);
-        if (resourcePool.getMyId() == sender) {
-          qs = instance.getSender().extend(receiverInput.getSize());
-        } else if (resourcePool.getMyId() == receiver) {
-          tResults.add(instance.getReceiver().extend(receiverInput));
-        }
-      }
+    public Bracket(BitTripleResourcePool resourcePool, Network network, StrictBitVector mac, BytePrg jointSampler) {
+        this.resourcePool = resourcePool;
+        this.network = network;
+        this.jointSampler = jointSampler;
+        this.mac = mac;
+        COTeInstances = new CoteInstances(resourcePool, network, mac);
     }
-    if (resourcePool.getMyId() == receiver) {
-      return constructUs(receiverInput, tResults);
-    } else {
-      return qs;
+
+    /**
+     * Constructs a sharing for a set of random elements.
+     * @param amountOfElements the amount of elements
+     * @return a list of sharings
+     */
+    public List<StrictBitVector> input(int amountOfElements) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  /**
-   * Constructs the <i>u</i>'s describes in Fig. 7 step 2.
-   * @param receiverInput the input of the receiving party
-   * @param tResults the <i>t</i>'s resulting from extending COTe
-   * @return the list of <i>u</i>'s
-   */
-  protected List<StrictBitVector> constructUs(
-      StrictBitVector receiverInput, List<List<StrictBitVector>> tResults) {
-    List<StrictBitVector> us = new ArrayList<>();
-    for (int l = 0; l < receiverInput.getSize(); l++) {
-      StrictBitVector sumOfTs = VectorOperations.xorAtIndex(tResults, l);
-      if (receiverInput.getBit(l, false)) {
-        sumOfTs.xor(mac);
-      }
-      us.add(sumOfTs);
+    /**
+     * Constructs a sharing for the given elements.
+     * @param input input elements
+     * @return a list of sharings
+     */
+    public List<StrictBitVector> input(StrictBitVector input) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return us;
-  }
 
-  /**
-   * Returns the COTe instances used in this protocol
-   * @return COTe instances
-   */
-  public CoteInstances getCOTeInstances() {
-    return COTeInstances;
-  }
+    /**
+     * Runs n-Share described in Figure 6 and 7. where every party randomly pick a number of shares as
+     * input.
+     *
+     * @param myInput the choice bits as an input vector x^(i)_1,...,x^(i)_k
+     * @return
+     */
+    protected List<StrictBitVector> nShare(StrictBitVector myInput) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * shares input among the parties
+     *
+     * @param receiver party to input
+     * @param receiverInput the input
+     * @return list of bitvectors - the sum of the vector is the share of all kappa bits.
+     */
+    protected List<StrictBitVector> share(int receiver, StrictBitVector receiverInput) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Constructs the <i>u</i>'s describes in Fig. 7 step 2.
+     * @param receiverInput the input of the receiving party
+     * @param tResults the <i>t</i>'s resulting from extending COTe
+     * @return the list of <i>u</i>'s
+     */
+    protected List<StrictBitVector> constructUs(StrictBitVector receiverInput, List<List<StrictBitVector>> tResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the COTe instances used in this protocol
+     * @return COTe instances
+     */
+    public CoteInstances getCOTeInstances() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

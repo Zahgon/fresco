@@ -14,84 +14,71 @@ import java.util.List;
 
 public class SpdzDummyDataSupplier implements SpdzDataSupplier {
 
-  private final int myId;
-  private final ArithmeticDummyDataSupplier supplier;
-  private final FieldDefinition fieldDefinition;
-  private final BigInteger secretSharedKey;
-  private final int expPipeLength;
-  private final ModularReductionAlgorithm reducer;
+    private final int myId;
 
-  public SpdzDummyDataSupplier(int myId, int noOfPlayers, FieldDefinition fieldDefinition,
-      BigInteger secretSharedKey) {
-    this(myId, noOfPlayers, fieldDefinition, secretSharedKey, 200);
-  }
+    private final ArithmeticDummyDataSupplier supplier;
 
-  public SpdzDummyDataSupplier(int myId, int noOfPlayers, FieldDefinition fieldDefinition,
-      BigInteger secretSharedKey, int expPipeLength) {
-    this.myId = myId;
-    this.fieldDefinition = fieldDefinition;
-    this.secretSharedKey = secretSharedKey;
-    this.expPipeLength = expPipeLength;
-    this.supplier =
-        new ArithmeticDummyDataSupplier(myId, noOfPlayers, fieldDefinition.getModulus());
-    this.reducer = ModularReductionAlgorithm.getReductionAlgorithm(fieldDefinition.getModulus());
-  }
+    private final FieldDefinition fieldDefinition;
 
-  @Override
-  public SpdzTriple getNextTriple() {
-    MultiplicationTripleShares rawTriple = supplier.getMultiplicationTripleShares();
-    return new SpdzTriple(
-        toSpdzSInt(rawTriple.getLeft()),
-        toSpdzSInt(rawTriple.getRight()),
-        toSpdzSInt(rawTriple.getProduct()));
-  }
+    private final BigInteger secretSharedKey;
 
-  @Override
-  public SpdzSInt[] getNextExpPipe() {
-    List<Pair<BigInteger, BigInteger>> rawExpPipe = supplier.getExpPipe(expPipeLength);
-    return rawExpPipe.stream()
-        .map(this::toSpdzSInt)
-        .toArray(SpdzSInt[]::new);
-  }
+    private final int expPipeLength;
 
-  @Override
-  public SpdzInputMask getNextInputMask(int towardPlayerId) {
-    Pair<BigInteger, BigInteger> raw = supplier.getRandomElementShare();
-    if (myId == towardPlayerId) {
-      return new SpdzInputMask(toSpdzSInt(raw), createElement(raw.getFirst()));
-    } else {
-      return new SpdzInputMask(toSpdzSInt(raw), null);
+    private final ModularReductionAlgorithm reducer;
+
+    public SpdzDummyDataSupplier(int myId, int noOfPlayers, FieldDefinition fieldDefinition, BigInteger secretSharedKey) {
+        this(myId, noOfPlayers, fieldDefinition, secretSharedKey, 200);
     }
-  }
 
-  @Override
-  public SpdzSInt getNextBit() {
-    return toSpdzSInt(supplier.getRandomBitShare());
-  }
+    public SpdzDummyDataSupplier(int myId, int noOfPlayers, FieldDefinition fieldDefinition, BigInteger secretSharedKey, int expPipeLength) {
+        this.myId = myId;
+        this.fieldDefinition = fieldDefinition;
+        this.secretSharedKey = secretSharedKey;
+        this.expPipeLength = expPipeLength;
+        this.supplier = new ArithmeticDummyDataSupplier(myId, noOfPlayers, fieldDefinition.getModulus());
+        this.reducer = ModularReductionAlgorithm.getReductionAlgorithm(fieldDefinition.getModulus());
+    }
 
-  @Override
-  public FieldDefinition getFieldDefinition() {
-    return fieldDefinition;
-  }
+    @Override
+    public SpdzTriple getNextTriple() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement getSecretSharedKey() {
-    return createElement(secretSharedKey);
-  }
+    @Override
+    public SpdzSInt[] getNextExpPipe() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public SpdzSInt getNextRandomFieldElement() {
-    return toSpdzSInt(supplier.getRandomElementShare());
-  }
+    @Override
+    public SpdzInputMask getNextInputMask(int towardPlayerId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private SpdzSInt toSpdzSInt(Pair<BigInteger, BigInteger> raw) {
-    return new SpdzSInt(
-        createElement(raw.getSecond()),
-        createElement(reducer.apply(raw.getFirst().multiply(secretSharedKey)))
-    );
-  }
+    @Override
+    public SpdzSInt getNextBit() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private FieldElement createElement(BigInteger value) {
-    return fieldDefinition.createElement(value);
-  }
+    @Override
+    public FieldDefinition getFieldDefinition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public FieldElement getSecretSharedKey() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SpdzSInt getNextRandomFieldElement() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private SpdzSInt toSpdzSInt(Pair<BigInteger, BigInteger> raw) {
+        return new SpdzSInt(createElement(raw.getSecond()), createElement(reducer.apply(raw.getFirst().multiply(secretSharedKey))));
+    }
+
+    private FieldElement createElement(BigInteger value) {
+        return fieldDefinition.createElement(value);
+    }
 }

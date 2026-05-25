@@ -21,65 +21,63 @@ import java.util.function.Supplier;
  * @param <PlainT> the type of the core arithmetic data type, in this case an instance of {@link
  *     CompUInt}.
  */
-public interface Spdz2kResourcePool<PlainT extends CompUInt<?, ?, PlainT>>
-    extends NumericResourcePool {
+public interface Spdz2kResourcePool<PlainT extends CompUInt<?, ?, PlainT>> extends NumericResourcePool {
 
-  /**
-   * Returns instance of {@link OpenedValueStore} which tracks all opened, unchecked values.
-   */
-  OpenedValueStore<Spdz2kSInt<PlainT>, PlainT> getOpenedValueStore();
+    /**
+     * Returns instance of {@link OpenedValueStore} which tracks all opened, unchecked values.
+     */
+    OpenedValueStore<Spdz2kSInt<PlainT>, PlainT> getOpenedValueStore();
 
-  /**
-   * Returns instance of {@link Spdz2kDataSupplier} which provides pre-processed material such as
-   * multiplication triples.
-   */
-  Spdz2kDataSupplier<PlainT> getDataSupplier();
+    /**
+     * Returns instance of {@link Spdz2kDataSupplier} which provides pre-processed material such as
+     * multiplication triples.
+     */
+    Spdz2kDataSupplier<PlainT> getDataSupplier();
 
-  /**
-   * Returns factory for constructing concrete instances of {@link PlainT}, i.e., the class
-   * representing the raw element data type.
-   */
-  CompUIntFactory<PlainT> getFactory();
+    /**
+     * Returns factory for constructing concrete instances of {@link PlainT}, i.e., the class
+     * representing the raw element data type.
+     */
+    CompUIntFactory<PlainT> getFactory();
 
-  /**
-   * Initializes deterministic joint randomness source. <p>Must be called before any protocols
-   * relying on joint randomness are used. Requires a network since a coin tossing protocol is
-   * executed to establish a joint random seed. It is guaranteed that the supplied network will be
-   * closed upon completion of this method.</p>
-   *
-   * @param networkSupplier supplier for network to be used in coin-tossing
-   * @param drbgGenerator creates drbg given the seed generated via coin-tossing
-   * @param seedLength expected length for drbg seed
-   */
-  void initializeJointRandomness(Supplier<Network> networkSupplier,
-      Function<byte[], Drbg> drbgGenerator, int seedLength);
+    /**
+     * Initializes deterministic joint randomness source. <p>Must be called before any protocols
+     * relying on joint randomness are used. Requires a network since a coin tossing protocol is
+     * executed to establish a joint random seed. It is guaranteed that the supplied network will be
+     * closed upon completion of this method.</p>
+     *
+     * @param networkSupplier supplier for network to be used in coin-tossing
+     * @param drbgGenerator creates drbg given the seed generated via coin-tossing
+     * @param seedLength expected length for drbg seed
+     */
+    void initializeJointRandomness(Supplier<Network> networkSupplier, Function<byte[], Drbg> drbgGenerator, int seedLength);
 
-  /**
-   * The DRBG is useful for protocols which needs a form of shared randomness where the random
-   * bytes are not easily guessed by an adversary. This generator will provide exactly that. For
-   * explicit security guarantees, we refer to implementations of
-   * {@link dk.alexandra.fresco.framework.util.Drbg}.
-   *
-   * @return An instance of a DRBG.
-   */
-  Drbg getRandomGenerator();
+    /**
+     * The DRBG is useful for protocols which needs a form of shared randomness where the random
+     * bytes are not easily guessed by an adversary. This generator will provide exactly that. For
+     * explicit security guarantees, we refer to implementations of
+     * {@link dk.alexandra.fresco.framework.util.Drbg}.
+     *
+     * @return An instance of a DRBG.
+     */
+    Drbg getRandomGenerator();
 
-  /**
-   * A DRBG for generating private randomness locally. <p>The purpose of this class is to avoid
-   * initializing a new DRBG whenever a native protocol uses it for local randomness as this can be
-   * quite costly.</p>
-   */
-  Drbg getLocalRandomGenerator();
+    /**
+     * A DRBG for generating private randomness locally. <p>The purpose of this class is to avoid
+     * initializing a new DRBG whenever a native protocol uses it for local randomness as this can be
+     * quite costly.</p>
+     */
+    Drbg getLocalRandomGenerator();
 
-  /**
-   * Returns bit length of maximum representable element.
-   */
-  int getMaxBitLength();
+    /**
+     * Returns bit length of maximum representable element.
+     */
+    int getMaxBitLength();
 
-  /**
-   * Returns serializer for {@link HashBasedCommitment}.
-   */
-  default ByteSerializer<HashBasedCommitment> getCommitmentSerializer() {
-    return new HashBasedCommitmentSerializer();
-  }
+    /**
+     * Returns serializer for {@link HashBasedCommitment}.
+     */
+    default ByteSerializer<HashBasedCommitment> getCommitmentSerializer() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

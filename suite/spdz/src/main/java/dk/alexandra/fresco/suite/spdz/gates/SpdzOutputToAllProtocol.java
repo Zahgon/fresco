@@ -10,40 +10,23 @@ import dk.alexandra.fresco.suite.spdz.datatypes.SpdzSInt;
 import java.math.BigInteger;
 import java.util.List;
 
-public class SpdzOutputToAllProtocol extends SpdzNativeProtocol<BigInteger>
-    implements SpdzOutputProtocol {
+public class SpdzOutputToAllProtocol extends SpdzNativeProtocol<BigInteger> implements SpdzOutputProtocol {
 
-  private DRes<SInt> in;
-  private BigInteger out;
+    private DRes<SInt> in;
 
-  public SpdzOutputToAllProtocol(DRes<SInt> in) {
-    this.in = in;
-  }
+    private BigInteger out;
 
-  @Override
-  public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool,
-      Network network) {
-
-    FieldDefinition definition = spdzResourcePool.getFieldDefinition();
-    if (round == 0) {
-      SpdzSInt out = (SpdzSInt) in.out();
-      network.sendToAll((out.serializeShare(definition)));
-      return EvaluationStatus.HAS_MORE_ROUNDS;
-    } else {
-      List<byte[]> shares = network.receiveFromAll();
-      FieldElement openedVal = definition.deserialize(shares.get(0));
-      for (int i = 1; i < shares.size(); i++) {
-        byte[] buffer = shares.get(i);
-        openedVal = openedVal.add(definition.deserialize(buffer));
-      }
-      spdzResourcePool.getOpenedValueStore().pushOpenedValue(((SpdzSInt) in.out()), openedVal);
-      this.out = definition.convertToUnsigned(openedVal);
-      return EvaluationStatus.IS_DONE;
+    public SpdzOutputToAllProtocol(DRes<SInt> in) {
+        this.in = in;
     }
-  }
 
-  @Override
-  public BigInteger out() {
-    return out;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public BigInteger out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

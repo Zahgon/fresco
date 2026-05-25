@@ -7,31 +7,31 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class TinyTablesStorageImpl implements TinyTablesStorage {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -1135044173153933992L;
-	private Map<Integer, TinyTable> tinyTables = new ConcurrentHashMap<>();
-	private Map<Integer, TinyTablesElement> maskShares = new ConcurrentHashMap<>();
-		
-	@Override
-	public TinyTable getTinyTable(int id) {
-		return tinyTables.get(id);
-	}
+    /**
+     */
+    private static final long serialVersionUID = -1135044173153933992L;
 
-	@Override
-	public void storeTinyTable(int id, TinyTable table) {
-		tinyTables.put(id, table);
-	}
+    private Map<Integer, TinyTable> tinyTables = new ConcurrentHashMap<>();
 
-	@Override
-	public void storeMaskShare(int id, TinyTablesElement r) {
-		maskShares.put(id, r);
-	}
+    private Map<Integer, TinyTablesElement> maskShares = new ConcurrentHashMap<>();
 
-	@Override
-	public TinyTablesElement getMaskShare(int id) {
-		return maskShares.get(id);
-	}
+    @Override
+    public TinyTable getTinyTable(int id) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public void storeTinyTable(int id, TinyTable table) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void storeMaskShare(int id, TinyTablesElement r) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public TinyTablesElement getMaskShare(int id) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

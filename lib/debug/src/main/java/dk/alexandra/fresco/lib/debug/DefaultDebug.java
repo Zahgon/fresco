@@ -15,30 +15,29 @@ import java.util.List;
  */
 public class DefaultDebug implements Debug {
 
-  private ProtocolBuilderNumeric builder;
+    private ProtocolBuilderNumeric builder;
 
-  public DefaultDebug(ProtocolBuilderNumeric builder) {
-    this.builder = builder;
-  }
+    public DefaultDebug(ProtocolBuilderNumeric builder) {
+        this.builder = builder;
+    }
 
-  @Override
-  public void openAndPrint(String label, DRes<SInt> number, PrintStream stream) {
-    builder.seq(new ArithmeticOpenAndPrint(label, number, stream));
-  }
+    @Override
+    public void openAndPrint(String label, DRes<SInt> number, PrintStream stream) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public void openAndPrint(String label, List<DRes<SInt>> vector, PrintStream stream) {
-    builder.seq(new ArithmeticOpenAndPrint(label, vector, stream));
-  }
+    @Override
+    public void openAndPrint(String label, List<DRes<SInt>> vector, PrintStream stream) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public void openAndPrint(String label, Matrix<DRes<SInt>> matrix, PrintStream stream) {
-    builder.seq(new ArithmeticOpenAndPrint(label, matrix, stream));
-  }
+    @Override
+    public void openAndPrint(String label, Matrix<DRes<SInt>> matrix, PrintStream stream) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public void marker(String message, PrintStream stream) {
-    builder.seq(new NumericMarker(message, stream));
-  }
-
+    @Override
+    public void marker(String message, PrintStream stream) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

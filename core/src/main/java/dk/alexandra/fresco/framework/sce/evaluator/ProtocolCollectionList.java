@@ -7,33 +7,33 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 
-public class ProtocolCollectionList<ResourcePoolT extends ResourcePool>
-    implements ProtocolCollection<ResourcePoolT> {
+public class ProtocolCollectionList<ResourcePoolT extends ResourcePool> implements ProtocolCollection<ResourcePoolT> {
 
-  private int capacity;
-  private List<NativeProtocol<?, ResourcePoolT>> protocols;
+    private int capacity;
 
-  public ProtocolCollectionList(int capacity) {
-    this.capacity = capacity;
-    this.protocols = new LinkedList<>();
-  }
+    private List<NativeProtocol<?, ResourcePoolT>> protocols;
 
-  @Override
-  public void addProtocol(NativeProtocol<?, ResourcePoolT> protocol) {
-    protocols.add(protocol);
-  }
+    public ProtocolCollectionList(int capacity) {
+        this.capacity = capacity;
+        this.protocols = new LinkedList<>();
+    }
 
-  @Override
-  public boolean hasFreeCapacity() {
-    return protocols.size() < capacity;
-  }
+    @Override
+    public void addProtocol(NativeProtocol<?, ResourcePoolT> protocol) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public Iterator<NativeProtocol<?, ResourcePoolT>> iterator() {
-    return protocols.iterator();
-  }
+    @Override
+    public boolean hasFreeCapacity() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public int size() {
-    return protocols.size();
-  }
+    @Override
+    public Iterator<NativeProtocol<?, ResourcePoolT>> iterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

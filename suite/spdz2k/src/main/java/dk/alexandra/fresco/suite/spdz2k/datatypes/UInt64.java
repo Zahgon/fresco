@@ -9,64 +9,64 @@ import java.math.BigInteger;
  */
 public class UInt64 implements UInt<UInt64> {
 
-  private final long value;
+    private final long value;
 
-  public UInt64(long value) {
-    this.value = value;
-  }
+    public UInt64(long value) {
+        this.value = value;
+    }
 
-  @Override
-  public UInt64 add(UInt64 other) {
-    return new UInt64(value + other.value);
-  }
+    @Override
+    public UInt64 add(UInt64 other) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public UInt64 multiply(UInt64 other) {
-    return new UInt64(value * other.value);
-  }
+    @Override
+    public UInt64 multiply(UInt64 other) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public UInt64 subtract(UInt64 other) {
-    return new UInt64(value - other.value);
-  }
+    @Override
+    public UInt64 subtract(UInt64 other) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public UInt64 negateUInt() {
-    return new UInt64(-value);
-  }
+    @Override
+    public UInt64 negateUInt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public boolean isZero() {
-    return value == 0;
-  }
+    @Override
+    public boolean isZero() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public int getBitLength() {
-    return 64;
-  }
+    @Override
+    public int getBitLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public byte[] toByteArray() {
-    return ByteAndBitConverter.toByteArray(value);
-  }
+    @Override
+    public byte[] toByteArray() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public BigInteger toBigInteger() {
-    return new BigInteger(1, toByteArray());
-  }
+    @Override
+    public BigInteger toBigInteger() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public long toLong() {
-    return value;
-  }
+    @Override
+    public long toLong() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public int toInt() {
-    return (int) value;
-  }
+    @Override
+    public int toInt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String toString() {
-    return Long.toUnsignedString(value);
-  }
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

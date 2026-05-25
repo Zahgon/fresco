@@ -9,34 +9,30 @@ import dk.alexandra.fresco.framework.util.StrictBitVector;
  */
 public class DummyOt implements Ot {
 
-  private final int otherId;
-  private final Network network;
+    private final int otherId;
 
-  /**
-   * Construct an insecure dummy OT object based on a real network.
-   *
-   * @param otherId
-   *          The ID of the other party
-   * @param network
-   *          The network to use
-   */
-  public DummyOt(int otherId, Network network) {
-    this.otherId = otherId;
-    this.network = network;
-  }
+    private final Network network;
 
-  @Override
-  public StrictBitVector receive(boolean choiceBit) {
-    byte[] messageZeroRaw = this.network.receive(this.otherId);
-    byte[] messageOneRaw = this.network.receive(this.otherId);
-    return !choiceBit
-        ? new StrictBitVector(messageZeroRaw)
-        : new StrictBitVector(messageOneRaw);
-  }
+    /**
+     * Construct an insecure dummy OT object based on a real network.
+     *
+     * @param otherId
+     *          The ID of the other party
+     * @param network
+     *          The network to use
+     */
+    public DummyOt(int otherId, Network network) {
+        this.otherId = otherId;
+        this.network = network;
+    }
 
-  @Override
-  public void send(StrictBitVector messageZero, StrictBitVector messageOne) {
-    this.network.send(otherId, messageZero.toByteArray());
-    this.network.send(otherId, messageOne.toByteArray());
-  }
+    @Override
+    public StrictBitVector receive(boolean choiceBit) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void send(StrictBitVector messageZero, StrictBitVector messageOne) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -28,31 +28,21 @@ import java.util.Iterator;
  * The processing is done is in a sequential manner (i.e. no parallelization).
  * </p>
  */
-public class BatchedStrategy<ResourcePoolT extends ResourcePool>
-    implements BatchEvaluationStrategy<ResourcePoolT> {
+public class BatchedStrategy<ResourcePoolT extends ResourcePool> implements BatchEvaluationStrategy<ResourcePoolT> {
 
-  @Override
-  public void processBatch(
-      ProtocolCollection<ResourcePoolT> protocols, ResourcePoolT resourcePool,
-      NetworkBatchDecorator networkBatchDecorator) {
-    int round = 0;
-    while (protocols.size() > 0) {
-      evaluateCurrentRound(protocols, networkBatchDecorator, resourcePool, round);
-      networkBatchDecorator.flush();
-      round++;
+    @Override
+    public void processBatch(ProtocolCollection<ResourcePoolT> protocols, ResourcePoolT resourcePool, NetworkBatchDecorator networkBatchDecorator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  private void evaluateCurrentRound(
-      ProtocolCollection<ResourcePoolT> protocols, Network sceNetwork,
-      ResourcePoolT rp, int round) {
-    Iterator<NativeProtocol<?, ResourcePoolT>> iterator = protocols.iterator();
-    while (iterator.hasNext()) {
-      NativeProtocol<?, ResourcePoolT> protocol = iterator.next();
-      EvaluationStatus status = protocol.evaluate(round, rp, sceNetwork);
-      if (status.equals(EvaluationStatus.IS_DONE)) {
-        iterator.remove();
-      }
+    private void evaluateCurrentRound(ProtocolCollection<ResourcePoolT> protocols, Network sceNetwork, ResourcePoolT rp, int round) {
+        Iterator<NativeProtocol<?, ResourcePoolT>> iterator = protocols.iterator();
+        while (iterator.hasNext()) {
+            NativeProtocol<?, ResourcePoolT> protocol = iterator.next();
+            EvaluationStatus status = protocol.evaluate(round, rp, sceNetwork);
+            if (status.equals(EvaluationStatus.IS_DONE)) {
+                iterator.remove();
+            }
+        }
     }
-  }
 }

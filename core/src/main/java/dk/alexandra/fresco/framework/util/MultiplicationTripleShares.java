@@ -9,28 +9,27 @@ import java.math.BigInteger;
  */
 public class MultiplicationTripleShares {
 
-  private final Pair<BigInteger, BigInteger> left;
-  private final Pair<BigInteger, BigInteger> right;
-  private final Pair<BigInteger, BigInteger> product;
+    private final Pair<BigInteger, BigInteger> left;
 
-  public MultiplicationTripleShares(
-      Pair<BigInteger, BigInteger> left,
-      Pair<BigInteger, BigInteger> right,
-      Pair<BigInteger, BigInteger> product) {
-    this.left = left;
-    this.right = right;
-    this.product = product;
-  }
+    private final Pair<BigInteger, BigInteger> right;
 
-  public Pair<BigInteger, BigInteger> getLeft() {
-    return left;
-  }
+    private final Pair<BigInteger, BigInteger> product;
 
-  public Pair<BigInteger, BigInteger> getRight() {
-    return right;
-  }
+    public MultiplicationTripleShares(Pair<BigInteger, BigInteger> left, Pair<BigInteger, BigInteger> right, Pair<BigInteger, BigInteger> product) {
+        this.left = left;
+        this.right = right;
+        this.product = product;
+    }
 
-  public Pair<BigInteger, BigInteger> getProduct() {
-    return product;
-  }
+    public Pair<BigInteger, BigInteger> getLeft() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Pair<BigInteger, BigInteger> getRight() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Pair<BigInteger, BigInteger> getProduct() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

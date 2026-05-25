@@ -7,24 +7,20 @@ import java.io.PrintStream;
 
 /**
  * When evaluated, prints out the message from the constructor.
- *
  */
 public class BinaryMarker implements Computation<Void, ProtocolBuilderBinary> {
 
-  private final String message;
-  private final PrintStream output;
+    private final String message;
 
+    private final PrintStream output;
 
-  public BinaryMarker(String message, PrintStream output) {
-    this.message = message;
-    this.output = output;
-  }
+    public BinaryMarker(String message, PrintStream output) {
+        this.message = message;
+        this.output = output;
+    }
 
-  @Override
-  public DRes<Void> buildComputation(ProtocolBuilderBinary builder) {
-    return builder.seq(seq -> {
-      output.println(message);
-      return null;
-    });
-  }
+    @Override
+    public DRes<Void> buildComputation(ProtocolBuilderBinary builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

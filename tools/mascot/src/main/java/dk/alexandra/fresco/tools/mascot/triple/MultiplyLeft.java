@@ -27,58 +27,55 @@ import java.util.stream.Collectors;
  */
 class MultiplyLeft {
 
-  private final MultiplyLeftHelper multiplyLeftHelper;
-  private final int otherId;
-  private final MascotResourcePool resourcePool;
-  private final Network network;
+    private final MultiplyLeftHelper multiplyLeftHelper;
 
-  /**
-   * Constructs one side of the two-party multiplication protocol.
-   *
-   * @param resourcePool the resource pool
-   * @param network the network
-   * @param otherId the other party's
-   */
-  MultiplyLeft(MascotResourcePool resourcePool, Network network, int otherId) {
-    this.otherId = otherId;
-    this.resourcePool = resourcePool;
-    this.network = network;
-    multiplyLeftHelper = new MultiplyLeftHelper(resourcePool, network, otherId);
-  }
+    private final int otherId;
 
-  /**
-   * Runs a batch of the entry wise product protocol with a given of left hand vector.
-   *
-   * <p> For right vector <i><b>b</b>= b<sub>0</sub>, b<sub>1</sub>, ...)</i> and left vector
-   * <i><b>a</b> = (a<sub>0</sub>, a<sub>1</sub>, ...)</i>, the protocol computes secret shares of
-   * entry wise product <i>(a<sub>0</sub>b<sub>0</sub>, a<sub>1</sub>b<sub>1</sub>, ... </i>). </p>
-   *
-   * @param leftFactors this party's vector <i>a<sub>0</sub>, a<sub>1</sub> ...</i>
-   * @return shares of the products <i>a<sub>0</sub>b<sub>0</sub>, a<sub>1</sub>b<sub>1</sub>
-   *     ...</i>
-   */
-  public List<FieldElement> multiply(List<FieldElement> leftFactors) {
-    List<StrictBitVector> seeds = multiplyLeftHelper.generateSeeds(leftFactors,
-        resourcePool.getModBitLength());
-    List<FieldElement> feSeeds = seedsToFieldElements(seeds);
-    // receive diffs from other party
-    List<FieldElement> diffs =
-        resourcePool.getFieldDefinition().deserializeList(network.receive(otherId));
-    return multiplyLeftHelper.computeProductShares(leftFactors, feSeeds, diffs);
-  }
+    private final MascotResourcePool resourcePool;
 
-  /**
-   * Converts each seed to field element.
-   *
-   * @param seeds the seeds represented as bit vectors
-   * @return seeds converted to field elements
-   */
-  private List<FieldElement> seedsToFieldElements(List<StrictBitVector> seeds) {
-    return seeds.parallelStream().map(this::fromBits).collect(Collectors.toList());
-  }
+    private final Network network;
 
-  private FieldElement fromBits(StrictBitVector vector) {
-    // safe since the modulus is guaranteed to be close enough to 2^modBitLength
-    return resourcePool.getFieldDefinition().deserialize(vector.toByteArray());
-  }
+    /**
+     * Constructs one side of the two-party multiplication protocol.
+     *
+     * @param resourcePool the resource pool
+     * @param network the network
+     * @param otherId the other party's
+     */
+    MultiplyLeft(MascotResourcePool resourcePool, Network network, int otherId) {
+        this.otherId = otherId;
+        this.resourcePool = resourcePool;
+        this.network = network;
+        multiplyLeftHelper = new MultiplyLeftHelper(resourcePool, network, otherId);
+    }
+
+    /**
+     * Runs a batch of the entry wise product protocol with a given of left hand vector.
+     *
+     * <p> For right vector <i><b>b</b>= b<sub>0</sub>, b<sub>1</sub>, ...)</i> and left vector
+     * <i><b>a</b> = (a<sub>0</sub>, a<sub>1</sub>, ...)</i>, the protocol computes secret shares of
+     * entry wise product <i>(a<sub>0</sub>b<sub>0</sub>, a<sub>1</sub>b<sub>1</sub>, ... </i>). </p>
+     *
+     * @param leftFactors this party's vector <i>a<sub>0</sub>, a<sub>1</sub> ...</i>
+     * @return shares of the products <i>a<sub>0</sub>b<sub>0</sub>, a<sub>1</sub>b<sub>1</sub>
+     *     ...</i>
+     */
+    public List<FieldElement> multiply(List<FieldElement> leftFactors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Converts each seed to field element.
+     *
+     * @param seeds the seeds represented as bit vectors
+     * @return seeds converted to field elements
+     */
+    private List<FieldElement> seedsToFieldElements(List<StrictBitVector> seeds) {
+        return seeds.parallelStream().map(this::fromBits).collect(Collectors.toList());
+    }
+
+    private FieldElement fromBits(StrictBitVector vector) {
+        // safe since the modulus is guaranteed to be close enough to 2^modBitLength
+        return resourcePool.getFieldDefinition().deserialize(vector.toByteArray());
+    }
 }

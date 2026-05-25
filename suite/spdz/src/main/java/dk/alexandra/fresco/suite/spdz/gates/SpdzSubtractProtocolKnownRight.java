@@ -9,27 +9,24 @@ import java.math.BigInteger;
 
 public class SpdzSubtractProtocolKnownRight extends SpdzNativeProtocol<SInt> {
 
-  private final DRes<SInt> left;
-  private final BigInteger right;
-  private SpdzSInt out;
+    private final DRes<SInt> left;
 
-  public SpdzSubtractProtocolKnownRight(DRes<SInt> left, BigInteger right) {
-    this.left = left;
-    this.right = right;
-  }
+    private final BigInteger right;
 
-  @Override
-  public SpdzSInt out() {
-    return out;
-  }
+    private SpdzSInt out;
 
-  @Override
-  public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool,
-      Network network) {
-    SpdzSInt left = (SpdzSInt) this.left.out();
-    SpdzSInt knownSpdzSInt =
-        SpdzKnownSIntProtocol.createKnownSpdzElement(spdzResourcePool, right);
-    this.out = left.subtract(knownSpdzSInt);
-    return EvaluationStatus.IS_DONE;
-  }
+    public SpdzSubtractProtocolKnownRight(DRes<SInt> left, BigInteger right) {
+        this.left = left;
+        this.right = right;
+    }
+
+    @Override
+    public SpdzSInt out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

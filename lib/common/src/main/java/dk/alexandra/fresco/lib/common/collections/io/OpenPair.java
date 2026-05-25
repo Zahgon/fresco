@@ -11,29 +11,22 @@ import java.math.BigInteger;
 /**
  * Implements a open operation on a pair of {@code DRes<SInt>}.
  */
-public class OpenPair implements
-    ComputationParallel<Pair<DRes<BigInteger>, DRes<BigInteger>>, ProtocolBuilderNumeric> {
+public class OpenPair implements ComputationParallel<Pair<DRes<BigInteger>, DRes<BigInteger>>, ProtocolBuilderNumeric> {
 
-  private final DRes<Pair<DRes<SInt>, DRes<SInt>>> closedPair;
+    private final DRes<Pair<DRes<SInt>, DRes<SInt>>> closedPair;
 
-  /**
-   * Makes a new OpenPair
-   *
-   * @param closedPair the pair to open.
-   */
-  public OpenPair(DRes<Pair<DRes<SInt>, DRes<SInt>>> closedPair) {
-    super();
-    this.closedPair = closedPair;
-  }
+    /**
+     * Makes a new OpenPair
+     *
+     * @param closedPair the pair to open.
+     */
+    public OpenPair(DRes<Pair<DRes<SInt>, DRes<SInt>>> closedPair) {
+        super();
+        this.closedPair = closedPair;
+    }
 
-  @Override
-  public DRes<Pair<DRes<BigInteger>, DRes<BigInteger>>> buildComputation(
-      ProtocolBuilderNumeric par) {
-    Pair<DRes<SInt>, DRes<SInt>> closedPairOut = closedPair.out();
-    Numeric nb = par.numeric();
-    Pair<DRes<BigInteger>, DRes<BigInteger>> openPair =
-        new Pair<>(nb.open(closedPairOut.getFirst()), nb.open(closedPairOut.getSecond()));
-    return () -> openPair;
-  }
-
+    @Override
+    public DRes<Pair<DRes<BigInteger>, DRes<BigInteger>>> buildComputation(ProtocolBuilderNumeric par) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

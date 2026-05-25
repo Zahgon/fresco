@@ -9,28 +9,24 @@ import java.util.Objects;
 
 public class AdditiveSecretSharer implements SecretSharer<FieldElement> {
 
-  private final FieldElementPrg sampler;
+    private final FieldElementPrg sampler;
 
-  /**
-   * Creates new {@link AdditiveSecretSharer}.
-   *
-   * @param sampler source of randomness
-   */
-  AdditiveSecretSharer(FieldElementPrg sampler) {
-    this.sampler = Objects.requireNonNull(sampler);
-  }
+    /**
+     * Creates new {@link AdditiveSecretSharer}.
+     *
+     * @param sampler source of randomness
+     */
+    AdditiveSecretSharer(FieldElementPrg sampler) {
+        this.sampler = Objects.requireNonNull(sampler);
+    }
 
-  @Override
-  public List<FieldElement> share(FieldElement input, int numShares) {
-    List<FieldElement> shares = sampler.getNext(numShares - 1);
-    FieldElement sumShares = Addable.sum(shares);
-    FieldElement diff = input.subtract(sumShares);
-    shares.add(diff);
-    return shares;
-  }
+    @Override
+    public List<FieldElement> share(FieldElement input, int numShares) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement recombine(List<FieldElement> shares) {
-    return Addable.sum(shares);
-  }
+    @Override
+    public FieldElement recombine(List<FieldElement> shares) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

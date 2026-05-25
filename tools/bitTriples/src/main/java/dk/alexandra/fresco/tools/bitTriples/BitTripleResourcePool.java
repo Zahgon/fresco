@@ -17,70 +17,70 @@ import java.security.MessageDigest;
 
 public interface BitTripleResourcePool extends ResourcePool {
 
-  /**
-   * Returns the instance ID which is unique for this particular resource pool object, but only in
-   * the given execution.
-   *
-   * @return the instance ID of this particular object
-   */
-  int getInstanceId();
+    /**
+     * Returns the instance ID which is unique for this particular resource pool object, but only in
+     * the given execution.
+     *
+     * @return the instance ID of this particular object
+     */
+    int getInstanceId();
 
-  /**
-   * {@link BitTripleSecurityParameters#getComputationalSecurityBitParameter()}.
-   */
-  int getComputationalSecurityBitParameter();
+    /**
+     * {@link BitTripleSecurityParameters#getComputationalSecurityBitParameter()}.
+     */
+    int getComputationalSecurityBitParameter();
 
-  /**
-   * {@link BitTripleSecurityParameters#getStatisticalSecurityByteParameter()}.
-   */
-  int getStatisticalSecurityByteParameter();
+    /**
+     * {@link BitTripleSecurityParameters#getStatisticalSecurityByteParameter()}.
+     */
+    int getStatisticalSecurityByteParameter();
 
-  /**
-   * {@link BitTripleSecurityParameters#getPrgSeedBitLength()}.
-   */
-  int getPrgSeedBitLength();
+    /**
+     * {@link BitTripleSecurityParameters#getPrgSeedBitLength()}.
+     */
+    int getPrgSeedBitLength();
 
-  /**
-   * Gets PRG for generating random field elements locally (for this party only).
-   *
-   * @return PRG
-   */
-  BytePrg getLocalSampler();
+    /**
+     * Gets PRG for generating random field elements locally (for this party only).
+     *
+     * @return PRG
+     */
+    BytePrg getLocalSampler();
 
-  /**
-   * Gets serializer for {@link StrictBitVector}.
-   *
-   * @return serializer
-   */
-  default ByteSerializer<StrictBitVector> getStrictBitVectorSerializer() {
-    return new StrictBitVectorSerializer();
-  }
+    /**
+     * Gets serializer for {@link StrictBitVector}.
+     *
+     * @return serializer
+     */
+    default ByteSerializer<StrictBitVector> getStrictBitVectorSerializer() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets serializer for {@link HashBasedCommitment}.
-   *
-   * @return serializer
-   */
-  default ByteSerializer<HashBasedCommitment> getCommitmentSerializer() {
-    return new HashBasedCommitmentSerializer();
-  }
+    /**
+     * Gets serializer for {@link HashBasedCommitment}.
+     *
+     * @return serializer
+     */
+    default ByteSerializer<HashBasedCommitment> getCommitmentSerializer() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets the message digest for this protocol suite invocation.
-   *
-   * @return the message digest
-   */
-  MessageDigest getMessageDigest();
+    /**
+     * Gets the message digest for this protocol suite invocation.
+     *
+     * @return the message digest
+     */
+    MessageDigest getMessageDigest();
 
-  CoteFactory createCote(int otherId, Network network, StrictBitVector choices);
+    CoteFactory createCote(int otherId, Network network, StrictBitVector choices);
 
-  /**
-   * The DRBG is useful for protocols which needs a form of shared randomness where the random bytes
-   * are not easily guessed by an adversary. This generator will provide exactly that. For explicit
-   * security guarantees, we refer to implementations of
-   * {@link dk.alexandra.fresco.framework.util.Drbg}.
-   *
-   * @return An instance of a DRBG.
-   */
-  Drbg getRandomGenerator();
+    /**
+     * The DRBG is useful for protocols which needs a form of shared randomness where the random bytes
+     * are not easily guessed by an adversary. This generator will provide exactly that. For explicit
+     * security guarantees, we refer to implementations of
+     * {@link dk.alexandra.fresco.framework.util.Drbg}.
+     *
+     * @return An instance of a DRBG.
+     */
+    Drbg getRandomGenerator();
 }

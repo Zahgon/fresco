@@ -18,22 +18,17 @@ import java.math.BigInteger;
  */
 public class KnownDivisorRemainder implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  private final DRes<SInt> dividend;
-  private final BigInteger divisor;
+    private final DRes<SInt> dividend;
 
-  public KnownDivisorRemainder(
-      DRes<SInt> dividend,
-      BigInteger divisor) {
-    this.dividend = dividend;
-    this.divisor = divisor;
-  }
+    private final BigInteger divisor;
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    AdvancedNumeric advancedNumericBuilder = AdvancedNumeric.using(builder);
-    DRes<SInt> divisionResult = advancedNumericBuilder.div(dividend, divisor);
+    public KnownDivisorRemainder(DRes<SInt> dividend, BigInteger divisor) {
+        this.dividend = dividend;
+        this.divisor = divisor;
+    }
 
-    Numeric numeric = builder.numeric();
-    return numeric.sub(dividend, numeric.mult(divisor, divisionResult));
-  }
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

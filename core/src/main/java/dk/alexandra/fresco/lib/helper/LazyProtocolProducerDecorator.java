@@ -12,29 +12,25 @@ import java.util.function.Supplier;
  */
 public class LazyProtocolProducerDecorator implements ProtocolProducer {
 
-  private ProtocolProducer innerProtocolProducer;
-  private Supplier<ProtocolProducer> child;
+    private ProtocolProducer innerProtocolProducer;
 
-  public LazyProtocolProducerDecorator(Supplier<ProtocolProducer> supplier) {
-    this.child = supplier;
-  }
+    private Supplier<ProtocolProducer> child;
 
-  @Override
-  public <ResourcePoolT extends ResourcePool> void getNextProtocols(
-      ProtocolCollection<ResourcePoolT> protocolCollection) {
-    getInnerProtocolProducer().getNextProtocols(protocolCollection);
-  }
-
-  @Override
-  public boolean hasNextProtocols() {
-    return getInnerProtocolProducer().hasNextProtocols();
-  }
-
-  ProtocolProducer getInnerProtocolProducer() {
-    if (innerProtocolProducer == null) {
-      innerProtocolProducer = child.get();
-      child = null;
+    public LazyProtocolProducerDecorator(Supplier<ProtocolProducer> supplier) {
+        this.child = supplier;
     }
-    return innerProtocolProducer;
-  }
+
+    @Override
+    public <ResourcePoolT extends ResourcePool> void getNextProtocols(ProtocolCollection<ResourcePoolT> protocolCollection) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean hasNextProtocols() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    ProtocolProducer getInnerProtocolProducer() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

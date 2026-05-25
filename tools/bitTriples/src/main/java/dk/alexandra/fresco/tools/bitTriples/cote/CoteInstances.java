@@ -7,15 +7,17 @@ import dk.alexandra.fresco.tools.ot.otextension.CoteFactory;
 import java.util.HashMap;
 import java.util.Map;
 
-
 /**
  * Container for a set of COTe instances
  */
 public class CoteInstances {
 
     private final BitTripleResourcePool resourcePool;
+
     private final StrictBitVector mac;
+
     private final Network network;
+
     private final Map<Integer, Map<Integer, CoteFactory>> coteMap;
 
     /**
@@ -24,7 +26,6 @@ public class CoteInstances {
      * @param network the network
      * @param mac the mac to be used as input
      */
-
     public CoteInstances(BitTripleResourcePool resourcePool, Network network, StrictBitVector mac) {
         this.resourcePool = resourcePool;
         this.network = network;
@@ -36,7 +37,6 @@ public class CoteInstances {
      * Creates a CoteFactory instance between the party, and every other party.
      * @return a map, mapping every other party to an CoteFactory instance
      */
-
     private Map<Integer, Map<Integer, CoteFactory>> initializeCote() {
         Map<Integer, Map<Integer, CoteFactory>> COTeInstances = new HashMap<>();
         for (int receiverId = 1; receiverId <= resourcePool.getNoOfParties(); receiverId++) {
@@ -49,7 +49,6 @@ public class CoteInstances {
                         COTeInstances.put(receiverId, map);
                     } else if (resourcePool.getMyId() == receiverId) {
                         CoteFactory cote = resourcePool.createCote(senderId, network, mac);
-
                         Map<Integer, CoteFactory> map = COTeInstances.get(receiverId);
                         if (map == null) {
                             map = new HashMap<>();
@@ -69,8 +68,7 @@ public class CoteInstances {
      * @param senderId id of the sending party
      * @return the instance
      */
-
-    public CoteFactory get(int receiverId, int senderId){
-        return coteMap.get(receiverId).get(senderId);
+    public CoteFactory get(int receiverId, int senderId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

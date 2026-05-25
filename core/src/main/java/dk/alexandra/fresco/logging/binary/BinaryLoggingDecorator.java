@@ -9,74 +9,71 @@ import java.util.Map;
 
 public class BinaryLoggingDecorator implements PerformanceLogger, Binary {
 
-  public static final String BINARY_BASIC_XOR = "XOR_COUNT";
-  public static final String BINARY_BASIC_AND = "AND_COUNT";
-  public static final String BINARY_BASIC_RANDOM = "RANDOM_BIT_COUNT";
-  private long xorCount;
-  private long andCount;
-  private long randBitCount;
-  private Binary delegate;
-  
-  public BinaryLoggingDecorator(Binary delegate) {
-    this.delegate = delegate;
-  }
-  
-  @Override
-  public DRes<SBool> known(boolean known) {
-    return this.delegate.known(known);
-  }
+    public static final String BINARY_BASIC_XOR = "XOR_COUNT";
 
-  @Override
-  public DRes<SBool> input(boolean in, int inputter) {
-    return this.delegate.input(in, inputter);
-  }
+    public static final String BINARY_BASIC_AND = "AND_COUNT";
 
-  @Override
-  public DRes<SBool> randomBit() {
-    this.randBitCount++;
-    return this.delegate.randomBit();
-  }
+    public static final String BINARY_BASIC_RANDOM = "RANDOM_BIT_COUNT";
 
-  @Override
-  public DRes<Boolean> open(DRes<SBool> toOpen) {
-    return this.delegate.open(toOpen);
-  }
+    private long xorCount;
 
-  @Override
-  public DRes<Boolean> open(DRes<SBool> toOpen, int towardsPartyId) {
-    return this.delegate.open(toOpen, towardsPartyId);
-  }
+    private long andCount;
 
-  @Override
-  public DRes<SBool> and(DRes<SBool> left, DRes<SBool> right) {
-    this.andCount++;
-    return this.delegate.and(left, right);
-  }
+    private long randBitCount;
 
-  @Override
-  public DRes<SBool> xor(DRes<SBool> left, DRes<SBool> right) {
-    this.xorCount++;
-    return this.delegate.xor(left, right);
-  }
+    private Binary delegate;
 
-  @Override
-  public DRes<SBool> not(DRes<SBool> in) {
-    return this.delegate.not(in);
-  }
+    public BinaryLoggingDecorator(Binary delegate) {
+        this.delegate = delegate;
+    }
 
-  @Override
-  public void reset() {
-    this.andCount = 0;
-    this.xorCount = 0;
-  }
+    @Override
+    public DRes<SBool> known(boolean known) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public Map<String, Long> getLoggedValues() {
-    Map<String, Long> values = new HashMap<>();
-    values.put(BINARY_BASIC_XOR, this.xorCount);
-    values.put(BINARY_BASIC_AND, this.andCount);
-    values.put(BINARY_BASIC_RANDOM, this.randBitCount);
-    return values;
-  }
+    @Override
+    public DRes<SBool> input(boolean in, int inputter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public DRes<SBool> randomBit() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public DRes<Boolean> open(DRes<SBool> toOpen) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public DRes<Boolean> open(DRes<SBool> toOpen, int towardsPartyId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public DRes<SBool> and(DRes<SBool> left, DRes<SBool> right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public DRes<SBool> xor(DRes<SBool> left, DRes<SBool> right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public DRes<SBool> not(DRes<SBool> in) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Map<String, Long> getLoggedValues() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

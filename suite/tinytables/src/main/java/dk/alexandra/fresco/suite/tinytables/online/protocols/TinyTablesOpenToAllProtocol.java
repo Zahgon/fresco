@@ -26,45 +26,25 @@ import java.util.List;
  */
 public class TinyTablesOpenToAllProtocol extends TinyTablesProtocol<Boolean> {
 
-  private int id;
-  private DRes<SBool> toOpen;
-  private Boolean opened;
+    private int id;
 
-  public TinyTablesOpenToAllProtocol(int id, DRes<SBool> toOpen) {
-    super();
-    this.id = id;
-    this.toOpen = toOpen;
-  }
+    private DRes<SBool> toOpen;
 
-  @Override
-  public EvaluationStatus evaluate(int round, ResourcePoolImpl resourcePool, Network network) {
-    TinyTablesProtocolSuite ps = TinyTablesProtocolSuite.getInstance(resourcePool.getMyId());
+    private Boolean opened;
 
-    /*
-     * When opening a value, all players send their shares of the masking value r to the other
-     * players, and each player can then calculate the unmasked value as the XOR of the masked value
-     * and all the shares of the mask.
-     */
-    if (round == 0) {
-      TinyTablesElement myR = ps.getStorage().getMaskShare(id);
-      network.sendToAll(new byte[]{BooleanSerializer.toBytes(myR.getShare())});
-      return EvaluationStatus.HAS_MORE_ROUNDS;
-    } else {
-      // round > 0
-      List<byte[]> buffers = network.receiveFromAll();
-      List<TinyTablesElement> maskShares = new ArrayList<>();
-      for (byte[] buffer : buffers) {
-        maskShares.add(TinyTablesElement.getInstance(BooleanSerializer.fromBytes(buffer[0])));
-      }
-      boolean mask = TinyTablesElement.open(maskShares);
-      this.opened = ((TinyTablesSBool) toOpen.out()).getValue().getShare() ^ mask;
-      return EvaluationStatus.IS_DONE;
+    public TinyTablesOpenToAllProtocol(int id, DRes<SBool> toOpen) {
+        super();
+        this.id = id;
+        this.toOpen = toOpen;
     }
-  }
 
-  @Override
-  public Boolean out() {
-    return opened;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, ResourcePoolImpl resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public Boolean out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

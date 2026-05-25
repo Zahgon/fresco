@@ -18,33 +18,21 @@ import java.util.stream.Collectors;
  */
 public class InputApplication implements Application<List<SInt>, ProtocolBuilderNumeric> {
 
-  private int[] inputs;
-  private int length;
+    private int[] inputs;
 
-  public InputApplication(int[] inputs) {
-    this.inputs = inputs;
-    this.length = inputs.length;
-  }
+    private int length;
 
-  public InputApplication(int length) {
-    this.length = length;
-  }
+    public InputApplication(int[] inputs) {
+        this.inputs = inputs;
+        this.length = inputs.length;
+    }
 
-  @Override
-  public DRes<List<SInt>> buildComputation(ProtocolBuilderNumeric producer) {
-    return 
-    producer.par(par -> {
-      Numeric numeric = par.numeric();
-      List<DRes<SInt>> result = new ArrayList<>(length);
-      for (int i = 0; i < this.length; i++) {
-        // create wires
-        if (this.inputs != null) {
-          result.add(numeric.input(BigInteger.valueOf(this.inputs[i]), 1));
-        } else {
-          result.add(numeric.input(null, 1));
-        }
-      }
-      return () -> result.stream().map(DRes::out).collect(Collectors.toList());
-    });
-  }
+    public InputApplication(int length) {
+        this.length = length;
+    }
+
+    @Override
+    public DRes<List<SInt>> buildComputation(ProtocolBuilderNumeric producer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -8,19 +8,15 @@ import dk.alexandra.fresco.suite.spdz.storage.SpdzDataSupplier;
 
 public class SpdzRandomProtocol extends SpdzNativeProtocol<SInt> {
 
-  private SpdzSInt randomElement;
+    private SpdzSInt randomElement;
 
-  @Override
-  public SpdzSInt out() {
-    return randomElement;
-  }
+    @Override
+    public SpdzSInt out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool,
-      Network network) {
-    SpdzDataSupplier dataSupplier = spdzResourcePool.getDataSupplier();
-    this.randomElement = dataSupplier.getNextRandomFieldElement();
-    return EvaluationStatus.IS_DONE;
-  }
-
+    @Override
+    public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -27,66 +27,33 @@ import java.util.List;
  * which gives the correct result of A = [0,0,1].
  * </p>
  */
-public class Logarithm implements
-    Computation<List<DRes<SBool>>, ProtocolBuilderBinary> {
+public class Logarithm implements Computation<List<DRes<SBool>>, ProtocolBuilderBinary> {
 
-  private List<DRes<SBool>> number;
+    private List<DRes<SBool>> number;
 
-  /**
-   * Note that on an input of 0, this implementation yields 0, which is incorrect.
-   * The application is itself responsible for checking that we do indeed not input 0.
-   *
-   * @param number The number which we want to calculate log base 2 on.
-   */
-  public Logarithm(List<DRes<SBool>> number) {
-    this.number = number;
-  }
+    /**
+     * Note that on an input of 0, this implementation yields 0, which is incorrect.
+     * The application is itself responsible for checking that we do indeed not input 0.
+     *
+     * @param number The number which we want to calculate log base 2 on.
+     */
+    public Logarithm(List<DRes<SBool>> number) {
+        this.number = number;
+    }
 
+    @Override
+    public DRes<List<DRes<SBool>>> buildComputation(ProtocolBuilderBinary builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<List<DRes<SBool>>> buildComputation(ProtocolBuilderBinary builder) {
-    return builder.seq(seq -> {
-      List<DRes<SBool>> ors = new ArrayList<>();
-      ors.add(number.get(0));
-      for (int i = 1; i < number.size(); i++) {
-        ors.add(AdvancedBinary.using(seq).or(number.get(i), ors.get(i - 1)));
-      }
-      return () -> ors;
-    }).seq((seq, ors) -> {
-      List<DRes<SBool>> xors = new ArrayList<>();
-      xors.add(seq.binary().xor(ors.get(0), seq.binary().known(false)));
+    /**
+     * Computes the floor(log_2(x)).
+     */
+    private int log2(int n) {
+        return 31 - Integer.numberOfLeadingZeros(n);
+    }
 
-      for (int i = 1; i < number.size(); i++) {
-        xors.add(seq.binary().xor(ors.get(i - 1), ors.get(i)));
-      }
-      xors.add(seq.binary().known(false));
-      return () -> xors;
-    }).seq((seq, xors) -> {
-      List<DRes<SBool>> res = new ArrayList<>();
-      for (int j = 0; j < log2(number.size()) + 1; j++) {
-        res.add(seq.binary().known(false));
-      }
-      for (int j = 0; j < log2(number.size()) + 1; j++) {
-        for (int i = 0; i < xors.size(); i++) {
-          boolean ithBit = ithBit(xors.size() - 1 - i, res.size() - 1 - j); //j'th bit of i
-          DRes<SBool> tmp = seq.binary().and(xors.get(i), seq.binary().known(ithBit));
-          res.add(j, seq.binary().xor(tmp, res.remove(j)));
-        }
-      }
-      return () -> res;
-    });
-  }
-
-  /**
-   * Computes the floor(log_2(x)).
-   */
-  private int log2(int n) {
-    return 31 - Integer.numberOfLeadingZeros(n);
-  }
-
-
-  private boolean ithBit(int no, int i) {
-    return ((no >> i) & 0x01) == 1;
-  }
-
+    private boolean ithBit(int no, int i) {
+        return ((no >> i) & 0x01) == 1;
+    }
 }

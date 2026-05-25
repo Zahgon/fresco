@@ -12,107 +12,112 @@ import java.util.Map;
  */
 public final class MersennePrimeFieldDefinition implements FieldDefinition {
 
-  /**
-   * Default field definition for a few bit lengths.
-   */
-  private static final Map<Integer, Integer> precomputed = createPrecomputedModuli();
-  private final MersennePrimeModulus modulus;
-  private final BigInteger modulusHalf;
-  private final int modulusBitLength;
-  private final FieldUtils utils;
+    /**
+     * Default field definition for a few bit lengths.
+     */
+    private static final Map<Integer, Integer> precomputed = createPrecomputedModuli();
 
-  /**
-   * Construct a new field definition for a pseudo Mersenne prime.
-   *
-   * @param bitLength the bitlength of the prime
-   * @param constant  the constant subtracted from 2^bitLength
-   */
-  MersennePrimeFieldDefinition(int bitLength, int constant) {
-    this.modulus = new MersennePrimeModulus(bitLength, constant);
-    this.modulusHalf = modulus.getPrime().shiftRight(1);
-    this.modulusBitLength = bitLength;
-    this.utils = new FieldUtils(modulusBitLength, this::createElement);
-  }
+    private final MersennePrimeModulus modulus;
 
-  /** Try to find a pseudo-Mersenne prime with the given bit length. */
-  public static MersennePrimeFieldDefinition find(int bitlength) {
-    if (!precomputed.containsKey(bitlength)) {
-      throw new IllegalArgumentException("Unknown bit length. Possible choices are "
-          + precomputed.keySet() + ".");
+    private final BigInteger modulusHalf;
+
+    private final int modulusBitLength;
+
+    private final FieldUtils utils;
+
+    /**
+     * Construct a new field definition for a pseudo Mersenne prime.
+     *
+     * @param bitLength the bitlength of the prime
+     * @param constant  the constant subtracted from 2^bitLength
+     */
+    MersennePrimeFieldDefinition(int bitLength, int constant) {
+        this.modulus = new MersennePrimeModulus(bitLength, constant);
+        this.modulusHalf = modulus.getPrime().shiftRight(1);
+        this.modulusBitLength = bitLength;
+        this.utils = new FieldUtils(modulusBitLength, this::createElement);
     }
-    return new MersennePrimeFieldDefinition(bitlength, precomputed.get(bitlength));
-  }
 
-  @Override
-  public FieldElement createElement(long value) {
-    return MersennePrimeFieldElement.create(value, modulus);
-  }
+    /**
+     * Try to find a pseudo-Mersenne prime with the given bit length.
+     */
+    public static MersennePrimeFieldDefinition find(int bitlength) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement createElement(String value) {
-    return MersennePrimeFieldElement.create(value, modulus);
-  }
+    @Override
+    public FieldElement createElement(long value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement createElement(BigInteger value) {
-    return MersennePrimeFieldElement.create(value, modulus);
-  }
+    @Override
+    public FieldElement createElement(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public BigInteger getModulus() {
-    return modulus.getPrime();
-  }
+    @Override
+    public FieldElement createElement(BigInteger value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public int getBitLength() {
-    return modulusBitLength;
-  }
+    @Override
+    public BigInteger getModulus() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public StrictBitVector convertToBitVector(FieldElement fieldElement) {
-    return utils.convertToBitVector(fieldElement);
-  }
+    @Override
+    public int getBitLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public BigInteger convertToUnsigned(FieldElement value) {
-    return value.toBigInteger();
-  }
+    @Override
+    public StrictBitVector convertToBitVector(FieldElement fieldElement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public BigInteger convertToSigned(BigInteger asUnsigned) {
-    return FieldUtils.convertRepresentation(asUnsigned, getModulus(), modulusHalf);
-  }
+    @Override
+    public BigInteger convertToUnsigned(FieldElement value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public byte[] serialize(FieldElement fieldElement) {
-    return utils.serialize(fieldElement);
-  }
+    @Override
+    public BigInteger convertToSigned(BigInteger asUnsigned) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public byte[] serialize(List<FieldElement> fieldElements) {
-    return utils.serializeList(fieldElements);
-  }
+    @Override
+    public byte[] serialize(FieldElement fieldElement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public FieldElement deserialize(byte[] bytes) {
-    return utils.deserialize(bytes);
-  }
+    @Override
+    public byte[] serialize(List<FieldElement> fieldElements) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public List<FieldElement> deserializeList(byte[] bytes) {
-    return utils.deserializeList(bytes);
-  }
+    @Override
+    public FieldElement deserialize(byte[] bytes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private static Map<Integer, Integer> createPrecomputedModuli() {
-    return new HashMap<Integer, Integer>() {{
-      put(512, 569);
-      put(384, 317);
-      put(256, 587);
-      put(128, 173);
-      put(64, 59);
-      put(32, 5);
-      put(16, 17);
-      put(8, 5);
-    }};
-  }
+    @Override
+    public List<FieldElement> deserializeList(byte[] bytes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static Map<Integer, Integer> createPrecomputedModuli() {
+        return new HashMap<Integer, Integer>() {
+
+            {
+                put(512, 569);
+                put(384, 317);
+                put(256, 587);
+                put(128, 173);
+                put(64, 59);
+                put(32, 5);
+                put(16, 17);
+                put(8, 5);
+            }
+        };
+    }
 }

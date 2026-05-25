@@ -11,20 +11,17 @@ import dk.alexandra.fresco.lib.fixed.SFixed;
  */
 public class MultiplyWithSInt implements Computation<SFixed, ProtocolBuilderNumeric> {
 
-  private DRes<SFixed> x;
-  private DRes<SInt> s;
+    private DRes<SFixed> x;
 
-  public MultiplyWithSInt(DRes<SFixed> x, DRes<SInt> s) {
-    this.x = x;
-    this.s = s;
-  }
+    private DRes<SInt> s;
 
-  @Override
-  public DRes<SFixed> buildComputation(ProtocolBuilderNumeric builder) {
-    return builder.seq(seq -> {
-      SFixed xFixed = x.out();
-      return new SFixed(seq.numeric().mult(s, xFixed.getSInt()));
-    });
-  }
+    public MultiplyWithSInt(DRes<SFixed> x, DRes<SInt> s) {
+        this.x = x;
+        this.s = s;
+    }
 
+    @Override
+    public DRes<SFixed> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

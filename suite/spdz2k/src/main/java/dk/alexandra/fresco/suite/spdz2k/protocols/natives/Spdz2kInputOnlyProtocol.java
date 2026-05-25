@@ -18,55 +18,34 @@ import dk.alexandra.fresco.suite.spdz2k.resource.storage.Spdz2kDataSupplier;
  * this protocol is this party's share of the input, as well as the bytes of the masked input which
  * are later used in a broadcast validation.</p>
  */
-public class Spdz2kInputOnlyProtocol<PlainT extends CompUInt<?, ?, PlainT>>
-    extends Spdz2kNativeProtocol<Pair<DRes<SInt>, byte[]>, PlainT> {
+public class Spdz2kInputOnlyProtocol<PlainT extends CompUInt<?, ?, PlainT>> extends Spdz2kNativeProtocol<Pair<DRes<SInt>, byte[]>, PlainT> {
 
-  private final PlainT input;
-  private final int inputPartyId;
-  private Spdz2kInputMask<PlainT> inputMask;
-  private Pair<DRes<SInt>, byte[]> shareAndMaskBytes;
+    private final PlainT input;
 
-  /**
-   * Creates new {@link Spdz2kInputOnlyProtocol}.
-   *
-   * @param input value to secret-share
-   * @param inputPartyId id of input party
-   */
-  public Spdz2kInputOnlyProtocol(PlainT input, int inputPartyId) {
-    this.input = input;
-    this.inputPartyId = inputPartyId;
-  }
+    private final int inputPartyId;
 
-  @Override
-  public EvaluationStatus evaluate(int round, Spdz2kResourcePool<PlainT> resourcePool,
-      Network network) {
-    CompUIntFactory<PlainT> factory = resourcePool.getFactory();
-    int myId = resourcePool.getMyId();
-    Spdz2kDataSupplier<PlainT> dataSupplier = resourcePool.getDataSupplier();
-    if (round == 0) {
-      inputMask = dataSupplier.getNextInputMask(inputPartyId);
-      if (myId == inputPartyId) {
-        PlainT bcValue = this.input.subtract(inputMask.getOpenValue());
-        network.sendToAll(factory.serialize(bcValue));
-      }
-      return EvaluationStatus.HAS_MORE_ROUNDS;
-    } else {
-      byte[] inputMaskBytes = network.receive(inputPartyId);
-      PlainT macKeyShare = dataSupplier.getSecretSharedKey();
-      Spdz2kSInt<PlainT> maskShare = inputMask.getMaskShare();
-      Spdz2kSInt<PlainT> out = maskShare.addConstant(
-          factory.deserialize(inputMaskBytes),
-          macKeyShare,
-          factory.zero(),
-          myId == 1);
-      this.shareAndMaskBytes = new Pair<>(out, inputMaskBytes);
-      return EvaluationStatus.IS_DONE;
+    private Spdz2kInputMask<PlainT> inputMask;
+
+    private Pair<DRes<SInt>, byte[]> shareAndMaskBytes;
+
+    /**
+     * Creates new {@link Spdz2kInputOnlyProtocol}.
+     *
+     * @param input value to secret-share
+     * @param inputPartyId id of input party
+     */
+    public Spdz2kInputOnlyProtocol(PlainT input, int inputPartyId) {
+        this.input = input;
+        this.inputPartyId = inputPartyId;
     }
-  }
 
-  @Override
-  public Pair<DRes<SInt>, byte[]> out() {
-    return shareAndMaskBytes;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, Spdz2kResourcePool<PlainT> resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public Pair<DRes<SInt>, byte[]> out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

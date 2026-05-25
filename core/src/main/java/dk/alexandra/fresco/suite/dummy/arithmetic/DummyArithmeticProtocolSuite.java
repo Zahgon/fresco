@@ -14,45 +14,27 @@ import dk.alexandra.fresco.suite.ProtocolSuiteNumeric;
  * {@link DummyArithmeticResourcePool} and provides a {@link ProtocolBuilderNumeric}. <b>NB: Do NOT
  * use in production!</b>
  */
-public class DummyArithmeticProtocolSuite
-    implements ProtocolSuiteNumeric<DummyArithmeticResourcePool> {
+public class DummyArithmeticProtocolSuite implements ProtocolSuiteNumeric<DummyArithmeticResourcePool> {
 
-  private final FieldDefinition fieldDefinition;
-  private final int maxBitLength;
-  private final int precision;
+    private final FieldDefinition fieldDefinition;
 
-  public DummyArithmeticProtocolSuite(FieldDefinition fieldDefinition, int maxBitLength,
-      int precision) {
-    this.fieldDefinition = fieldDefinition;
-    this.maxBitLength = maxBitLength;
-    this.precision = precision;
-  }
+    private final int maxBitLength;
 
-  @Override
-  public BuilderFactoryNumeric init(DummyArithmeticResourcePool resourcePool) {
-    BasicNumericContext basicNumericContext = new BasicNumericContext(maxBitLength,
-        resourcePool.getMyId(), resourcePool.getNoOfParties(), fieldDefinition, precision);
-    return new DummyArithmeticBuilderFactory(basicNumericContext);
-  }
+    private final int precision;
 
-  @Override
-  public RoundSynchronization<DummyArithmeticResourcePool> createRoundSynchronization() {
-    return new RoundSynchronization<DummyArithmeticResourcePool>() {
+    public DummyArithmeticProtocolSuite(FieldDefinition fieldDefinition, int maxBitLength, int precision) {
+        this.fieldDefinition = fieldDefinition;
+        this.maxBitLength = maxBitLength;
+        this.precision = precision;
+    }
 
-      @Override
-      public void finishedBatch(int gatesEvaluated, DummyArithmeticResourcePool resourcePool,
-          Network network) {
-      }
+    @Override
+    public BuilderFactoryNumeric init(DummyArithmeticResourcePool resourcePool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-      @Override
-      public void finishedEval(DummyArithmeticResourcePool resourcePool, Network network) {
-      }
-
-      @Override
-      public void beforeBatch(ProtocolCollection<DummyArithmeticResourcePool> protocols,
-          DummyArithmeticResourcePool resourcePool, Network network) {
-
-      }
-    };
-  }
+    @Override
+    public RoundSynchronization<DummyArithmeticResourcePool> createRoundSynchronization() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

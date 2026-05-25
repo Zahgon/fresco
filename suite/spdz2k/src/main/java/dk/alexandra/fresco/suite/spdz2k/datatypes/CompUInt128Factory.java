@@ -9,89 +9,78 @@ import java.security.SecureRandom;
 
 public class CompUInt128Factory implements CompUIntFactory<CompUInt128> {
 
-  private static final CompUInt128 ZERO = new CompUInt128(new byte[16]);
-  private static final BigInteger valueModulus = BigInteger.ONE.shiftLeft(64);
-  private static final BigInteger valueHalfModulus = BigInteger.ONE.shiftLeft(32);
+    private static final CompUInt128 ZERO = new CompUInt128(new byte[16]);
 
-  private final SecureRandom random;
-  private final ByteSerializer<CompUInt128> serializer;
+    private static final BigInteger valueModulus = BigInteger.ONE.shiftLeft(64);
 
-  public CompUInt128Factory() {
-    random = new SecureRandom();
-    serializer = new UIntSerializer<>(this);
-  }
+    private static final BigInteger valueHalfModulus = BigInteger.ONE.shiftLeft(32);
 
-  @Override
-  public CompUInt128 deserialize(byte[] bytes) {
-    return new CompUInt128(bytes);
-  }
+    private final SecureRandom random;
 
-  @Override
-  public CompUInt128 createRandom() {
-    byte[] bytes = new byte[16];
-    this.random.nextBytes(bytes);
-    return this.deserialize(bytes);
-  }
+    private final ByteSerializer<CompUInt128> serializer;
 
-  @Override
-  public ByteSerializer<CompUInt128> getSerializer() {
-    // TODO hack for now until we figure out a clean way to do serialization using the factory only
-    // while keeping things compliant with FieldDefinition interface
-    return serializer;
-  }
-
-  @Override
-  public int getLowBitLength() {
-    return 64;
-  }
-
-  @Override
-  public int getHighBitLength() {
-    return 64;
-  }
-
-  @Override
-  public CompUInt128 createElement(BigInteger value) {
-    return value == null ? null : new CompUInt128(value.toByteArray(), true);
-  }
-
-  @Override
-  public CompUInt128 createElement(long value) {
-    return new CompUInt128(value);
-  }
-
-  @Override
-  public BigInteger getModulus() {
-    return valueModulus;
-  }
-
-  @Override
-  public StrictBitVector convertToBitVector(FieldElement fieldElement) {
-    byte[] bytes = ((CompUInt128) fieldElement)
-        .getLeastSignificant()
-        .toByteArray();
-    return new StrictBitVector(bytes);
-  }
-
-  @Override
-  public BigInteger convertToUnsigned(FieldElement value) {
-    return ((CompUInt128) value)
-        .getLeastSignificant()
-        .toBigInteger();
-  }
-
-  @Override
-  public BigInteger convertToSigned(BigInteger asUnsigned) {
-    if (asUnsigned.compareTo(valueHalfModulus) > 0) {
-      return asUnsigned.subtract(valueModulus);
-    } else {
-      return asUnsigned;
+    public CompUInt128Factory() {
+        random = new SecureRandom();
+        serializer = new UIntSerializer<>(this);
     }
-  }
 
-  @Override
-  public CompUInt128 zero() {
-    return ZERO;
-  }
+    @Override
+    public CompUInt128 deserialize(byte[] bytes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public CompUInt128 createRandom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public ByteSerializer<CompUInt128> getSerializer() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int getLowBitLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int getHighBitLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public CompUInt128 createElement(BigInteger value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public CompUInt128 createElement(long value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public BigInteger getModulus() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public StrictBitVector convertToBitVector(FieldElement fieldElement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public BigInteger convertToUnsigned(FieldElement value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public BigInteger convertToSigned(BigInteger asUnsigned) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public CompUInt128 zero() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

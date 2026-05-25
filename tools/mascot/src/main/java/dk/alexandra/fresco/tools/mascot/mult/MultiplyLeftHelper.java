@@ -19,74 +19,49 @@ import java.util.List;
  */
 public class MultiplyLeftHelper {
 
-  private final RotBatch rot;
-  private final MascotResourcePool resourcePool;
-  private final FieldElementUtils fieldElementUtils;
+    private final RotBatch rot;
 
-  public MultiplyLeftHelper(MascotResourcePool resourcePool, Network network, int otherId) {
-    this.resourcePool = resourcePool;
-    this.fieldElementUtils = new FieldElementUtils(resourcePool.getFieldDefinition());
-    this.rot = resourcePool.createRot(otherId, network);
-  }
+    private final MascotResourcePool resourcePool;
 
-  /**
-   * Uses left factors as choice bits to receive seeds to prgs.
-   *
-   * @param leftFactors the left side of the multiplication
-   * @param seedLength the length of the seeds that the ROT produces
-   * @return list of seeds to prgs
-   */
-  public List<StrictBitVector> generateSeeds(List<FieldElement> leftFactors, int seedLength) {
-    FieldDefinition fieldDefinition = resourcePool.getFieldDefinition();
-    StrictBitVector packedFactors =
-        new StrictBitVector(fieldDefinition.serialize(reversed(leftFactors)));
-    // use rot to get choice seeds
-    List<StrictBitVector> seeds = rot.receive(packedFactors, seedLength);
-    Collections.reverse(seeds);
-    return seeds;
-  }
+    private final FieldElementUtils fieldElementUtils;
 
-  private List<FieldElement> reversed(List<FieldElement> leftFactors) {
-    List<FieldElement> elements = leftFactors;
-    elements = new ArrayList<>(elements);
-    Collections.reverse(elements);
-    return elements;
-  }
-
-  public List<StrictBitVector> generateSeeds(FieldElement leftFactor, int seedLength) {
-    return generateSeeds(Collections.singletonList(leftFactor), seedLength);
-  }
-
-  /**
-   * Computes this party's shares of the products. <br> There is a product share per left factor.
-   *
-   * @param leftFactors this party's multiplication factors
-   * @param feSeeds seeds as field elements
-   * @param diffs the diffs received from other party
-   * @return product shares
-   */
-  public List<FieldElement> computeProductShares(List<FieldElement> leftFactors,
-      List<FieldElement> feSeeds, List<FieldElement> diffs) {
-    final FieldElement zeroElement =
-        resourcePool.getFieldDefinition().createElement(BigInteger.ZERO);
-    List<FieldElement> result = new ArrayList<>(leftFactors.size());
-    int diffIdx = 0;
-    for (FieldElement leftFactor : leftFactors) {
-      StrictBitVector currentBits = resourcePool.getFieldDefinition()
-          .convertToBitVector(leftFactor);
-      List<FieldElement> summands = new ArrayList<>(resourcePool.getModBitLength());
-      for (int b = 0; b < resourcePool.getModBitLength(); b++) {
-        FieldElement feSeed = feSeeds.get(diffIdx);
-        FieldElement diff = diffs.get(diffIdx);
-        boolean bit = currentBits.getBit(b, true);
-        FieldElement select = bit ? diff : zeroElement;
-        FieldElement summand = select.add(feSeed);
-        summands.add(summand);
-        diffIdx++;
-      }
-      FieldElement productShare = fieldElementUtils.recombine(summands);
-      result.add(productShare);
+    public MultiplyLeftHelper(MascotResourcePool resourcePool, Network network, int otherId) {
+        this.resourcePool = resourcePool;
+        this.fieldElementUtils = new FieldElementUtils(resourcePool.getFieldDefinition());
+        this.rot = resourcePool.createRot(otherId, network);
     }
-    return result;
-  }
+
+    /**
+     * Uses left factors as choice bits to receive seeds to prgs.
+     *
+     * @param leftFactors the left side of the multiplication
+     * @param seedLength the length of the seeds that the ROT produces
+     * @return list of seeds to prgs
+     */
+    public List<StrictBitVector> generateSeeds(List<FieldElement> leftFactors, int seedLength) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private List<FieldElement> reversed(List<FieldElement> leftFactors) {
+        List<FieldElement> elements = leftFactors;
+        elements = new ArrayList<>(elements);
+        Collections.reverse(elements);
+        return elements;
+    }
+
+    public List<StrictBitVector> generateSeeds(FieldElement leftFactor, int seedLength) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Computes this party's shares of the products. <br> There is a product share per left factor.
+     *
+     * @param leftFactors this party's multiplication factors
+     * @param feSeeds seeds as field elements
+     * @param diffs the diffs received from other party
+     * @return product shares
+     */
+    public List<FieldElement> computeProductShares(List<FieldElement> leftFactors, List<FieldElement> feSeeds, List<FieldElement> diffs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

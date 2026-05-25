@@ -10,20 +10,17 @@ import dk.alexandra.fresco.framework.value.SBool;
  */
 public class OrFromPublicValue implements Computation<SBool, ProtocolBuilderBinary> {
 
-  private DRes<SBool> inA;
-  private boolean inB;
+    private DRes<SBool> inA;
 
-  public OrFromPublicValue(DRes<SBool> inA, boolean inB) {
-    this.inA = inA;
-    this.inB = inB;
-  }
+    private boolean inB;
 
-  @Override
-  public DRes<SBool> buildComputation(ProtocolBuilderBinary builder) {
-    if (inB) {
-      return builder.binary().known(true);
-    } else {
-      return inA;
+    public OrFromPublicValue(DRes<SBool> inA, boolean inB) {
+        this.inA = inA;
+        this.inB = inB;
     }
-  }
+
+    @Override
+    public DRes<SBool> buildComputation(ProtocolBuilderBinary builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

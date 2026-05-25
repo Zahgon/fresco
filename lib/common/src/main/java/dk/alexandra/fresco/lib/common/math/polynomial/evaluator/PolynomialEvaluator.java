@@ -11,30 +11,17 @@ import dk.alexandra.fresco.lib.common.math.polynomial.Polynomial;
  */
 public class PolynomialEvaluator implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  private final DRes<SInt> valueX;
-  private final Polynomial polynomial;
+    private final DRes<SInt> valueX;
 
-  public PolynomialEvaluator(DRes<SInt> x, Polynomial p) {
-    this.valueX = x;
-    this.polynomial = p;
-  }
+    private final Polynomial polynomial;
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    int degree = polynomial.getMaxDegree();
-
-    /*
-     * We use Horner's method, p(x) = (( ... ((p_{n-1} x + p_{n-2})x +
-     * p_{n-3}) ... )x + a_1)x + a_0
-     */
-    DRes<SInt> tmp = polynomial.getCoefficient(degree - 1);
-
-    for (int i = degree - 2; i >= 0; i--) {
-      tmp = builder.numeric().mult(tmp, valueX);
-      tmp = builder.numeric().add(tmp, polynomial.getCoefficient(i));
+    public PolynomialEvaluator(DRes<SInt> x, Polynomial p) {
+        this.valueX = x;
+        this.polynomial = p;
     }
 
-    return tmp;
-  }
-
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -16,61 +16,34 @@ import org.slf4j.LoggerFactory;
  *
  * @param <ResourcePoolT> The resource pool type to use
  */
-public class BatchedProtocolEvaluator<ResourcePoolT extends ResourcePool>
-    implements ProtocolEvaluator<ResourcePoolT> {
+public class BatchedProtocolEvaluator<ResourcePoolT extends ResourcePool> implements ProtocolEvaluator<ResourcePoolT> {
 
-  private Logger logger = LoggerFactory.getLogger(BatchedProtocolEvaluator.class);
-  private static final int MAX_EMPTY_BATCHES_IN_A_ROW = 10;
+    private Logger logger = LoggerFactory.getLogger(BatchedProtocolEvaluator.class);
 
-  private final BatchEvaluationStrategy<ResourcePoolT> batchEvaluator;
-  private final ProtocolSuite<ResourcePoolT, ?> protocolSuite;
-  private final int maxBatchSize;
+    private static final int MAX_EMPTY_BATCHES_IN_A_ROW = 10;
 
-  public BatchedProtocolEvaluator(
-      BatchEvaluationStrategy<ResourcePoolT> batchEvaluator,
-      ProtocolSuite<ResourcePoolT, ?> protocolSuite) {
-    this(batchEvaluator, protocolSuite, 4096);
-  }
+    private final BatchEvaluationStrategy<ResourcePoolT> batchEvaluator;
 
-  public BatchedProtocolEvaluator(
-      BatchEvaluationStrategy<ResourcePoolT> batchEvaluator,
-      ProtocolSuite<ResourcePoolT, ?> protocolSuite, int maxBatchSize) {
-    this.batchEvaluator = Objects.requireNonNull(batchEvaluator);
-    this.maxBatchSize = maxBatchSize;
-    this.protocolSuite = Objects.requireNonNull(protocolSuite);
-  }
+    private final ProtocolSuite<ResourcePoolT, ?> protocolSuite;
 
-  @Override
-  public EvaluationStatistics eval(ProtocolProducer protocolProducer, ResourcePoolT resourcePool,
-      Network network) {
-    int batch = 0;
-    int totalProtocols = 0;
-    int totalBatches = 0;
+    private final int maxBatchSize;
 
-    NetworkBatchDecorator networkBatchDecorator = createSceNetwork(resourcePool, network);
-    ProtocolSuite.RoundSynchronization<ResourcePoolT> roundSynchronization =
-        protocolSuite.createRoundSynchronization();
-    do {
-      ProtocolCollectionList<ResourcePoolT> protocols = new ProtocolCollectionList<>(maxBatchSize);
-      protocolProducer.getNextProtocols(protocols);
-      int size = protocols.size();
+    public BatchedProtocolEvaluator(BatchEvaluationStrategy<ResourcePoolT> batchEvaluator, ProtocolSuite<ResourcePoolT, ?> protocolSuite) {
+        this(batchEvaluator, protocolSuite, 4096);
+    }
 
-      roundSynchronization.beforeBatch(protocols, resourcePool, network);
-      batchEvaluator.processBatch(protocols, resourcePool, networkBatchDecorator);
-      logger.trace("Done evaluating batch: " + batch++ + " with " + size + " native protocols");
-      if (size == 0) {
-        logger.debug("Batch " + batch + " is empty");
-      }
-      totalProtocols += size;
-      totalBatches += 1;
-      roundSynchronization.finishedBatch(size, resourcePool, network);
-    } while (protocolProducer.hasNextProtocols());
+    public BatchedProtocolEvaluator(BatchEvaluationStrategy<ResourcePoolT> batchEvaluator, ProtocolSuite<ResourcePoolT, ?> protocolSuite, int maxBatchSize) {
+        this.batchEvaluator = Objects.requireNonNull(batchEvaluator);
+        this.maxBatchSize = maxBatchSize;
+        this.protocolSuite = Objects.requireNonNull(protocolSuite);
+    }
 
-    roundSynchronization.finishedEval(resourcePool, network);
-    return new EvaluationStatistics(totalProtocols, totalBatches);
-  }
+    @Override
+    public EvaluationStatistics eval(ProtocolProducer protocolProducer, ResourcePoolT resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private NetworkBatchDecorator createSceNetwork(ResourcePool resourcePool, Network network) {
-    return new NetworkBatchDecorator(resourcePool.getNoOfParties(), network);
-  }
+    private NetworkBatchDecorator createSceNetwork(ResourcePool resourcePool, Network network) {
+        return new NetworkBatchDecorator(resourcePool.getNoOfParties(), network);
+    }
 }

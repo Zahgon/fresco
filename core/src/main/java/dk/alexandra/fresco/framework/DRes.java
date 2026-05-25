@@ -10,24 +10,24 @@ package dk.alexandra.fresco.framework;
  */
 public interface DRes<OutputT> {
 
-  /**
-   * Wrap the given value as a deferred result. This is for use in computations expecting a deferred
-   * result but where the actual result has been computed.
-   *
-   * @param value     The value to wrap.
-   * @param <OutputS> The type of the value.
-   * @return A deferred result wrapping the given value.
-   */
-  static <OutputS> DRes<OutputS> of(OutputS value) {
-    return () -> value;
-  }
+    /**
+     * Wrap the given value as a deferred result. This is for use in computations expecting a deferred
+     * result but where the actual result has been computed.
+     *
+     * @param value     The value to wrap.
+     * @param <OutputS> The type of the value.
+     * @return A deferred result wrapping the given value.
+     */
+    static <OutputS> DRes<OutputS> of(OutputS value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets the result of this computation. The result might not be known before evaluation has
-   * reached and touched this result. i.e. calling out() before having evaluated the protocol
-   * resulting in this deferred result will return null.
-   *
-   * @return the result
-   */
-  OutputT out();
+    /**
+     * Gets the result of this computation. The result might not be known before evaluation has
+     * reached and touched this result. i.e. calling out() before having evaluated the protocol
+     * resulting in this deferred result will return null.
+     *
+     * @return the result
+     */
+    OutputT out();
 }

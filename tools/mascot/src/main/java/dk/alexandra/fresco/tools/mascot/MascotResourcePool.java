@@ -15,89 +15,89 @@ import java.security.MessageDigest;
 
 public interface MascotResourcePool extends NumericResourcePool {
 
-  /**
-   * Gets the field definition.
-   *
-   * @return field defintion
-   */
-  FieldDefinition getFieldDefinition();
+    /**
+     * Gets the field definition.
+     *
+     * @return field defintion
+     */
+    FieldDefinition getFieldDefinition();
 
-  /**
-   * Returns the instance ID which is unique for this particular resource pool object, but only in
-   * the given execution.
-   *
-   * @return the instance ID of this particular object
-   */
-  int getInstanceId();
+    /**
+     * Returns the instance ID which is unique for this particular resource pool object, but only in
+     * the given execution.
+     *
+     * @return the instance ID of this particular object
+     */
+    int getInstanceId();
 
-  /**
-   * {@link FieldDefinition#getBitLength()}.
-   */
-  int getModBitLength();
+    /**
+     * {@link FieldDefinition#getBitLength()}.
+     */
+    int getModBitLength();
 
-  /**
-   * {@link MascotSecurityParameters#getLambdaSecurityParam()}.
-   */
-  int getLambdaSecurityParam();
+    /**
+     * {@link MascotSecurityParameters#getLambdaSecurityParam()}.
+     */
+    int getLambdaSecurityParam();
 
-  /**
-   * {@link MascotSecurityParameters#getNumCandidatesPerTriple()}.
-   */
-  int getNumCandidatesPerTriple();
+    /**
+     * {@link MascotSecurityParameters#getNumCandidatesPerTriple()}.
+     */
+    int getNumCandidatesPerTriple();
 
-  /**
-   * {@link MascotSecurityParameters#getPrgSeedLength()}.
-   */
-  int getPrgSeedLength();
+    /**
+     * {@link MascotSecurityParameters#getPrgSeedLength()}.
+     */
+    int getPrgSeedLength();
 
-  /**
-   * Gets PRG for generating random field elements locally (for this party only).
-   *
-   * @return PRG
-   */
-  FieldElementPrg getLocalSampler();
+    /**
+     * Gets PRG for generating random field elements locally (for this party only).
+     *
+     * @return PRG
+     */
+    FieldElementPrg getLocalSampler();
 
-  /**
-   * Gets serializer for {@link StrictBitVector}.
-   *
-   * @return serializer
-   */
-  default ByteSerializer<StrictBitVector> getStrictBitVectorSerializer() {
-    return new StrictBitVectorSerializer();
-  }
+    /**
+     * Gets serializer for {@link StrictBitVector}.
+     *
+     * @return serializer
+     */
+    default ByteSerializer<StrictBitVector> getStrictBitVectorSerializer() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets serializer for {@link HashBasedCommitment}.
-   *
-   * @return serializer
-   */
-  default ByteSerializer<HashBasedCommitment> getCommitmentSerializer() {
-    return new HashBasedCommitmentSerializer();
-  }
+    /**
+     * Gets serializer for {@link HashBasedCommitment}.
+     *
+     * @return serializer
+     */
+    default ByteSerializer<HashBasedCommitment> getCommitmentSerializer() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets the message digest for this protocol suite invocation.
-   *
-   * @return the message digest
-   */
-  MessageDigest getMessageDigest();
+    /**
+     * Gets the message digest for this protocol suite invocation.
+     *
+     * @return the message digest
+     */
+    MessageDigest getMessageDigest();
 
-  /**
-   * Creates random oblivious transfer protocol to be used.
-   *
-   * @param otherId other party that participates in protocol
-   * @param network network
-   * @return instance of random oblivious transfer protocol
-   */
-  RotBatch createRot(int otherId, Network network);
+    /**
+     * Creates random oblivious transfer protocol to be used.
+     *
+     * @param otherId other party that participates in protocol
+     * @param network network
+     * @return instance of random oblivious transfer protocol
+     */
+    RotBatch createRot(int otherId, Network network);
 
-  /**
-   * The DRBG is useful for protocols which needs a form of shared randomness where the random bytes
-   * are not easily guessed by an adversary. This generator will provide exactly that. For explicit
-   * security guarantees, we refer to implementations of
-   * {@link dk.alexandra.fresco.framework.util.Drbg}.
-   *
-   * @return An instance of a DRBG.
-   */
-  Drbg getRandomGenerator();
+    /**
+     * The DRBG is useful for protocols which needs a form of shared randomness where the random bytes
+     * are not easily guessed by an adversary. This generator will provide exactly that. For explicit
+     * security guarantees, we refer to implementations of
+     * {@link dk.alexandra.fresco.framework.util.Drbg}.
+     *
+     * @return An instance of a DRBG.
+     */
+    Drbg getRandomGenerator();
 }

@@ -15,22 +15,19 @@ import java.util.List;
  */
 public class DefaultBinaryComparison implements BinaryComparison {
 
-  private final ProtocolBuilderBinary builder;
+    private final ProtocolBuilderBinary builder;
 
-  DefaultBinaryComparison(ProtocolBuilderBinary builder) {
-    this.builder = builder;
-  }
+    DefaultBinaryComparison(ProtocolBuilderBinary builder) {
+        this.builder = builder;
+    }
 
-  @Override
-  public DRes<SBool> greaterThan(List<DRes<SBool>> inLeft,
-      List<DRes<SBool>> inRight) {
-    return this.builder.seq(new BinaryGreaterThan(inLeft, inRight));
-  }
+    @Override
+    public DRes<SBool> greaterThan(List<DRes<SBool>> inLeft, List<DRes<SBool>> inRight) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DRes<SBool> equal(List<DRes<SBool>> inLeft,
-      List<DRes<SBool>> inRight) {
-    return this.builder.seq(new BinaryEquality(inLeft, inRight));
-  }
-
+    @Override
+    public DRes<SBool> equal(List<DRes<SBool>> inLeft, List<DRes<SBool>> inRight) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

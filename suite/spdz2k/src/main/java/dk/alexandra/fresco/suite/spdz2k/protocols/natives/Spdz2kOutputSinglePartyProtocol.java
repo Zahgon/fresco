@@ -16,59 +16,36 @@ import java.util.List;
 /**
  * Native protocol for opening a secret value to a single party.
  */
-public class Spdz2kOutputSinglePartyProtocol<PlainT extends CompUInt<?, ?, PlainT>>
-    extends Spdz2kNativeProtocol<BigInteger, PlainT>
-    implements RequiresMacCheck {
+public class Spdz2kOutputSinglePartyProtocol<PlainT extends CompUInt<?, ?, PlainT>> extends Spdz2kNativeProtocol<BigInteger, PlainT> implements RequiresMacCheck {
 
-  private final DRes<SInt> share;
-  private final int outputParty;
-  private BigInteger opened;
-  private Spdz2kInputMask<PlainT> inputMask;
-  private Spdz2kSInt<PlainT> inMinusMask;
+    private final DRes<SInt> share;
 
-  /**
-   * Creates new {@link Spdz2kOutputSinglePartyProtocol}.
-   *
-   * @param share value to open
-   * @param outputParty party to open to
-   */
-  public Spdz2kOutputSinglePartyProtocol(DRes<SInt> share, int outputParty) {
-    this.share = share;
-    this.outputParty = outputParty;
-  }
+    private final int outputParty;
 
-  @Override
-  public EvaluationStatus evaluate(int round, Spdz2kResourcePool<PlainT> resourcePool,
-      Network network) {
-    OpenedValueStore<Spdz2kSInt<PlainT>, PlainT> openedValueStore = resourcePool
-        .getOpenedValueStore();
-    Spdz2kDataSupplier<PlainT> supplier = resourcePool.getDataSupplier();
-    if (round == 0) {
-      this.inputMask = supplier.getNextInputMask(outputParty);
-      inMinusMask = toSpdz2kSInt(share).subtract(this.inputMask.getMaskShare());
-      network.sendToAll(inMinusMask
-          .getShare()
-          .getLeastSignificant()
-          .toByteArray());
-      return EvaluationStatus.HAS_MORE_ROUNDS;
-    } else {
-      List<PlainT> shares = resourcePool
-          .getFactory()
-          .getSerializer()
-          .deserializeList(network.receiveFromAll());
-      PlainT recombined = UInt.sum(shares);
-      openedValueStore.pushOpenedValue(inMinusMask, recombined);
-      if (outputParty == resourcePool.getMyId()) {
-        this.opened = recombined.add(inputMask.getOpenValue())
-            .getLeastSignificant()
-            .toBigInteger();
-      }
-      return EvaluationStatus.IS_DONE;
+    private BigInteger opened;
+
+    private Spdz2kInputMask<PlainT> inputMask;
+
+    private Spdz2kSInt<PlainT> inMinusMask;
+
+    /**
+     * Creates new {@link Spdz2kOutputSinglePartyProtocol}.
+     *
+     * @param share value to open
+     * @param outputParty party to open to
+     */
+    public Spdz2kOutputSinglePartyProtocol(DRes<SInt> share, int outputParty) {
+        this.share = share;
+        this.outputParty = outputParty;
     }
-  }
 
-  @Override
-  public BigInteger out() {
-    return opened;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, Spdz2kResourcePool<PlainT> resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public BigInteger out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

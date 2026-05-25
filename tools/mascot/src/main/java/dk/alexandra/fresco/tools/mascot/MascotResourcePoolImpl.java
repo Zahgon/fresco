@@ -12,107 +12,99 @@ import dk.alexandra.fresco.tools.mascot.prg.FieldElementPrg;
 import dk.alexandra.fresco.tools.mascot.prg.FieldElementPrgImpl;
 import dk.alexandra.fresco.tools.ot.base.RotBatch;
 import dk.alexandra.fresco.tools.ot.otextension.*;
-
 import java.security.MessageDigest;
 import java.util.Map;
 import java.util.Objects;
 
 public class MascotResourcePoolImpl extends ResourcePoolImpl implements MascotResourcePool {
 
-  private final Map<Integer, RotList> seedOts;
-  private final int instanceId;
-  private final FieldDefinition fieldDefinition;
-  private final FieldElementPrg localSampler;
-  private final MessageDigest messageDigest;
-  private final MascotSecurityParameters mascotSecurityParameters;
-  private final Drbg drbg;
+    private final Map<Integer, RotList> seedOts;
 
-  /**
-   * Creates new {@link MascotResourcePoolImpl}.
-   *
-   * @param myId this party's id
-   * @param noOfParties number of parties
-   * @param instanceId the instance ID which is unique for this particular resource pool object,
-   *     but
-   *     only in the given execution.
-   * @param drbg source of randomness
-   * @param seedOts pre-computed base OTs
-   * @param mascotSecurityParameters mascot security parameters ({@link
-   *     MascotSecurityParameters})
-   * @param fieldDefinition field used for calculations
-   */
-  public MascotResourcePoolImpl(int myId, int noOfParties, int instanceId, Drbg drbg,
-      Map<Integer, RotList> seedOts, MascotSecurityParameters mascotSecurityParameters,
-      FieldDefinition fieldDefinition) {
-    super(myId, noOfParties);
-    ValidationUtils.assertValidId(myId, noOfParties);
-    this.drbg = Objects.requireNonNull(drbg);
-    this.instanceId = instanceId;
-    this.seedOts = Objects.requireNonNull(seedOts);
-    this.fieldDefinition = Objects.requireNonNull(fieldDefinition);
-    this.mascotSecurityParameters = Objects.requireNonNull(mascotSecurityParameters);
-    this.localSampler = new FieldElementPrgImpl(
-        new StrictBitVector(mascotSecurityParameters.getPrgSeedLength(), drbg),
-        this.fieldDefinition);
-    this.messageDigest = ExceptionConverter.safe(() -> MessageDigest.getInstance("SHA-256"),
-        "Configuration error, SHA-256 is needed for Mascot");
-  }
+    private final int instanceId;
 
-  @Override
-  public FieldDefinition getFieldDefinition() {
-    return fieldDefinition;
-  }
+    private final FieldDefinition fieldDefinition;
 
-  @Override
-  public int getInstanceId() {
-    return instanceId;
-  }
+    private final FieldElementPrg localSampler;
 
-  @Override
-  public int getModBitLength() {
-    return fieldDefinition.getBitLength();
-  }
+    private final MessageDigest messageDigest;
 
-  @Override
-  public int getLambdaSecurityParam() {
-    return mascotSecurityParameters.getLambdaSecurityParam();
-  }
+    private final MascotSecurityParameters mascotSecurityParameters;
 
-  @Override
-  public int getNumCandidatesPerTriple() {
-    return mascotSecurityParameters.getNumCandidatesPerTriple();
-  }
+    private final Drbg drbg;
 
-  @Override
-  public FieldElementPrg getLocalSampler() {
-    return localSampler;
-  }
+    /**
+     * Creates new {@link MascotResourcePoolImpl}.
+     *
+     * @param myId this party's id
+     * @param noOfParties number of parties
+     * @param instanceId the instance ID which is unique for this particular resource pool object,
+     *     but
+     *     only in the given execution.
+     * @param drbg source of randomness
+     * @param seedOts pre-computed base OTs
+     * @param mascotSecurityParameters mascot security parameters ({@link
+     *     MascotSecurityParameters})
+     * @param fieldDefinition field used for calculations
+     */
+    public MascotResourcePoolImpl(int myId, int noOfParties, int instanceId, Drbg drbg, Map<Integer, RotList> seedOts, MascotSecurityParameters mascotSecurityParameters, FieldDefinition fieldDefinition) {
+        super(myId, noOfParties);
+        ValidationUtils.assertValidId(myId, noOfParties);
+        this.drbg = Objects.requireNonNull(drbg);
+        this.instanceId = instanceId;
+        this.seedOts = Objects.requireNonNull(seedOts);
+        this.fieldDefinition = Objects.requireNonNull(fieldDefinition);
+        this.mascotSecurityParameters = Objects.requireNonNull(mascotSecurityParameters);
+        this.localSampler = new FieldElementPrgImpl(new StrictBitVector(mascotSecurityParameters.getPrgSeedLength(), drbg), this.fieldDefinition);
+        this.messageDigest = ExceptionConverter.safe(() -> MessageDigest.getInstance("SHA-256"), "Configuration error, SHA-256 is needed for Mascot");
+    }
 
-  @Override
-  public RotBatch createRot(int otherId, Network network) {
-      if (getMyId() == otherId) {
-          throw new IllegalArgumentException("Cannot initialize with self");
-      }
-      CoinTossing ct = new CoinTossing(getMyId(), otherId, getRandomGenerator());
-      ct.initialize(network);
-      OtExtensionResourcePool otResources = new BristolOtExtensionResourcePool(getMyId(), otherId,
-              getPrgSeedLength(), getLambdaSecurityParam(), getInstanceId(),
-              getRandomGenerator(), ct, seedOts.get(otherId));
-      return new BristolRotBatch(new RotFactory(otResources, network));
-  }
+    @Override
+    public FieldDefinition getFieldDefinition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public Drbg getRandomGenerator() {
-    return drbg;
-  }
+    @Override
+    public int getInstanceId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public MessageDigest getMessageDigest() {
-    return messageDigest;
-  }
+    @Override
+    public int getModBitLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public int getPrgSeedLength() {
-    return mascotSecurityParameters.getPrgSeedLength();
-  }
+    @Override
+    public int getLambdaSecurityParam() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int getNumCandidatesPerTriple() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public FieldElementPrg getLocalSampler() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public RotBatch createRot(int otherId, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Drbg getRandomGenerator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public MessageDigest getMessageDigest() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int getPrgSeedLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

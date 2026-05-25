@@ -8,48 +8,45 @@ import dk.alexandra.fresco.framework.builder.numeric.Addable;
  */
 public class MultiplicationTriple implements Addable<MultiplicationTriple> {
 
-  private final AuthenticatedElement left;
-  private final AuthenticatedElement right;
-  private final AuthenticatedElement product;
+    private final AuthenticatedElement left;
 
-  /**
-   * Creates new multiplication triple.
-   *
-   * @param left left factor
-   * @param right right factor
-   * @param product product
-   */
-  public MultiplicationTriple(AuthenticatedElement left, AuthenticatedElement right,
-      AuthenticatedElement product) {
-    super();
-    this.left = left;
-    this.right = right;
-    this.product = product;
-  }
+    private final AuthenticatedElement right;
 
-  public AuthenticatedElement getLeft() {
-    return left;
-  }
+    private final AuthenticatedElement product;
 
-  public AuthenticatedElement getRight() {
-    return right;
-  }
+    /**
+     * Creates new multiplication triple.
+     *
+     * @param left left factor
+     * @param right right factor
+     * @param product product
+     */
+    public MultiplicationTriple(AuthenticatedElement left, AuthenticatedElement right, AuthenticatedElement product) {
+        super();
+        this.left = left;
+        this.right = right;
+        this.product = product;
+    }
 
-  public AuthenticatedElement getProduct() {
-    return product;
-  }
+    public AuthenticatedElement getLeft() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String toString() {
-    return "MultiplicationTriple [left=" + left.toString() + ", right=" + right.toString() + ", product=" + product.toString() + "]";
-  }
+    public AuthenticatedElement getRight() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public MultiplicationTriple add(MultiplicationTriple other) {
-    AuthenticatedElement leftSum = left.xor(other.left);
-    AuthenticatedElement rightSum = right.xor(other.right);
-    AuthenticatedElement productSum = product.xor(other.product);
-    return new MultiplicationTriple(leftSum, rightSum, productSum);
-  }
+    public AuthenticatedElement getProduct() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public MultiplicationTriple add(MultiplicationTriple other) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

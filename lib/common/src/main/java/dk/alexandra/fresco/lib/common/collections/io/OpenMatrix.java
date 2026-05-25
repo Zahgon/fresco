@@ -11,24 +11,16 @@ import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
-public class OpenMatrix<T extends DRes<SInt>>
-    implements ComputationParallel<Matrix<DRes<BigInteger>>, ProtocolBuilderNumeric> {
+public class OpenMatrix<T extends DRes<SInt>> implements ComputationParallel<Matrix<DRes<BigInteger>>, ProtocolBuilderNumeric> {
 
-  private final DRes<Matrix<T>> closedMatrix;
+    private final DRes<Matrix<T>> closedMatrix;
 
-  public OpenMatrix(DRes<Matrix<T>> closedMatrix) {
-    this.closedMatrix = closedMatrix;
-  }
-
-  @Override
-  public DRes<Matrix<DRes<BigInteger>>> buildComputation(ProtocolBuilderNumeric builder) {
-    Collections collections = Collections.using(builder);
-    List<DRes<List<DRes<BigInteger>>>> closedRows = new ArrayList<>();
-    for (List<? extends DRes<SInt>> row : closedMatrix.out().getRows()) {
-      // still sort of hacky: need to artificially wrap row in computation
-      DRes<List<DRes<BigInteger>>> closedRow = collections.openList(() -> row);
-      closedRows.add(closedRow);
+    public OpenMatrix(DRes<Matrix<T>> closedMatrix) {
+        this.closedMatrix = closedMatrix;
     }
-    return () -> new MatrixUtils().unwrapRows(closedRows);
-  }
+
+    @Override
+    public DRes<Matrix<DRes<BigInteger>>> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

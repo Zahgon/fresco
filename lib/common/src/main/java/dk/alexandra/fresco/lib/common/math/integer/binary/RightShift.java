@@ -12,37 +12,32 @@ import java.math.BigInteger;
  */
 public class RightShift implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  // Input
-  private final DRes<SInt> input;
-  private final int bitLength;
-  private final int shifts;
+    // Input
+    private final DRes<SInt> input;
 
-  /**
-   * @param input     The input.
-   * @param maxBitLength An upper bound for the maxBitLength of the input.
-   */
-  public RightShift(DRes<SInt> input, int maxBitLength) {
-    this(input, 1, maxBitLength);
-  }
+    private final int bitLength;
 
-  public RightShift(DRes<SInt> input, int shifts, int maxBitLength) {
+    private final int shifts;
 
-    if (shifts < 0) {
-      throw new IllegalArgumentException();
+    /**
+     * @param input     The input.
+     * @param maxBitLength An upper bound for the maxBitLength of the input.
+     */
+    public RightShift(DRes<SInt> input, int maxBitLength) {
+        this(input, 1, maxBitLength);
     }
 
-    this.bitLength = maxBitLength;
-    this.input = input;
-    this.shifts = shifts;
-  }
+    public RightShift(DRes<SInt> input, int shifts, int maxBitLength) {
+        if (shifts < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.bitLength = maxBitLength;
+        this.input = input;
+        this.shifts = shifts;
+    }
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    return builder.seq(new Mod2m(input, shifts, bitLength,
-        builder.getBasicNumericContext().getStatisticalSecurityParam())).seq(
-        (seq, mod) ->
-            seq.numeric().mult(BigInteger.ONE.shiftLeft(shifts)
-                    .modInverse(builder.getBasicNumericContext().getModulus()),
-                seq.numeric().sub(input, mod)));
-  }
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

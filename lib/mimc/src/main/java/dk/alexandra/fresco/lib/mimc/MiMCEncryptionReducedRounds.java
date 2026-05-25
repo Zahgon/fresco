@@ -18,39 +18,39 @@ import java.math.BigInteger;
  */
 public class MiMCEncryptionReducedRounds implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  private final DRes<SInt> plainText;
-  private final DRes<SInt> encryptionKey;
-  private static final double LOG_THREE = Math.log(3);
+    private final DRes<SInt> plainText;
 
-  /**
-   * Reduced round MiMC encryption.
-   *
-   * <p>This implementation is suitable only when using MIMC as an PRF and an adversary has access
-   * to at most <i>n</i> ciphertexts where <i>&lceil;log<sub>3</sub>(n)&rceil; &lt;
-   * &lceil;log<sub>3</sub>(p) - 2log<sub>3</sub>(log<sub>3</sub>(p))&rceil;</i>
-   *
-   * @param plainText the plain text to encrypt.
-   * @param encryptionKey the symmetric key used to encrypt.
-   */
-  public MiMCEncryptionReducedRounds(DRes<SInt> plainText, DRes<SInt> encryptionKey) {
-    this.plainText = plainText;
-    this.encryptionKey = encryptionKey;
-  }
+    private final DRes<SInt> encryptionKey;
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    int reducedRounds = computeReducedRounds(builder.getBasicNumericContext().getModulus());
-    return (new MiMCEncryption(plainText, encryptionKey, reducedRounds)).buildComputation(builder);
-  }
+    private static final double LOG_THREE = Math.log(3);
 
-  /**
-   * Computes the number of rounds required for the given modulus.
-   *
-   * @param modulus the modulus
-   * @return the number of required rounds
-   */
-  static int computeReducedRounds(BigInteger modulus) {
-    double logThreeMod = Math.log(modulus.doubleValue()) / LOG_THREE;
-    return (int) Math.ceil(logThreeMod - 2 * (Math.log(logThreeMod) / LOG_THREE));
-  }
+    /**
+     * Reduced round MiMC encryption.
+     *
+     * <p>This implementation is suitable only when using MIMC as an PRF and an adversary has access
+     * to at most <i>n</i> ciphertexts where <i>&lceil;log<sub>3</sub>(n)&rceil; &lt;
+     * &lceil;log<sub>3</sub>(p) - 2log<sub>3</sub>(log<sub>3</sub>(p))&rceil;</i>
+     *
+     * @param plainText the plain text to encrypt.
+     * @param encryptionKey the symmetric key used to encrypt.
+     */
+    public MiMCEncryptionReducedRounds(DRes<SInt> plainText, DRes<SInt> encryptionKey) {
+        this.plainText = plainText;
+        this.encryptionKey = encryptionKey;
+    }
+
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Computes the number of rounds required for the given modulus.
+     *
+     * @param modulus the modulus
+     * @return the number of required rounds
+     */
+    static int computeReducedRounds(BigInteger modulus) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

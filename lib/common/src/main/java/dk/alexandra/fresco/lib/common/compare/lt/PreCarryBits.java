@@ -9,18 +9,14 @@ import java.util.List;
 
 public class PreCarryBits implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  private final List<SIntPair> pairsDef;
+    private final List<SIntPair> pairsDef;
 
-  PreCarryBits(List<SIntPair> pairs) {
-    this.pairsDef = pairs;
-  }
+    PreCarryBits(List<SIntPair> pairs) {
+        this.pairsDef = pairs;
+    }
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    return builder.seq(seq -> DRes.of(pairsDef))
-        .whileLoop((pairs) -> pairs.size() > 1,
-            (prevScope, pairs) -> prevScope.par(par -> new Carry(pairs).buildComputation(par)))
-        .seq((seq, out) -> out.get(0).getSecond());
-  }
-
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

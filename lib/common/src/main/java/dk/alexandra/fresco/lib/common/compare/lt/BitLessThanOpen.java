@@ -14,26 +14,17 @@ import java.util.List;
  */
 public class BitLessThanOpen implements Computation<SInt, ProtocolBuilderNumeric> {
 
-  private final BigInteger openValueA;
-  private final DRes<List<DRes<SInt>>> secretBitsDef;
+    private final BigInteger openValueA;
 
-  public BitLessThanOpen(BigInteger openValue, DRes<List<DRes<SInt>>> secretBits) {
-    this.openValueA = openValue;
-    this.secretBitsDef = secretBits;
-  }
+    private final DRes<List<DRes<SInt>>> secretBitsDef;
 
-  @Override
-  public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
-    return builder.seq(seq -> {
-      List<DRes<SInt>> secretBits = secretBitsDef.out();
-      int numBits = secretBits.size();
-      List<BigInteger> openBits = MathUtils.toBits(openValueA, numBits);
-      Logical logical = Logical.using(seq);
-      DRes<List<DRes<SInt>>> secretBitsNegated = logical.batchedNot(secretBitsDef);
-      DRes<SInt> gt = seq
-          .seq(new CarryOut(openBits, secretBitsNegated, BigInteger.ONE, true));
-      return logical.not(gt);
-    });
-  }
+    public BitLessThanOpen(BigInteger openValue, DRes<List<DRes<SInt>>> secretBits) {
+        this.openValueA = openValue;
+        this.secretBitsDef = secretBits;
+    }
 
+    @Override
+    public DRes<SInt> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

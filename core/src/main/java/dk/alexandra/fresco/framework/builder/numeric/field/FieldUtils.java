@@ -11,113 +11,101 @@ import java.util.function.Function;
  */
 final class FieldUtils {
 
-  private final int modulusLength;
-  private final Function<BigInteger, FieldElement> creator;
+    private final int modulusLength;
 
-  /**
-   * Creates a new utility class.
-   *
-   * @param modulusBitLength the modulus bit length - translates to byte length in serialization
-   * @param creator boot strap creator from open values and deserialization
-   */
-  FieldUtils(int modulusBitLength, Function<BigInteger, FieldElement> creator) {
-    this.modulusLength = 1 + ((modulusBitLength - 1) / 8);
-    this.creator = creator;
-  }
+    private final Function<BigInteger, FieldElement> creator;
 
-  /**
-   * Converts the supplied value to an strict bit vector by taking the bit representation
-   * of the internal value.
-   */
-  StrictBitVector convertToBitVector(FieldElement value) {
-    return new StrictBitVector(serialize(value));
-  }
-
-  /**
-   * Serializes the field element to a byte array, the length as determined as the the bit length
-   * of the modulus.
-   *
-   * @param value value to serialize
-   * @return the value in a byte array
-   */
-  byte[] serialize(FieldElement value) {
-    return serializeWithOffset(value, 0, new byte[modulusLength]);
-  }
-
-  private byte[] serializeWithOffset(FieldElement value, int offset, byte[] res) {
-    byte[] bytes = value.toBigInteger().toByteArray();
-    int arrayStart = bytes.length > modulusLength ? bytes.length - modulusLength : 0;
-    int resStart = bytes.length > modulusLength ? 0 : modulusLength - bytes.length;
-    int len = Math.min(modulusLength, bytes.length);
-    System.arraycopy(bytes, arrayStart, res, resStart + offset, len);
-    return res;
-  }
-
-  /**
-   * Reads the serialized field element from a byte array, the length is fixed and
-   * determined as the the bit length of the modulus.
-   *
-   * @param bytes the value in a byte array
-   * @return value deserialized
-   */
-  FieldElement deserialize(byte[] bytes) {
-    return deserializeWithOffset(bytes, 0);
-  }
-
-  private FieldElement deserializeWithOffset(byte[] bytes, int offset) {
-    byte[] actual;
-    if (bytes.length == modulusLength) {
-      actual = bytes;
-    } else {
-      actual = new byte[modulusLength];
-      System.arraycopy(bytes, offset, actual, 0, modulusLength);
+    /**
+     * Creates a new utility class.
+     *
+     * @param modulusBitLength the modulus bit length - translates to byte length in serialization
+     * @param creator boot strap creator from open values and deserialization
+     */
+    FieldUtils(int modulusBitLength, Function<BigInteger, FieldElement> creator) {
+        this.modulusLength = 1 + ((modulusBitLength - 1) / 8);
+        this.creator = creator;
     }
-    return creator.apply(new BigInteger(1, actual));
-  }
 
-  /**
-   * Serializes a list of field elements to a byte array, similar to a single serialization.
-   *
-   * @param fieldElements values to serialize
-   * @return the value in a byte array
-   */
-  byte[] serializeList(List<FieldElement> fieldElements) {
-    byte[] bytes = new byte[modulusLength * fieldElements.size()];
-    for (int i = 0; i < fieldElements.size(); i++) {
-      serializeWithOffset(fieldElements.get(i), i * modulusLength, bytes);
+    /**
+     * Converts the supplied value to an strict bit vector by taking the bit representation
+     * of the internal value.
+     */
+    StrictBitVector convertToBitVector(FieldElement value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return bytes;
-  }
 
-  /**
-   * Reads a list of serialized field elements from a byte array, the length is fixed and
-   * determined as the the bit length of the modulus for each value.
-   *
-   * @param bytes the values in a byte array
-   * @return value deserialized
-   */
-  List<FieldElement> deserializeList(byte[] bytes) {
-    ArrayList<FieldElement> elements = new ArrayList<>();
-    for (int i = 0; i < bytes.length; i += modulusLength) {
-      elements.add(deserializeWithOffset(bytes, i));
+    /**
+     * Serializes the field element to a byte array, the length as determined as the the bit length
+     * of the modulus.
+     *
+     * @param value value to serialize
+     * @return the value in a byte array
+     */
+    byte[] serialize(FieldElement value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return elements;
-  }
 
-  /**
-   * Implementation of {@link FieldDefinition#convertToSigned(BigInteger)}.
-   *
-   * @param value the value to convert
-   * @param modulus the modulus to convert under
-   * @param modulusHalf a precomputed value
-   * @return the converted value according to the specification
-   */
-  static BigInteger convertRepresentation(BigInteger value, BigInteger modulus,
-      BigInteger modulusHalf) {
-    if (value.compareTo(modulusHalf) > 0) {
-      return value.subtract(modulus);
-    } else {
-      return value;
+    private byte[] serializeWithOffset(FieldElement value, int offset, byte[] res) {
+        byte[] bytes = value.toBigInteger().toByteArray();
+        int arrayStart = bytes.length > modulusLength ? bytes.length - modulusLength : 0;
+        int resStart = bytes.length > modulusLength ? 0 : modulusLength - bytes.length;
+        int len = Math.min(modulusLength, bytes.length);
+        System.arraycopy(bytes, arrayStart, res, resStart + offset, len);
+        return res;
     }
-  }
+
+    /**
+     * Reads the serialized field element from a byte array, the length is fixed and
+     * determined as the the bit length of the modulus.
+     *
+     * @param bytes the value in a byte array
+     * @return value deserialized
+     */
+    FieldElement deserialize(byte[] bytes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private FieldElement deserializeWithOffset(byte[] bytes, int offset) {
+        byte[] actual;
+        if (bytes.length == modulusLength) {
+            actual = bytes;
+        } else {
+            actual = new byte[modulusLength];
+            System.arraycopy(bytes, offset, actual, 0, modulusLength);
+        }
+        return creator.apply(new BigInteger(1, actual));
+    }
+
+    /**
+     * Serializes a list of field elements to a byte array, similar to a single serialization.
+     *
+     * @param fieldElements values to serialize
+     * @return the value in a byte array
+     */
+    byte[] serializeList(List<FieldElement> fieldElements) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Reads a list of serialized field elements from a byte array, the length is fixed and
+     * determined as the the bit length of the modulus for each value.
+     *
+     * @param bytes the values in a byte array
+     * @return value deserialized
+     */
+    List<FieldElement> deserializeList(byte[] bytes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Implementation of {@link FieldDefinition#convertToSigned(BigInteger)}.
+     *
+     * @param value the value to convert
+     * @param modulus the modulus to convert under
+     * @param modulusHalf a precomputed value
+     * @return the converted value according to the specification
+     */
+    static BigInteger convertRepresentation(BigInteger value, BigInteger modulus, BigInteger modulusHalf) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

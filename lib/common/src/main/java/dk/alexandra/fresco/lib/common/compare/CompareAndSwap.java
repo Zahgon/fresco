@@ -9,39 +9,22 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-
 /**
- *  Given two values, produce a sorted list of the values 
- *
+ *  Given two values, produce a sorted list of the values
  */
 public class CompareAndSwap implements Computation<List<List<DRes<SBool>>>, ProtocolBuilderBinary> {
 
-  private List<DRes<SBool>> left;
-  private List<DRes<SBool>> right;
+    private List<DRes<SBool>> left;
 
-  public CompareAndSwap(List<DRes<SBool>> left, List<DRes<SBool>> right) {
-    this.left = left;
-    this.right = right;
-  }
+    private List<DRes<SBool>> right;
 
-  @Override
-  public DRes<List<List<DRes<SBool>>>> buildComputation(ProtocolBuilderBinary builder) {
-    return builder.seq(seq -> {
-      return BinaryComparison.using(seq).greaterThan(right, left);
-    }).par((par, data) -> {
-     
-      List<DRes<SBool>> first = left.stream()
-          .map(e -> AdvancedBinary.using(par).condSelect(data, e, right.get(left.indexOf(e))))
-          .collect(Collectors.toList());
+    public CompareAndSwap(List<DRes<SBool>> left, List<DRes<SBool>> right) {
+        this.left = left;
+        this.right = right;
+    }
 
-      List<DRes<SBool>> second = right.stream()
-          .map(e -> AdvancedBinary.using(par).condSelect(data, e, left.get(right.indexOf(e))))
-          .collect(Collectors.toList());
-
-      List<List<DRes<SBool>>> result = new ArrayList<>();
-      result.add(first);
-      result.add(second);
-      return () -> result; 
-    });
-  }
+    @Override
+    public DRes<List<List<DRes<SBool>>>> buildComputation(ProtocolBuilderBinary builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

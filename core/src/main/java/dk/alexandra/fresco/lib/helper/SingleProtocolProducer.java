@@ -11,41 +11,34 @@ import dk.alexandra.fresco.framework.sce.resources.ResourcePool;
  */
 public class SingleProtocolProducer<T> implements ProtocolProducer, DRes<T> {
 
-  private NativeProtocol<T, ?> protocol;
-  private boolean evaluated = false;
-  private T result;
+    private NativeProtocol<T, ?> protocol;
 
-  public SingleProtocolProducer(NativeProtocol<T, ?> protocol) {
-    this.protocol = protocol;
-  }
+    private boolean evaluated = false;
 
-  @SuppressWarnings({"unchecked"})
-  @Override
-  public <ResourcePoolT extends ResourcePool> void getNextProtocols(
-      ProtocolCollection<ResourcePoolT> protocolCollection) {
-    evaluated = true;
-    protocolCollection.addProtocol((NativeProtocol<?, ResourcePoolT>) protocol);
-  }
+    private T result;
 
-  @Override
-  public boolean hasNextProtocols() {
-    return !evaluated;
-  }
-
-  @Override
-  public String toString() {
-    return "SingleProtocolProducer{"
-        + "protocol=" + protocol
-        + '}';
-  }
-
-  @Override
-  public T out() {
-    if (result == null) {
-      result = protocol.out();
-      // Break chain of native protocols to ensure garbage collection
-      protocol = null;
+    public SingleProtocolProducer(NativeProtocol<T, ?> protocol) {
+        this.protocol = protocol;
     }
-    return result;
-  }
+
+    @SuppressWarnings({ "unchecked" })
+    @Override
+    public <ResourcePoolT extends ResourcePool> void getNextProtocols(ProtocolCollection<ResourcePoolT> protocolCollection) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean hasNextProtocols() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public T out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

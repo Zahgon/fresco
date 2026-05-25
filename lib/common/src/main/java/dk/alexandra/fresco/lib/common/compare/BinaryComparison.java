@@ -14,32 +14,32 @@ import java.util.List;
  */
 public interface BinaryComparison extends ComputationDirectory {
 
-  /**
-   * Create a new BinaryComparison using the given builder.
-   *
-   * @param builder The root builder to use.
-   * @return A new BinaryComparison computation directory.
-   */
-  static BinaryComparison using(ProtocolBuilderBinary builder) {
-    return new DefaultBinaryComparison(builder);
-  }
+    /**
+     * Create a new BinaryComparison using the given builder.
+     *
+     * @param builder The root builder to use.
+     * @return A new BinaryComparison computation directory.
+     */
+    static BinaryComparison using(ProtocolBuilderBinary builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Performs a greater than operation on two bit strings which each represents a number
-   * in base 2.
-   * 
-   * @param inLeft The left secret shared bit string
-   * @param inRight The right secret shared bit string
-   * @return A deferred result computing inLeft &gt; inRight
-   */
-  DRes<SBool> greaterThan(List<DRes<SBool>> inLeft, List<DRes<SBool>> inRight);
+    /**
+     * Performs a greater than operation on two bit strings which each represents a number
+     * in base 2.
+     *
+     * @param inLeft The left secret shared bit string
+     * @param inRight The right secret shared bit string
+     * @return A deferred result computing inLeft &gt; inRight
+     */
+    DRes<SBool> greaterThan(List<DRes<SBool>> inLeft, List<DRes<SBool>> inRight);
 
-  /**
-   * Performs an equality operation on two bit strings.
-   * 
-   * @param inLeft The left secret shared bit string
-   * @param inRight The right secret shared bit string
-   * @return A deferred result computing inLeft == inRight
-   */
-  DRes<SBool> equal(List<DRes<SBool>> inLeft, List<DRes<SBool>> inRight);
+    /**
+     * Performs an equality operation on two bit strings.
+     *
+     * @param inLeft The left secret shared bit string
+     * @param inRight The right secret shared bit string
+     * @return A deferred result computing inLeft == inRight
+     */
+    DRes<SBool> equal(List<DRes<SBool>> inLeft, List<DRes<SBool>> inRight);
 }

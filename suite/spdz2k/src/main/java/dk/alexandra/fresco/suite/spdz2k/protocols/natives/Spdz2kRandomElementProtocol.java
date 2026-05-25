@@ -8,21 +8,17 @@ import dk.alexandra.fresco.suite.spdz2k.resource.Spdz2kResourcePool;
 /**
  * Native protocol for generating a random shared value.
  */
-public class Spdz2kRandomElementProtocol<PlainT extends CompUInt<?, ?, PlainT>>
-    extends Spdz2kNativeProtocol<SInt, PlainT> {
+public class Spdz2kRandomElementProtocol<PlainT extends CompUInt<?, ?, PlainT>> extends Spdz2kNativeProtocol<SInt, PlainT> {
 
-  private SInt element;
+    private SInt element;
 
-  @Override
-  public EvaluationStatus evaluate(int round, Spdz2kResourcePool<PlainT> resourcePool,
-      Network network) {
-    this.element = resourcePool.getDataSupplier().getNextRandomElementShare();
-    return EvaluationStatus.IS_DONE;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, Spdz2kResourcePool<PlainT> resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public SInt out() {
-    return element;
-  }
-
+    @Override
+    public SInt out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

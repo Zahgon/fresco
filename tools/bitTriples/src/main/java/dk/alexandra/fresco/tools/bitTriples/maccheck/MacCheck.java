@@ -15,49 +15,34 @@ import java.util.List;
  */
 public class MacCheck {
 
-  private final Network network;
-  private final BitTripleResourcePool resourcePool;
-  private final BytePrg jointSampler;
+    private final Network network;
 
-  /**
-   * Creates a new Mac Check protocol (described in fig. 16).
-   *
-   * @param resourcePool
-   * @param network
-   * @param jointSampler
-   */
-  public MacCheck(BitTripleResourcePool resourcePool, Network network, BytePrg jointSampler) {
-    this.resourcePool = resourcePool;
-    this.network = network;
-    this.jointSampler = jointSampler;
-  }
+    private final BitTripleResourcePool resourcePool;
 
-  /**
-   * Runs protocol, checking if a set of values and mac shares are valid.
-   *
-   * @param opened    The public values
-   * @param macShares the mac values
-   * @param myMac     the mac of the party
-   * @return true if mac check was accepted
-   */
-  public boolean check(
-      StrictBitVector opened, List<StrictBitVector> macShares, StrictBitVector myMac) {
+    private final BytePrg jointSampler;
 
-    //Step 4
-    StrictBitVector randomElement = jointSampler.getNext(opened.getSize());
-
-    //Step 5
-    boolean b = VectorOperations.sum(VectorOperations.and(randomElement, opened));
-    //Step 6
-    StrictBitVector sigma = VectorOperations
-        .sum(VectorOperations.multiply(macShares, randomElement));
-    sigma.xor(VectorOperations.multiply(myMac, b));
-
-    // step 7-9
-    StrictBitVector openSigma = VectorOperations.openVector(sigma, resourcePool, network);
-    if (!VectorOperations.isZero(openSigma)) {
-      throw new MaliciousException("Mac check failed");
+    /**
+     * Creates a new Mac Check protocol (described in fig. 16).
+     *
+     * @param resourcePool
+     * @param network
+     * @param jointSampler
+     */
+    public MacCheck(BitTripleResourcePool resourcePool, Network network, BytePrg jointSampler) {
+        this.resourcePool = resourcePool;
+        this.network = network;
+        this.jointSampler = jointSampler;
     }
-    return true;
-  }
+
+    /**
+     * Runs protocol, checking if a set of values and mac shares are valid.
+     *
+     * @param opened    The public values
+     * @param macShares the mac values
+     * @param myMac     the mac of the party
+     * @return true if mac check was accepted
+     */
+    public boolean check(StrictBitVector opened, List<StrictBitVector> macShares, StrictBitVector myMac) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

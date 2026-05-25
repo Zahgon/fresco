@@ -13,39 +13,30 @@ import java.security.SecureRandom;
  */
 public class CoinTossingComputation implements Computation<byte[], ProtocolBuilderNumeric> {
 
-  private final ByteSerializer<HashBasedCommitment> serializer;
-  private final byte[] ownSeed;
-  private final Drbg localDrbg;
+    private final ByteSerializer<HashBasedCommitment> serializer;
 
+    private final byte[] ownSeed;
 
-  public CoinTossingComputation(byte[] ownSeed, ByteSerializer<HashBasedCommitment> serializer,
-      Drbg localDrbg) {
-    this.serializer = serializer;
-    this.ownSeed = ownSeed;
-    this.localDrbg = localDrbg;
-  }
+    private final Drbg localDrbg;
 
-  public CoinTossingComputation(int seedLength, ByteSerializer<HashBasedCommitment> serializer,
-      Drbg localDrbg) {
-    this(generateSeed(seedLength), serializer, localDrbg);
-  }
+    public CoinTossingComputation(byte[] ownSeed, ByteSerializer<HashBasedCommitment> serializer, Drbg localDrbg) {
+        this.serializer = serializer;
+        this.ownSeed = ownSeed;
+        this.localDrbg = localDrbg;
+    }
 
-  @Override
-  public DRes<byte[]> buildComputation(ProtocolBuilderNumeric builder) {
-    return builder.seq(new CommitmentComputation(serializer, ownSeed, localDrbg))
-        .seq((seq, seeds) -> {
-          byte[] jointSeed = new byte[ownSeed.length];
-          for (byte[] seed : seeds) {
-            ByteArrayHelper.xor(jointSeed, seed);
-          }
-          return () -> jointSeed;
-        });
-  }
+    public CoinTossingComputation(int seedLength, ByteSerializer<HashBasedCommitment> serializer, Drbg localDrbg) {
+        this(generateSeed(seedLength), serializer, localDrbg);
+    }
 
-  private static byte[] generateSeed(int seedLength) {
-    byte[] seed = new byte[seedLength];
-    new SecureRandom().nextBytes(seed);
-    return seed;
-  }
+    @Override
+    public DRes<byte[]> buildComputation(ProtocolBuilderNumeric builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    private static byte[] generateSeed(int seedLength) {
+        byte[] seed = new byte[seedLength];
+        new SecureRandom().nextBytes(seed);
+        return seed;
+    }
 }

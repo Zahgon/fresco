@@ -22,40 +22,22 @@ import dk.alexandra.fresco.suite.tinytables.prepro.datatypes.TinyTablesPreproSBo
  */
 public class TinyTablesPreproCloseProtocol extends TinyTablesPreproProtocol<SBool> {
 
-  private int inputter;
-  private TinyTablesPreproSBool out;
+    private int inputter;
 
-  public TinyTablesPreproCloseProtocol(int id, int inputter) {
-    this.id = id;
-    this.inputter = inputter;
-  }
+    private TinyTablesPreproSBool out;
 
-  @Override
-  public EvaluationStatus evaluate(int round, TinyTablesPreproResourcePool resourcePool,
-      Network network) {
-    if (resourcePool.getMyId() == inputter) {
-      /*
-       * The masking parameter r is additively shared among the players. If you are the inputter,
-       * you are responsible for picking a random share.
-       */
-      TinyTablesElement r = TinyTablesElement.getInstance(resourcePool.getDrng().nextBit());
-      out = new TinyTablesPreproSBool(r);
-
-      // We store the share for the online phase
-      resourcePool.getStorage().storeMaskShare(id, r);
-
-    } else {
-      /*
-       * All other players set a trivial (false) share.
-       */
-      out = new TinyTablesPreproSBool(TinyTablesElement.getInstance(false));
+    public TinyTablesPreproCloseProtocol(int id, int inputter) {
+        this.id = id;
+        this.inputter = inputter;
     }
-    return EvaluationStatus.IS_DONE;
-  }
 
-  @Override
-  public SBool out() {
-    return out;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, TinyTablesPreproResourcePool resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public SBool out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

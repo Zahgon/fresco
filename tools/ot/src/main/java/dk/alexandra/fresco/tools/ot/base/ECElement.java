@@ -1,7 +1,6 @@
 package dk.alexandra.fresco.tools.ot.base;
 
 import org.bouncycastle.math.ec.ECPoint;
-
 import java.math.BigInteger;
 
 /**
@@ -17,21 +16,21 @@ public class ECElement implements InterfaceOtElement<ECElement> {
 
     @Override
     public byte[] toByteArray() {
-        return point.getEncoded(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ECElement groupOp(ECElement other) {
-        return new ECElement(this.point.add(other.point));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ECElement inverse() {
-        return new ECElement(this.point.negate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ECElement exponentiation(BigInteger n) {
-        return new ECElement(this.point.multiply(n));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

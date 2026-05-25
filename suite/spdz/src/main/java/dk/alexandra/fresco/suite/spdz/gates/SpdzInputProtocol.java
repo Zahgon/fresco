@@ -13,52 +13,31 @@ import java.math.BigInteger;
 
 public class SpdzInputProtocol extends SpdzNativeProtocol<SInt> {
 
-  private SpdzInputMask inputMask; // is opened by this gate.
-  protected BigInteger input;
-  private FieldElement valueMasked;
-  protected SpdzSInt out;
-  private int inputter;
-  private byte[] digest;
+    // is opened by this gate.
+    private SpdzInputMask inputMask;
 
-  public SpdzInputProtocol(BigInteger input, int inputter) {
-    this.input = input;
-    this.inputter = inputter;
-  }
+    protected BigInteger input;
 
-  @Override
-  public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool,
-      Network network) {
-    int myId = spdzResourcePool.getMyId();
-    SpdzDataSupplier dataSupplier = spdzResourcePool.getDataSupplier();
-    ByteSerializer<FieldElement> serializer = spdzResourcePool.getFieldDefinition();
-    if (round == 0) {
-      this.inputMask = dataSupplier.getNextInputMask(this.inputter);
-      if (myId == this.inputter) {
-        FieldElement inputElement = spdzResourcePool.getFieldDefinition().createElement(this.input);
-        FieldElement bcValue = inputElement.subtract(this.inputMask.getRealValue());
-        network.sendToAll(serializer.serialize(bcValue));
-      }
-      return EvaluationStatus.HAS_MORE_ROUNDS;
-    } else if (round == 1) {
-      byte[] receivedBytes = network.receive(inputter);
-      this.valueMasked = serializer.deserialize(receivedBytes);
-      this.digest =
-          sendBroadcastValidation(spdzResourcePool.getMessageDigest(), network, receivedBytes);
-      return EvaluationStatus.HAS_MORE_ROUNDS;
-    } else {
-      boolean validated = receiveBroadcastValidation(network, digest);
-      if (!validated) {
-        throw new MaliciousException("Broadcast digests did not match");
-      }
-      FieldElement maskedValue = dataSupplier.getSecretSharedKey().multiply(valueMasked);
-      SpdzSInt valueMaskedElement = new SpdzSInt(valueMasked, maskedValue);
-      this.out = this.inputMask.getMask().add(valueMaskedElement, myId);
-      return EvaluationStatus.IS_DONE;
+    private FieldElement valueMasked;
+
+    protected SpdzSInt out;
+
+    private int inputter;
+
+    private byte[] digest;
+
+    public SpdzInputProtocol(BigInteger input, int inputter) {
+        this.input = input;
+        this.inputter = inputter;
     }
-  }
 
-  @Override
-  public SpdzSInt out() {
-    return out;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, SpdzResourcePool spdzResourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SpdzSInt out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

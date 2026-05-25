@@ -11,37 +11,32 @@ import java.math.BigInteger;
  */
 public class DummyArithmeticOpenProtocol extends DummyArithmeticNativeProtocol<BigInteger> {
 
-  private BigInteger open;
-  private DRes<SInt> closed;
-  private int target;
+    private BigInteger open;
 
-  /**
-   * Constructs a native protocol to open a closed integer towards a spcecific player.
-   *
-   * @param c a computation supplying the {@link SInt} to open
-   * @param target the id of party to open towards
-   */
-  public DummyArithmeticOpenProtocol(DRes<SInt> c, int target) {
-    super();
-    this.target = target;
-    this.closed = c;
-    this.open = null;
-  }
+    private DRes<SInt> closed;
 
-  @Override
-  public EvaluationStatus evaluate(int round, DummyArithmeticResourcePool resourcePool,
-      Network network) {
-    if (resourcePool.getMyId() == target) {
-      DummyArithmeticSInt out = (DummyArithmeticSInt) this.closed.out();
-      this.open = resourcePool.getFieldDefinition().convertToUnsigned(out.getValue());
-    } else {
-      this.open = null;
+    private int target;
+
+    /**
+     * Constructs a native protocol to open a closed integer towards a spcecific player.
+     *
+     * @param c a computation supplying the {@link SInt} to open
+     * @param target the id of party to open towards
+     */
+    public DummyArithmeticOpenProtocol(DRes<SInt> c, int target) {
+        super();
+        this.target = target;
+        this.closed = c;
+        this.open = null;
     }
-    return EvaluationStatus.IS_DONE;
-  }
 
-  @Override
-  public BigInteger out() {
-    return this.open;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, DummyArithmeticResourcePool resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public BigInteger out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

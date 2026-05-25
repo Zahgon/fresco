@@ -2,12 +2,13 @@ package dk.alexandra.fresco.tools.ot.base;
 
 import dk.alexandra.fresco.framework.network.Network;
 import dk.alexandra.fresco.framework.util.Drbg;
-
 import java.math.BigInteger;
 import javax.crypto.spec.DHParameterSpec;
 
 public class BigIntChouOrlandi extends AbstractChouOrlandiOT<BigIntElement> {
+
     private final BigInteger subgroupOrder;
+
     /**
      * The generator of the Diffie-Hellman group used in the OT.
      */
@@ -23,18 +24,16 @@ public class BigIntChouOrlandi extends AbstractChouOrlandiOT<BigIntElement> {
 
     @Override
     BigIntElement decodeElement(byte[] bytes) {
-        return new BigIntElement(new BigInteger(1, bytes), this.subgroupOrder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     BigInteger getSubgroupOrder() {
-        return this.subgroupOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     BigIntElement getGenerator() {
-        return new BigIntElement(this.generator, this.subgroupOrder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
-

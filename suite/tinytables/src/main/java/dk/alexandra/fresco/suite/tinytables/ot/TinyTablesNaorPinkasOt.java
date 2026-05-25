@@ -2,41 +2,41 @@ package dk.alexandra.fresco.suite.tinytables.ot;
 
 import dk.alexandra.fresco.tools.ot.base.AbstractNaorPinkasOT;
 import dk.alexandra.fresco.tools.ot.base.BigIntNaorPinkas;
-
 import dk.alexandra.fresco.framework.network.Network;
 import dk.alexandra.fresco.framework.util.Drbg;
 import dk.alexandra.fresco.framework.util.StrictBitVector;
 
 public class TinyTablesNaorPinkasOt implements TinyTablesOt {
 
-  private final int otherId;
-  private final Drbg random;
-  private AbstractNaorPinkasOT ot;
+    private final int otherId;
 
-  /**
-   * Constructs a Naor-Pinkas OT instance using pre-specified Diffie-Hellman parameters.
-   *
-   * @param otherId The ID of the other party
-   * @param random The calling party's secure randomness generator
-   */
-  public TinyTablesNaorPinkasOt(int otherId, Drbg random) {
-    this.otherId = otherId;
-    this.random = random;
-  }
+    private final Drbg random;
 
-  @Override
-  public void init(Network network) {
-    ot = new BigIntNaorPinkas(otherId, random, network);
-  }
+    private AbstractNaorPinkasOT ot;
 
-  @Override
-  public void send(StrictBitVector messageZero, StrictBitVector messageOne) {
-    ot.send(messageZero, messageOne);
-  }
+    /**
+     * Constructs a Naor-Pinkas OT instance using pre-specified Diffie-Hellman parameters.
+     *
+     * @param otherId The ID of the other party
+     * @param random The calling party's secure randomness generator
+     */
+    public TinyTablesNaorPinkasOt(int otherId, Drbg random) {
+        this.otherId = otherId;
+        this.random = random;
+    }
 
-  @Override
-  public StrictBitVector receive(boolean choiceBit) {
-    return ot.receive(choiceBit);
-  }
+    @Override
+    public void init(Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public void send(StrictBitVector messageZero, StrictBitVector messageOne) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public StrictBitVector receive(boolean choiceBit) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

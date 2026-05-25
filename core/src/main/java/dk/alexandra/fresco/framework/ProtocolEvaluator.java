@@ -12,53 +12,52 @@ import dk.alexandra.fresco.framework.sce.resources.ResourcePool;
  */
 public interface ProtocolEvaluator<ResourcePoolT extends ResourcePool> {
 
-  /**
-   * Evaluates all gates produced by a ProtocolProducer.
-   *
-   * @param protocolProducer the protocol producer to evaluate
-   * @param resourcePool the resource pool (for other resources than network)
-   * @param network network to use for the evaluation
-   * @return the overall statistics about the evaluation
-   */
-  EvaluationStatistics eval(
-      ProtocolProducer protocolProducer, ResourcePoolT resourcePool, Network network);
-
-  /**
-   * Overall statistics about protocol evaluation
-   */
-  class EvaluationStatistics {
-
-    private final int nativeProtocols;
-    private final int batches;
+    /**
+     * Evaluates all gates produced by a ProtocolProducer.
+     *
+     * @param protocolProducer the protocol producer to evaluate
+     * @param resourcePool the resource pool (for other resources than network)
+     * @param network network to use for the evaluation
+     * @return the overall statistics about the evaluation
+     */
+    EvaluationStatistics eval(ProtocolProducer protocolProducer, ResourcePoolT resourcePool, Network network);
 
     /**
-     * Createes a new statistics object.
-     *
-     * @param nativeProtocols the total number of native protocols in evaluation
-     * @param batches the total of batches in the evaluation
+     * Overall statistics about protocol evaluation
      */
-    public EvaluationStatistics(int nativeProtocols, int batches) {
+    class EvaluationStatistics {
 
-      this.nativeProtocols = nativeProtocols;
-      this.batches = batches;
-    }
+        private final int nativeProtocols;
 
-    /**
-     * Returns the total number of native protocols in evaluation.
-     *
-     * @return the total number of native protocols in evaluation
-     */
-    public int getNativeProtocols() {
-      return nativeProtocols;
-    }
+        private final int batches;
 
-    /**
-     * Returns the total of batches in the evaluation.
-     *
-     * @return the total of batches in the evaluation
-     */
-    public int getBatches() {
-      return batches;
+        /**
+         * Createes a new statistics object.
+         *
+         * @param nativeProtocols the total number of native protocols in evaluation
+         * @param batches the total of batches in the evaluation
+         */
+        public EvaluationStatistics(int nativeProtocols, int batches) {
+            this.nativeProtocols = nativeProtocols;
+            this.batches = batches;
+        }
+
+        /**
+         * Returns the total number of native protocols in evaluation.
+         *
+         * @return the total number of native protocols in evaluation
+         */
+        public int getNativeProtocols() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Returns the total of batches in the evaluation.
+         *
+         * @return the total of batches in the evaluation
+         */
+        public int getBatches() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
-  }
 }

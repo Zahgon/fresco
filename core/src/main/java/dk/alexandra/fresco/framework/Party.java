@@ -8,40 +8,40 @@ import java.util.Objects;
  */
 public class Party {
 
-  private final int id;
-  private final int port;
-  private final String host;
+    private final int id;
 
-  /**
-   * Creates a new Party.
-   *
-   * @param id the 1-based id of the party
-   * @param host the host machine (ip or dns)
-   * @param port the tcp port to connect on
-   */
-  public Party(int id, String host, int port) {
-    ValidationUtils.assertValidId(id);
+    private final int port;
 
-    this.id = id;
-    this.host = Objects.requireNonNull(host);
-    this.port = port;
-  }
+    private final String host;
 
-  public String getHostname() {
-    return this.host;
-  }
+    /**
+     * Creates a new Party.
+     *
+     * @param id the 1-based id of the party
+     * @param host the host machine (ip or dns)
+     * @param port the tcp port to connect on
+     */
+    public Party(int id, String host, int port) {
+        ValidationUtils.assertValidId(id);
+        this.id = id;
+        this.host = Objects.requireNonNull(host);
+        this.port = port;
+    }
 
-  public int getPort() {
-    return this.port;
-  }
+    public String getHostname() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public int getPartyId() {
-    return this.id;
-  }
+    public int getPort() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String toString() {
-    return "Party(" + this.id + ", " + host + ":" + port + ")";
-  }
+    public int getPartyId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -2,50 +2,38 @@ package dk.alexandra.fresco.tools.ot.base;
 
 import java.math.BigInteger;
 
-
 public class BigIntElement implements InterfaceOtElement<BigIntElement> {
 
-  private final BigInteger element;
-  private final BigInteger dhModulus;
+    private final BigInteger element;
 
-  private final int bitsize;
+    private final BigInteger dhModulus;
 
-  public BigIntElement(BigInteger element, BigInteger dhModulus) {
-    this.element = element;
-    this.dhModulus = dhModulus;
-    this.bitsize = dhModulus.subtract(BigInteger.ONE).bitLength();
-  }
+    private final int bitsize;
 
-  @Override
-  public byte[] toByteArray() {
-    // Ensure the bit length always is the same.
-    byte[] val = this.element.mod(this.dhModulus).toByteArray();
-    byte[] out = new byte[(bitsize+7)/8];
-    int startPos =  (bitsize+7)/8  - val.length;
-    if (val[0] == 0x00) {
-      // drop the first byte.
-      System.arraycopy(val, 1, out, startPos + 1, val.length - 1);
-    } else {
-      System.arraycopy(val, 0, out, startPos, val.length);
+    public BigIntElement(BigInteger element, BigInteger dhModulus) {
+        this.element = element;
+        this.dhModulus = dhModulus;
+        this.bitsize = dhModulus.subtract(BigInteger.ONE).bitLength();
     }
-    return out;
-  }
 
-  @Override
-  public BigIntElement groupOp(BigIntElement other) {
-    return new BigIntElement(this.element.multiply(other.element), this.dhModulus);
-  }
+    @Override
+    public byte[] toByteArray() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public BigIntElement inverse() {
-    return new BigIntElement(this.element.modInverse(this.dhModulus), this.dhModulus);
-  }
+    @Override
+    public BigIntElement groupOp(BigIntElement other) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  //modPow in this case
-  public BigIntElement exponentiation(BigInteger n) {
-    return new BigIntElement(this.element.modPow(n, this.dhModulus), this.dhModulus);
-  }
+    @Override
+    public BigIntElement inverse() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-
+    @Override
+    public //modPow in this case
+    BigIntElement exponentiation(BigInteger n) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

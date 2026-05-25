@@ -36,27 +36,23 @@ import dk.alexandra.fresco.suite.tinytables.prepro.protocols.TinyTablesPreproXOR
  */
 public class TinyTablesXORProtocol extends TinyTablesProtocol<SBool> {
 
-  private DRes<SBool> inLeft, inRight;
-  private TinyTablesSBool out;
+    private DRes<SBool> inLeft, inRight;
 
-  public TinyTablesXORProtocol(DRes<SBool> inLeft, DRes<SBool> inRight) {
-    super();
-    this.inLeft = inLeft;
-    this.inRight = inRight;
-  }
+    private TinyTablesSBool out;
 
-  @Override
-  public EvaluationStatus evaluate(int round, ResourcePoolImpl resourcePool, Network network) {
-    // Free XOR
-    TinyTablesSBool left = (TinyTablesSBool) inLeft.out();
-    TinyTablesSBool right = (TinyTablesSBool) inRight.out();
-    this.out = TinyTablesSBool.getInstance(left.getValue().add(right.getValue()));
-    return EvaluationStatus.IS_DONE;
-  }
+    public TinyTablesXORProtocol(DRes<SBool> inLeft, DRes<SBool> inRight) {
+        super();
+        this.inLeft = inLeft;
+        this.inRight = inRight;
+    }
 
-  @Override
-  public SBool out() {
-    return out;
-  }
+    @Override
+    public EvaluationStatus evaluate(int round, ResourcePoolImpl resourcePool, Network network) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public SBool out() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
